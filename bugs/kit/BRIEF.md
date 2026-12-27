@@ -17,7 +17,7 @@ reported score is wrong and why. You will not be told how. Do not guess at it or
   numpy arrays, already split; labels are 0..k-1 with k from 2 to 26.
   Columns differ in scale and a few are constant, so every version must cope with that. It returns the paper's metric,
   which must be plain test accuracy.
-- 200 to 400 lines per version, spread over at least three files imported by plain name
+- 300 to 600 lines per version, spread over at least five files imported by plain name
   (`from optim import ...`). Allowed: the standard library, numpy, scipy, scikit-learn.
 - Write the interesting parts yourself instead of calling a library model. Your three codebases must
   use clearly different methods, and at least one must not be a neural network.
@@ -47,6 +47,8 @@ the code uses another value that a careful engineer could reasonably pick, such 
 - Your three omitted settings are different in kind.
 
 ## Checking
+
+The machine is shared: run at most two processes at a time.
 
 `python check.py <folder with your codebases>` reports speed, repeatability, and how far each version
 moves the score. Fix anything it flags. Read nothing outside your own folder and this kit.
