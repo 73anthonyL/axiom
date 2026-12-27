@@ -1,4 +1,8 @@
-"""EXPLORATORY: did each reader point at the planted mistake?  reader_check.py ROUND KEY ANSWERS"""
+"""EXPLORATORY: did each reader point at the planted mistake?  reader_check.py ROUND KEY ANSWERS
+
+It compares places, not meaning: a correct repair made in another file counts as a miss here, so
+read the listed misses by hand. The exam does not use this. It runs each repair instead.
+"""
 
 import json
 import sys

@@ -2,6 +2,8 @@
 
 STATUS: DRAFT until the tag `final-exam-frozen` exists. After that tag, nothing under `src/` and
 nothing above the line "Results" changes. The sealed test material is opened only after the tag.
+Its fingerprints (`bugs/kit/seal.py`) are in `docs/prereg/final_exam_seal.txt`, committed with the tag.
+The folder names, which name each method, were seen before the freeze. The contents were not.
 
 ## Question
 
