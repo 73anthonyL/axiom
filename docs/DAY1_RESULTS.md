@@ -63,6 +63,47 @@ for the probes has to come from code that is too long, or not available, to read
 One run per model. The reader comes from the same model family as the bugs' authors, was told the
 intended method exactly, and saw only one bug at a time.
 
+## 5. Exploratory: bugs deep inside a library
+
+Six one-line bugs planted in a copy of scikit-learn, in the code path a correct 10-line pipeline
+uses. The copy has 355 Python files and about 219,000 lines. Readers got all six at once; the probes
+were run on each bug separately, three seeds each.
+
+| Method | Bugs found | Findings that were not real |
+|---|---|---|
+| Larger model, reading | 6 of 6 | 0 |
+| Small model, reading | 5 of 6 | 0 |
+| Seven probes | 3 of 6 | 0 on the untouched copy |
+
+**Length alone does not save the probes.** The readers followed the path the pipeline uses instead of
+reading everything. The scoring rule was committed before either reader had answered.
+
+scikit-learn is famous code that these models have very likely seen, the readers were warned that the
+copy might be modified, and the bugs were chosen by the probes' designer. Unfamiliar code could be
+harder to read.
+
+## 6. Exploratory: the code is right and the data file is wrong
+
+Six kinds of wrong file (240 cases, 10 datasets), such as stale test labels or a cut-off training
+file. Code reading was not tested: the code has nothing wrong to find.
+
+| Method | True claims accused | Expected beforehand |
+|---|---|---|
+| Probes, then 3 reruns | 95.8% (interval 90 to 100) | over 80% |
+| 8 reruns | 37.1% (13 to 62) | over 50% |
+| Day 1 checks | 24.2% (7 to 45) | at least 25% |
+
+Probes feed the pipeline made-up inputs, so they never touch the bad file and pass every time. **None of
+these three is safe here.** Comparing the file with the authors' copy would
+catch all six kinds without training anything, where such a copy exists.
+
+## What this adds up to
+
+The cheapest safe order looks like: read the code, compare the data with its source, and only then
+spend runs to separate an unlucky seed from a false claim. Runs are the last step, not the main one.
+Neither adaptive check selection nor probes should be the headline. This order is a conclusion from
+exploratory results and has not been tested as a whole.
+
 ## Limits
 
 Small tabular networks, one bug at a time, bugs written by language models, 24 blind bug types in

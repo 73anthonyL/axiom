@@ -1,0 +1,80 @@
+{
+ "cases": {
+  "BUG": 240,
+  "LUCK": 0,
+  "CLAIM": 0
+ },
+ "bug_types": 6,
+ "methods": {
+  "reruns": {
+   "BUG_named_correctly": 0.5833333333333334,
+   "accused_given_bug": 0.37083333333333335,
+   "accused_given_bug_ci95": [
+    0.12916666666666668,
+    0.6167708333333318
+   ]
+  },
+  "checks": {
+   "BUG_named_correctly": 0.5708333333333333,
+   "accused_given_bug": 0.24166666666666667,
+   "accused_given_bug_ci95": [
+    0.07083333333333333,
+    0.44583333333333336
+   ]
+  },
+  "probes": {
+   "BUG_named_correctly": 0.0,
+   "accused_given_bug": 0.9583333333333334,
+   "accused_given_bug_ci95": [
+    0.8958333333333334,
+    1.0
+   ]
+  }
+ },
+ "accused_by_cause": {
+  "stale_test_labels": {
+   "reruns": 0.625,
+   "checks": 0.3,
+   "probes": 0.975
+  },
+  "test_columns_reordered": {
+   "reruns": 0.025,
+   "checks": 0.025,
+   "probes": 1.0
+  },
+  "test_rows_in_train_file": {
+   "reruns": 0.0,
+   "checks": 0.0,
+   "probes": 1.0
+  },
+  "test_units_changed": {
+   "reruns": 0.275,
+   "checks": 0.175,
+   "probes": 0.925
+  },
+  "truncated_train_file": {
+   "reruns": 0.75,
+   "checks": 0.4,
+   "probes": 0.95
+  },
+  "wrong_train_labels": {
+   "reruns": 0.55,
+   "checks": 0.55,
+   "probes": 0.9
+  }
+ },
+ "reruns_minus_probes": {
+  "difference": -0.5875,
+  "ci95": [
+   -0.8458333333333333,
+   -0.325
+  ]
+ },
+ "checks_minus_probes": {
+  "difference": -0.7166666666666667,
+  "ci95": [
+   -0.9166666666666666,
+   -0.49583333333333335
+  ]
+ }
+}
