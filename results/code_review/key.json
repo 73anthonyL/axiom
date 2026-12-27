@@ -1,0 +1,146 @@
+{
+ "p01": [
+  "sound_nan_guard",
+  "SOUND"
+ ],
+ "p02": [
+  "sound_plain",
+  "SOUND"
+ ],
+ "p03": [
+  "class_zero_ignored",
+  "BUG"
+ ],
+ "p04": [
+  "double_softmax",
+  "BUG"
+ ],
+ "p05": [
+  "sound_scale_together",
+  "SOUND"
+ ],
+ "p06": [
+  "sound_confusion",
+  "SOUND"
+ ],
+ "p07": [
+  "dropout_at_test",
+  "BUG"
+ ],
+ "p08": [
+  "full_batch_denominator",
+  "BUG"
+ ],
+ "p09": [
+  "zeros_as_missing",
+  "BUG"
+ ],
+ "p10": [
+  "label_zero_dropped",
+  "BUG"
+ ],
+ "p11": [
+  "sound_per_class_weighted",
+  "SOUND"
+ ],
+ "p12": [
+  "first_batch_only",
+  "BUG"
+ ],
+ "p13": [
+  "sound_loop_missing_relu",
+  "SOUND"
+ ],
+ "p14": [
+  "val_fraction_inverted",
+  "BUG"
+ ],
+ "p15": [
+  "integer_cast",
+  "BUG"
+ ],
+ "p16": [
+  "constant_init",
+  "BUG"
+ ],
+ "p17": [
+  "sound_test_reordered",
+  "SOUND"
+ ],
+ "p18": [
+  "missing_relu",
+  "BUG"
+ ],
+ "p19": [
+  "confident_rows_only",
+  "BUG"
+ ],
+ "p20": [
+  "sound_loop_lr_decay_per_step",
+  "SOUND"
+ ],
+ "p21": [
+  "target_in_features",
+  "BUG"
+ ],
+ "p22": [
+  "swapped_fold",
+  "BUG"
+ ],
+ "p23": [
+  "sound_feature_flip",
+  "SOUND"
+ ],
+ "p24": [
+  "grad_not_zeroed",
+  "BUG"
+ ],
+ "p25": [
+  "variance_scaling",
+  "BUG"
+ ],
+ "p26": [
+  "sorted_holdout",
+  "BUG"
+ ],
+ "p27": [
+  "lr_decay_per_step",
+  "BUG"
+ ],
+ "p28": [
+  "train_accuracy",
+  "BUG"
+ ],
+ "p29": [
+  "sound_clipped",
+  "SOUND"
+ ],
+ "p30": [
+  "pca_fit_separately",
+  "BUG"
+ ],
+ "p31": [
+  "sound_batched_eval",
+  "SOUND"
+ ],
+ "p32": [
+  "test_batch_stats",
+  "BUG"
+ ],
+ "p33": [
+  "rowwise_scaling",
+  "BUG"
+ ],
+ "p34": [
+  "sound_manual_scale",
+  "SOUND"
+ ],
+ "p35": [
+  "elementwise_accuracy",
+  "BUG"
+ ],
+ "p36": [
+  "relu_on_logits",
+  "BUG"
+ ]
+}
