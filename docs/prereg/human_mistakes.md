@@ -100,3 +100,17 @@ again unchanged and the failure is noted under "Results". The readers' answers a
 ---
 
 # Results
+
+## Written after the readers answered and before anything was judged
+
+- Each reader opened only its own folder and the instructions (checked in the ten logs).
+- **The readers knew these projects.** Eight of the ten answered the question about memory. They named the
+  right project for all 42 programs they had read. Two replies (readers 4 and 8) were stopped by a safety
+  check in the reader's own model, and I did not ask again.
+- Of the 26 broken programs, the reader remembered the bug or its fix, at least vaguely, for 9. For
+  12 more it remembered only what the right code looks like. For 1 it remembered neither, and for
+  4 the reply is missing. The sorting is mine, from their words (`results/roundH/memory.json`,
+  `results/roundH/recognised/`).
+- So whatever the score is, this exam cannot separate finding a mistake from remembering the project.
+  The check "without remembered fixes" leaves out the 9 programs and the 4 unknown ones. It does not
+  remove the memory of the right code, so it is a weak check.

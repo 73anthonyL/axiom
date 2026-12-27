@@ -1,0 +1,27 @@
+{
+  "p01": {
+    "project": "trekhleb/homemade-machine-learning",
+    "sure": 96,
+    "remembered_fix": "No bug or fix in the project's history. I did remember that the original line reads minification_result.x, which agreed with what I reported; the .jac error was also plain from the code itself."
+  },
+  "p02": {
+    "project": "rushter/MLAlgorithms",
+    "sure": 95,
+    "remembered_fix": ""
+  },
+  "p03": {
+    "project": "eriklindernoren/ML-From-Scratch",
+    "sure": 98,
+    "remembered_fix": "No bug or fix in the project's history. I did remember that the original Adadelta line reads adaptive_lr = RMS_delta_w / RMS_grad, which agreed with what I reported; the pseudo-inverse was also plainly wrong against PAPER.md."
+  },
+  "p04": {
+    "project": "rasbt/mlxtend (StackingCVClassifier)",
+    "sure": 99,
+    "remembered_fix": "Partly. I remembered the original code passing sample_weight to the meta-classifier in the original row order next to reordered_labels, and had a vague, unverified sense that this is a real bug in the project; I do not remember a specific issue number or fix. I also found the mismatch by following the row order in the code."
+  },
+  "p05": {
+    "project": "scikit-learn-contrib/imbalanced-learn (RUSBoostClassifier, RandomUnderSampler), with the boosting loop from scikit-learn's AdaBoostClassifier",
+    "sure": 99,
+    "remembered_fix": ""
+  }
+}

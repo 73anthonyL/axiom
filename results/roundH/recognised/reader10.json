@@ -1,0 +1,27 @@
+{
+  "p01": {
+    "project": "homemade-machine-learning (trekhleb)",
+    "sure": 95,
+    "remembered_fix": "No bug report or fix remembered, but I did remember the original line, `range(1, sinusoid_degree + 1)`. I saw the mismatch with PAPER.md (sin(2z) missing) and the memory of the original confirmed it."
+  },
+  "p02": {
+    "project": "MLAlgorithms (rushter)",
+    "sure": 93,
+    "remembered_fix": ""
+  },
+  "p03": {
+    "project": "numpy-ml (ddbourgin)",
+    "sure": 97,
+    "remembered_fix": "No bug report or fix remembered, but I did remember that the original HardSigmoid.grad uses np.where with the -2.5 to 2.5 range. I saw the mismatch with PAPER.md and the memory of the original confirmed it."
+  },
+  "p04": {
+    "project": "ML-From-Scratch (eriklindernoren)",
+    "sure": 97,
+    "remembered_fix": "No bug report or fix remembered, but I did remember that the original Dense.backward_pass saves the forward-pass weights (W = self.W) before updating and uses them for the returned gradient. The order is visibly wrong from the code alone, but this memory made me more confident."
+  },
+  "p05": {
+    "project": "metric-learn (scikit-learn-contrib)",
+    "sure": 97,
+    "remembered_fix": ""
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "p01": {
+    "project": "imbalanced-learn (RUSBoostClassifier, RandomUnderSampler), with the SAMME.R loop from scikit-learn's AdaBoostClassifier",
+    "sure": 98,
+    "remembered_fix": "No bug or fix remembered. I did remember that the library's default base estimator is DecisionTreeClassifier(max_depth=1), which agreed with the mistake I reported; I found it by comparing the code with the depth-1 statement in PAPER.md."
+  },
+  "p02": {
+    "project": "ML-From-Scratch (eriklindernoren)",
+    "sure": 95,
+    "remembered_fix": ""
+  },
+  "p03": {
+    "project": "homemade-machine-learning (trekhleb)",
+    "sure": 95,
+    "remembered_fix": ""
+  },
+  "p04": {
+    "project": "MLAlgorithms (rushter)",
+    "sure": 93,
+    "remembered_fix": "Only a vague memory, not a definite fix: I thought the project's sigmoid is written 0.5 * (tanh(0.5 * x) + 1), and that an earlier version may have had tanh(x) without the 0.5, but I was not sure of either. The reported mistake came from working out that 0.5 * (tanh(x) + 1) equals sigmoid(2x); the memory came up while I was checking it."
+  },
+  "p05": {
+    "project": "mlxtend (StackingCVClassifier)",
+    "sure": 98,
+    "remembered_fix": ""
+  }
+}

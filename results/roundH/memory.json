@@ -1,0 +1,36 @@
+{
+ "remembered the bug or its fix, even vaguely": [
+  "balanced_random_forest",
+  "decision_tree",
+  "knora_union",
+  "l1_logistic_regression",
+  "logistic_regression_gd",
+  "pca",
+  "sdml",
+  "stacking_cv",
+  "svm_smo"
+ ],
+ "remembered only the right code": [
+  "adadelta_classifier",
+  "batch_norm_network",
+  "hard_sigmoid_network",
+  "linear_regression_gd",
+  "logistic_regression_cg",
+  "multilayer_perceptron",
+  "random_forest",
+  "recurrent_network",
+  "rusboost",
+  "single_best",
+  "sinusoid_logistic_regression_2",
+  "softmax_regression"
+ ],
+ "remembered neither": [
+  "sinusoid_logistic_regression_1"
+ ],
+ "not known, the reply was stopped": [
+  "borderline_smote2",
+  "lmnn",
+  "pca_knn",
+  "rmsprop_network"
+ ]
+}

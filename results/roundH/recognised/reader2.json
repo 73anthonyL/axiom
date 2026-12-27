@@ -1,0 +1,32 @@
+{
+  "p01": {
+    "project": "mlxtend (PrincipalComponentAnalysis)",
+    "sure": 97,
+    "remembered_fix": "Partly. I remembered the original svd line as np.linalg.svd(mat.T) without centring, and had a vague, unsure idea that a later version centres the data. The report itself came from PAPER.md saying the matrix is mean-centred."
+  },
+  "p02": {
+    "project": "numpy-ml (ddbourgin), linear models, LogisticRegression",
+    "sure": 97,
+    "remembered_fix": "I remembered that the original _NLL_grad has the penalty with the wrong sign, -(X^T(y - p) + d_penalty)/N. I did not report it, because PAPER.md states that same update explicitly. Nothing was reported for this folder."
+  },
+  "p03": {
+    "project": "ML-From-Scratch (eriklindernoren), RNN layer",
+    "sure": 98,
+    "remembered_fix": "No bug remembered. I recalled that the original momentum update weights the gradient by (1 - momentum), which this copy does not; the copy matches PAPER.md. Nothing was reported for this folder."
+  },
+  "p04": {
+    "project": "imbalanced-learn (BalancedRandomForestClassifier, RandomUnderSampler)",
+    "sure": 98,
+    "remembered_fix": ""
+  },
+  "p05": {
+    "project": "MLAlgorithms (rushter), SVM with simplified SMO",
+    "sure": 95,
+    "remembered_fix": "Partly. I believed I remembered that the original has the same alpha_jo slip in the b1 line, but no specific fix. I noticed it by checking the line against the standard SMO bias formula and the b2 line below it; the memory came with it and raised my confidence."
+  },
+  "p06": {
+    "project": "DESlib (KNORAU, BaseDS)",
+    "sure": 98,
+    "remembered_fix": "Yes, the original code rather than a bug report. I remembered that BaseDS.fit calls train_test_split with test_size=DSEL_perc before fitting the BaggingClassifier, and that the label encoder is fitted on all labels. The missing split was also plain from PAPER.md and the unused DSEL_perc, but I wrote the fix following the remembered original."
+  }
+}

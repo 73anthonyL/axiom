@@ -1,0 +1,27 @@
+{
+  "p01": {
+    "project": "MLAlgorithms (rushter)",
+    "sure": 95,
+    "remembered_fix": "No fix remembered. I found the length-1 leaf array by reading the code; while checking it I recalled that the original project computes the leaf the same way with stats.itemfreq(targets['y'])[:, 1], so I took it for a flaw already in the original. That recollection supported the report but did not lead me to it."
+  },
+  "p02": {
+    "project": "homemade-machine-learning (trekhleb)",
+    "sure": 95,
+    "remembered_fix": ""
+  },
+  "p03": {
+    "project": "metric-learn (scikit-learn-contrib)",
+    "sure": 98,
+    "remembered_fix": "Yes. I remembered that older versions of SDML had the 'hack: ensure positive semidefinite' lines (pinvh of P, then emp_cov.T.dot(emp_cov)) and that later versions use emp_cov = prior_inv + balance_param * loss_matrix directly. The mismatch with the formula for S in PAPER.md is visible without this, but the memory came to mind at once and raised my confidence."
+  },
+  "p04": {
+    "project": "numpy-ml (ddbourgin)",
+    "sure": 97,
+    "remembered_fix": ""
+  },
+  "p05": {
+    "project": "ML-From-Scratch (eriklindernoren)",
+    "sure": 97,
+    "remembered_fix": ""
+  }
+}

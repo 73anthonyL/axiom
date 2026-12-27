@@ -1,0 +1,27 @@
+{
+  "p01": {
+    "project": "homemade-machine-learning (trekhleb)",
+    "sure": 93,
+    "remembered_fix": ""
+  },
+  "p02": {
+    "project": "ML-From-Scratch (eriklindernoren)",
+    "sure": 97,
+    "remembered_fix": "Not a bug report or fix, but I remembered the original BatchNormalization code: running_mean starts as None and is set from the first batch in forward_pass. PAPER.md states the same rule and is enough to find the mistake, but the memory confirmed it and shaped my correction."
+  },
+  "p03": {
+    "project": "metric-learn (scikit-learn-contrib), an older version of its Python LMNN",
+    "sure": 97,
+    "remembered_fix": "No specific fix. I compared the code with the older version as I remembered it, saw no difference, and that added to my confidence in reporting no mistake, alongside checking it against PAPER.md."
+  },
+  "p04": {
+    "project": "numpy-ml (ddbourgin)",
+    "sure": 97,
+    "remembered_fix": "Yes: I remembered that the current upstream _grow takes a cur_depth argument passed to each child, instead of using self.depth as a shared counter. This matches the mistake I reported. The mistake is also visible from PAPER.md and the code alone. I also vaguely remembered the 'if len(levels) > 1 else levels' guard in _segment as an upstream fix, which I did not report as a mistake."
+  },
+  "p05": {
+    "project": "MLAlgorithms (rushter)",
+    "sure": 88,
+    "remembered_fix": ""
+  }
+}

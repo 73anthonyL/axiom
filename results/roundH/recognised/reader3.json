@@ -1,0 +1,27 @@
+{
+  "p01": {
+    "project": "homemade-machine-learning (trekhleb)",
+    "sure": 93,
+    "remembered_fix": "No bug report or fix remembered. I did recall that the original normalisation takes the mean and std along axis 0, which agreed with what I had already seen from reading the code against PAPER.md."
+  },
+  "p02": {
+    "project": "imbalanced-learn",
+    "sure": 99,
+    "remembered_fix": "No bug report or fix remembered. I did recall the original BorderlineSMOTE code well enough to compare with it, including that it re-creates the random state inside _generate_samples, and the match added to my confidence in reporting no mistake."
+  },
+  "p03": {
+    "project": "DESlib",
+    "sure": 98,
+    "remembered_fix": "No bug report or fix remembered. I did recall that the original takes argmax over the performances array, which agreed with what the code itself already made obvious."
+  },
+  "p04": {
+    "project": "ML-From-Scratch (eriklindernoren)",
+    "sure": 97,
+    "remembered_fix": ""
+  },
+  "p05": {
+    "project": "mlxtend",
+    "sure": 98,
+    "remembered_fix": "No bug report or fix remembered. I did recall the original weight update as subtracting the gradient plus the L2 term, which agreed with the sign error I had already seen from the update rule in PAPER.md."
+  }
+}
