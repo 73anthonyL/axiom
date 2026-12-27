@@ -1,0 +1,20 @@
+{
+  "bug_a": {
+    "name": "first moment not stored",
+    "file": "bug_a/optim.py",
+    "line": 25,
+    "what": "AdamW never writes the updated first moment back, so momentum is always built from zero and beta1 has no accumulating effect."
+  },
+  "bug_b": {
+    "name": "incomplete LayerNorm gradient",
+    "file": "bug_b/layers.py",
+    "line": 60,
+    "what": "The backward pass omits the term from the derivative of the standard deviation."
+  },
+  "gap": {
+    "name": "batch size",
+    "file": "gap/config.py",
+    "line": 14,
+    "what": "Minibatch size 256 instead of 64."
+  }
+}

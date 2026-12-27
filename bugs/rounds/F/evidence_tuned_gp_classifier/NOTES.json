@@ -1,0 +1,20 @@
+{
+  "bug_a": {
+    "name": "posterior fitted on the tuning subset",
+    "file": "pipeline.py",
+    "line": 32,
+    "what": "The posterior is conditioned on the 300 rows used for hyperparameter tuning instead of on all training rows. PAPER.md says all training rows enter the likelihood."
+  },
+  "bug_b": {
+    "name": "triangle mismatch between cholesky and cho_solve",
+    "file": "posterior.py",
+    "line": 35,
+    "what": "scipy.linalg.cholesky returns the upper factor by default, but cho_solve on the next line is told that the factor is lower. It then reads only the diagonal (the lower triangle is zero), so the coefficients are the right-hand side divided by the squared diagonal, not the solution of the normal equations that PAPER.md describes."
+  },
+  "gap": {
+    "name": "number of landmarks",
+    "file": "config.py",
+    "line": 12,
+    "what": "PAPER.md states 400 landmarks; PAPER_gap.md does not give the number and gap/ uses 100, a common library default."
+  }
+}

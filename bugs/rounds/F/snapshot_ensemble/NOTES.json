@@ -1,0 +1,20 @@
+{
+ "bug_a": {
+  "name": "raw test features at prediction",
+  "file": "pipeline.py",
+  "line": 18,
+  "what": "The ensemble is evaluated on the unscaled Xte instead of the standardised Zte."
+ },
+ "bug_b": {
+  "name": "learning rate applied twice",
+  "file": "optim.py",
+  "line": 19,
+  "what": "The gradient is scaled by lr when entering the velocity and the velocity is scaled by lr again in the step, so the effective rate is lr squared."
+ },
+ "gap": {
+  "name": "momentum coefficient",
+  "file": "config.py",
+  "line": 14,
+  "what": "Paper omits momentum; gap uses plain SGD (0.0) instead of 0.9."
+ }
+}

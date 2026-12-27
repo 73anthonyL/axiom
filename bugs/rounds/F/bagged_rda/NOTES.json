@@ -1,0 +1,20 @@
+{
+  "bug_a": {
+    "name": "generator re-created for every member",
+    "file": "ensemble.py",
+    "line": 34,
+    "what": "The random generator is seeded inside the loop, so all 30 members get the same bootstrap sample and the same columns and the ensemble equals a single member. PAPER.md says the draws are independent across members."
+  },
+  "bug_b": {
+    "name": "pooled covariance centred on the overall mean",
+    "file": "covariance.py",
+    "line": 40,
+    "what": "The pooled covariance is computed from residuals around the overall mean, so it contains the spread between the classes. PAPER.md defines it as the within-class covariance, with each row centred on its own class mean."
+  },
+  "gap": {
+    "name": "share of columns per member",
+    "file": "settings.py",
+    "line": 15,
+    "what": "Each member sees 80% of the columns, a common column-sampling rate, instead of 50%. PAPER_gap.md does not state the share."
+  }
+}

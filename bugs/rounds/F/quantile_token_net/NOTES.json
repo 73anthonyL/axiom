@@ -1,0 +1,20 @@
+{
+  "bug_a": {
+    "name": "dropout active when predicting",
+    "file": "network.py",
+    "line": 43,
+    "what": "predict() calls forward() without train=False and forward() defaults to training mode, so test predictions are made with random dropout masks. PAPER.md says dropout is active only during training."
+  },
+  "bug_b": {
+    "name": "schedule fed update count instead of epochs",
+    "file": "training.py",
+    "line": 36,
+    "what": "The schedule is built with warm-up and total length in epochs (2 and 25) but is called with the number of updates done so far, so warm-up lasts 2 updates and the rate is zero once 25 updates are done. PAPER.md says the cosine ends with the last epoch."
+  },
+  "gap": {
+    "name": "base learning rate",
+    "file": "config.py",
+    "line": 22,
+    "what": "Peak AdamW learning rate is 0.001, the usual Adam default, instead of 0.005. PAPER_gap.md does not state the peak rate."
+  }
+}

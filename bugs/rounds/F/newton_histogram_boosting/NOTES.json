@@ -1,0 +1,20 @@
+{
+  "bug_a": {
+    "name": "generator re-seeded for every tree",
+    "file": "sampling.py",
+    "line": 18,
+    "what": "draw() builds a new generator from the same seed on each call, so all 80 trees get the same half of the rows and the same half of the columns; the other half is never used. PAPER.md says both subsets are drawn afresh for every round."
+  },
+  "bug_b": {
+    "name": "scores updated for sampled rows only",
+    "file": "booster.py",
+    "line": 35,
+    "what": "After each round only the rows drawn for the tree have their running scores updated, so the running scores of the other rows no longer equal the ensemble output and their later gradients are stale. PAPER.md says the scores of all training rows are updated after each round."
+  },
+  "gap": {
+    "name": "L2 penalty on leaf values",
+    "file": "config.py",
+    "line": 19,
+    "what": "PAPER.md states lambda = 10; PAPER_gap.md mentions the penalty without its value and gap/ uses 1.0, a common library default."
+  }
+}

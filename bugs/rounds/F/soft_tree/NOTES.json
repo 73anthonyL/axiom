@@ -1,0 +1,20 @@
+{
+ "bug_a": {
+  "name": "balance-penalty gradient sign",
+  "file": "objective.py",
+  "line": 37,
+  "what": "The derivative of the penalty with respect to alpha has the wrong sign, so training pushes nodes to send everything one way."
+ },
+ "bug_b": {
+  "name": "leaf reach order scrambled",
+  "file": "tree.py",
+  "line": 57,
+  "what": "Children are stacked on axis 1, giving all lefts then all rights instead of interleaved, so reach probabilities disagree with the node numbering used in the backward pass below depth 1."
+ },
+ "gap": {
+  "name": "tree depth",
+  "file": "settings.py",
+  "line": 8,
+  "what": "Paper omits the depth; gap uses 3 levels of splits instead of 4."
+ }
+}

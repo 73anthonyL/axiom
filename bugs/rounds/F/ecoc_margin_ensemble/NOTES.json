@@ -1,0 +1,20 @@
+{
+  "bug_a": {
+    "name": "squared distance as bandwidth",
+    "file": "bug_a/features.py",
+    "line": 12,
+    "what": "The median squared distance is used where the median distance is stated, making sigma far too large."
+  },
+  "bug_b": {
+    "name": "penalty scaled by row count",
+    "file": "bug_b/solver.py",
+    "line": 25,
+    "what": "Sample weights already sum to one per problem, yet the L2 penalty is multiplied by the number of rows."
+  },
+  "gap": {
+    "name": "kernel bandwidth rule",
+    "file": "gap/features.py",
+    "line": 7,
+    "what": "sigma = sqrt(columns * variance / 2) instead of the median pairwise distance."
+  }
+}

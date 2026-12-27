@@ -1,0 +1,20 @@
+{
+  "bug_a": {
+    "name": "bin means instead of sums",
+    "file": "bug_a/shapes.py",
+    "line": 24,
+    "what": "Per-bin gradient and Hessian are divided by the row count, so the ridge term of 2 swamps the Hessian and the step is not the stated -G/(H+2)."
+  },
+  "bug_b": {
+    "name": "centring offset dropped",
+    "file": "bug_b/backfit.py",
+    "line": 31,
+    "what": "The offset removed when centring is added to the training scores but not to the model intercept, so the predicting model differs from the fitted one."
+  },
+  "gap": {
+    "name": "number of bins",
+    "file": "gap/settings.py",
+    "line": 7,
+    "what": "Up to 256 quantile bins instead of 32."
+  }
+}

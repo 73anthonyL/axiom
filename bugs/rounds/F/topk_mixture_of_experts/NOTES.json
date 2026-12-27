@@ -1,0 +1,20 @@
+{
+  "bug_a": {
+    "name": "no evaluation mode at test time",
+    "file": "pipeline.py",
+    "line": 28,
+    "what": "model.eval() is never called after training, so gate noise (std 0.5) and expert dropout (rate 0.3) stay active when the test rows are predicted. PAPER.md says both are switched off at test time."
+  },
+  "bug_b": {
+    "name": "schedule advanced per epoch instead of per update",
+    "file": "train.py",
+    "line": 36,
+    "what": "WarmupCosine counts optimiser updates (total_steps = epochs * batches), but schedule.advance() is called once per epoch. The run ends inside the warm-up, far below the peak rate, and the cosine decay never happens. PAPER.md says the rate is adjusted after every update."
+  },
+  "gap": {
+    "name": "peak learning rate",
+    "file": "config.py",
+    "line": 23,
+    "what": "PAPER.md states a peak learning rate of 0.003; PAPER_gap.md does not state it and gap/ uses 0.001, the usual Adam default."
+  }
+}

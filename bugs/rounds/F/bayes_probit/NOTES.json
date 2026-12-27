@@ -1,0 +1,20 @@
+{
+ "bug_a": {
+  "name": "prior variance used as precision",
+  "file": "posterior.py",
+  "line": 14,
+  "what": "Adds tau^2 I instead of I / tau^2 to the precision, giving a far tighter prior than stated."
+ },
+ "bug_b": {
+  "name": "wrong triangular solve for posterior noise",
+  "file": "posterior.py",
+  "line": 30,
+  "what": "Solves L x = eps instead of L' x = eps, so weight draws have covariance (L'L)^-1 rather than (LL')^-1."
+ },
+ "gap": {
+  "name": "prior variance",
+  "file": "hyper.py",
+  "line": 12,
+  "what": "Paper omits the prior variance; gap uses 1 instead of 25."
+ }
+}

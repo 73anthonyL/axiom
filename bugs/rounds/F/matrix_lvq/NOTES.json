@@ -1,0 +1,20 @@
+{
+  "bug_a": {
+    "name": "best epoch chosen on the test rows",
+    "file": "pipeline.py",
+    "line": 25,
+    "what": "Returns the highest test accuracy over all epochs, so the epoch is selected on the test labels. PAPER.md reports the model after the last epoch and says test accuracy plays no part in any decision."
+  },
+  "bug_b": {
+    "name": "distances swapped in the cost derivative",
+    "file": "objective.py",
+    "line": 29,
+    "what": "The derivative of mu is 2 d- / (d+ + d-)^2 with respect to d+ and -2 d+ / (d+ + d-)^2 with respect to d-. The code uses each distance in its own derivative instead of the opposite one, so the updates are not the gradient of the cost stated in PAPER.md."
+  },
+  "gap": {
+    "name": "prototypes per class",
+    "file": "settings.py",
+    "line": 14,
+    "what": "One prototype per class, a common choice for generalised LVQ, instead of three. PAPER_gap.md does not state the number."
+  }
+}
