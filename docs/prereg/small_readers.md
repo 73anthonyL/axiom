@@ -91,7 +91,8 @@ more true claims, 10 of 78 against 4.
 - **Sonnet is at least as good as Opus here:** +0.024 (0.000 to +0.055). One run each, so I would not call it
   better.
 - **Against `16 runs, trained`** (0.762 on the main score): Haiku +0.130 (0.047 to 0.223), Sonnet +0.211 (0.138 to
-  0.287).
+  0.287). On Linux this rival is 1.6 points stronger, so the leads are +0.114 (0.034 to 0.205) and +0.195
+  (0.121 to 0.271).
 
 ## What the small model gets wrong
 
