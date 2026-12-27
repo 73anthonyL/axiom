@@ -5,6 +5,10 @@ paper forgot to say, bad luck, or is the paper wrong?
 
 axiom answers in that order, and only accuses the paper when nothing else explains the gap.
 
+The benchmark's own grader can be wrong too. `axiom-graders`, a command and a
+[GitHub Action](docs/graders.md#as-a-check-of-pull-requests), tests graders without a language model. It found that
+[8.6% of the questions of NQ-Open](#is-the-benchmarks-grader-right) can never be marked right in lm-evaluation-harness.
+
 | Step | What happens | Verdict if it explains the miss |
 |---|---|---|
 | Read | An LLM compares the code with the paper and proposes exact repairs | none yet |
