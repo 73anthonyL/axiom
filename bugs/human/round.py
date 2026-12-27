@@ -2,7 +2,9 @@
 knowledge. They use axiom.exam unchanged, except for who reads what.
 
     round.py describe SRC OUT              the fixed versions only, for whoever writes the papers
-    round.py pack ROUND OUT KEY.json       two readers per group of programs
+    round.py pack ROUND OUT KEY.json [PAPERS]
+                                           two readers per group of programs; PAPERS replaces the
+                                           method sections
     round.py cases ROUND OUT.jsonl         the four kinds of case that need no invented fault
 
 Two readers share each program: one gets the fixed version and the other the broken one. No reader
@@ -37,7 +39,7 @@ def describe(src: str, out: str) -> None:
             shutil.copyfile(f, dest / f.name)
 
 
-def pack(root: str, out: str, key_file: str) -> None:
+def pack(root: str, out: str, key_file: str, papers: str | None = None) -> None:
     sources, master, groups = settings(root)
     project = {k: v["project"] for k, v in sources.items()}
     order = sorted(exam.codebases(root), key=lambda cb: (project[cb.name], cb.name))
@@ -53,7 +55,7 @@ def pack(root: str, out: str, key_file: str) -> None:
             for i, (cb, version) in enumerate(shown, 1):
                 dest = Path(out) / reader / f"p{i:02d}"
                 dest.mkdir(parents=True)
-                shutil.copyfile(cb / "PAPER.md", dest / "PAPER.md")
+                shutil.copyfile(Path(papers or root) / cb.name / "PAPER.md", dest / "PAPER.md")
                 for f in sorted((cb / version).glob("*.py")):
                     shutil.copyfile(f, dest / f.name)
                 key[f"{reader}/p{i:02d}"] = [cb.name, version]

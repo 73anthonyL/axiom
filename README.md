@@ -48,7 +48,7 @@ finding a mistake from remembering it: [docs/prereg/human_mistakes.md](docs/prer
 
 So the same tool was tested again on 23 mistakes from nine projects such as aeon, fairlearn and pyod, all
 fixed between 2026-11-11 and 2026-12-25. The readers' knowledge ends in October 2026. 216 cases,
-registered in advance, graded once: **97.9% against 76.2%** (+21.8, interval 14.0 to 29.4). The readers found
+registered in advance, graded once: **97.9% against 76.2%** (+21.8, interval 14.0 to 29.4; +20.2 on Linux). The readers found
 21 of the 23 mistakes and raised no false alarm on the 23 fixed programs. axiom called 2 of 78 true claims
 false, the trained classifier 15.
 
