@@ -1,0 +1,72 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "stl.py",
+        "old": "        # reset buffers\n        for i in range(n):\n            seasonal_buf[i] = 0.0\n            trend_buf[i] = 0.0\n\n        for _ in range(inner_loops):",
+        "new": "        # each robustness pass starts from the trend of the previous pass\n        for _ in range(inner_loops):",
+        "why": "PAPER.md applies STL with two robustness updates, and in STL only the very first pass starts from a zero trend while every later robustness pass detrends with the trend of the pass before; resetting it to zero means that, with one inner pass, the seasonal part is always estimated on a series that was never detrended.",
+        "confidence": 90
+      }
+    ],
+    "open_choices": [
+      {
+        "setting": "the loess window of the trend smoother in STL (the code falls back to the default formula, which gives 9 for period 4)",
+        "file": "pipeline.py",
+        "old": "period, robust=True",
+        "values": [
+          "period, trend=5, robust=True",
+          "period, trend=7, robust=True",
+          "period, trend=13, robust=True"
+        ]
+      },
+      {
+        "setting": "the degree of the local polynomials in the seasonal and trend loess smoothers",
+        "file": "stl.py",
+        "old": "seasonal_deg: int = 1,\n        trend_deg: int = 1,",
+        "values": [
+          "seasonal_deg: int = 0,\n        trend_deg: int = 1,",
+          "seasonal_deg: int = 0,\n        trend_deg: int = 0,",
+          "seasonal_deg: int = 1,\n        trend_deg: int = 0,"
+        ]
+      },
+      {
+        "setting": "the number of inner (seasonal/trend) passes in each robustness pass of STL",
+        "file": "pipeline.py",
+        "old": "inner_iter=1",
+        "values": [
+          "inner_iter=2",
+          "inner_iter=5"
+        ]
+      }
+    ]
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "the regularisation strength of the logistic regressions",
+        "file": "pipeline.py",
+        "old": "LogisticRegression(max_iter=300, random_state=seed)",
+        "values": [
+          "LogisticRegression(C=0.01, max_iter=300, random_state=seed)",
+          "LogisticRegression(C=0.1, max_iter=300, random_state=seed)",
+          "LogisticRegression(C=10.0, max_iter=300, random_state=seed)",
+          "LogisticRegression(C=100.0, max_iter=300, random_state=seed)"
+        ]
+      }
+    ]
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "kde.py",
+        "old": "        self.kde_.fit(X)",
+        "new": "        self.kde_.set_params(bandwidth=self.bandwidth)\n        self.kde_.fit(X)",
+        "why": "PAPER.md chooses the bandwidth from {0.2, 0.35, 0.6, 1.0, 1.7} on held-out data, but the inner KernelDensity is built once in __init__ with bandwidth 1.0 and set_params on the detector never reaches it, so every candidate and the final model use 1.0.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "lag_wrapper.py",
+        "old": "np.argmax(1 - cum_expl_var < 1e-6)",
+        "new": "int(np.argmax(1 - cum_expl_var < 1e-6)) + 1",
+        "why": "PAPER.md fits the classifier to the PCA component scores with no truncation, but argmax returns the zero-based index of the component that completes the variance, so using it as a count drops that last needed component.",
+        "confidence": 82
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Whether the first Fourier coefficient (the window mean) is dropped before forming the SFA words; the Temporal Dictionary Ensemble searches over both options and PAPER.md does not say which was used.",
+        "file": "pipeline.py",
+        "old": "norm=True",
+        "values": ["norm=False", "norm=True"]
+      }
+    ]
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "label = (ytr == c).astype(np.uint8)",
+        "new": "label = (ytr == c).astype(np.int64)",
+        "why": "PAPER.md selects the penalty with the lowest misclassification rate, but with unsigned 8-bit labels the subtraction label - prediction in ErrorRate.gamma wraps 0 - 1 to 255, so every false positive counts as 255 errors and the wrong penalty is selected.",
+        "confidence": 96
+      }
+    ],
+    "open_choices": []
+  }
+}

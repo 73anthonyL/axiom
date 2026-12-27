@@ -1,0 +1,48 @@
+{
+  "p01": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Strength of the L2 regularisation of the logistic regressions (the code silently uses the library default C = 1)",
+        "file": "pipeline.py",
+        "old": "LogisticRegression(max_iter=300, random_state=seed)",
+        "values": [
+          "LogisticRegression(C=0.01, max_iter=300, random_state=seed)",
+          "LogisticRegression(C=0.1, max_iter=300, random_state=seed)",
+          "LogisticRegression(C=10.0, max_iter=300, random_state=seed)",
+          "LogisticRegression(C=100.0, max_iter=300, random_state=seed)"
+        ]
+      }
+    ]
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "ecod.py",
+        "old": "self.U_r = -1 * np.log(column_ecdf(-X))",
+        "new": "self.U_r = -1 * np.log(column_ecdf(-X.astype(np.float64)))",
+        "why": "PAPER.md needs the right-tail empirical probability P(X >= x), but the levels arrive as uint8, so -X wraps around (0 stays 0 while 1..7 become 255..249) and level 0 is ranked as the most extreme right-tail value instead of the least, which corrupts the right-tail and skewness-corrected terms.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Whether the first Fourier coefficient (the window mean) is dropped before the words are formed",
+        "file": "pipeline.py",
+        "old": "norm=True",
+        "values": [
+          "norm=False",
+          "norm=True"
+        ]
+      }
+    ]
+  }
+}

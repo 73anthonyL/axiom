@@ -1,0 +1,57 @@
+{
+  "p01": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Strength of the L2 penalty of the one-against-rest logistic regressions (the code silently uses the library default C = 1)",
+        "file": "pipeline.py",
+        "old": "LogisticRegression(max_iter=500, random_state=seed)",
+        "values": [
+          "LogisticRegression(C=0.01, max_iter=500, random_state=seed)",
+          "LogisticRegression(C=0.1, max_iter=500, random_state=seed)",
+          "LogisticRegression(C=10.0, max_iter=500, random_state=seed)",
+          "LogisticRegression(C=100.0, max_iter=500, random_state=seed)"
+        ]
+      }
+    ]
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "stats.py",
+        "old": "    if X.shape[0] % 2 == 1:",
+        "new": "    if X.shape[0] * q != idx:",
+        "why": "PAPER.md takes the lower and upper quartile of each interval, but the code decides whether to average two order statistics from the parity of the length, which is right only for the median: for even lengths not divisible by 4 both quartiles are shifted down, and for length 2 the lower quartile reads s[-1], so all three features equal the median.",
+        "confidence": 92
+      }
+    ],
+    "open_choices": [
+      {
+        "setting": "Smallest number of points an interval must hold to be used (PAPER.md only says 'at most 21 features')",
+        "file": "pipeline.py",
+        "old": "MIN_POINTS = 2",
+        "values": [
+          "MIN_POINTS = 1",
+          "MIN_POINTS = 3",
+          "MIN_POINTS = 4"
+        ]
+      }
+    ]
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "t.py",
+        "old": "    def fit(Y):\n        _, m, s = dist.fit(Y, fdf=TFixedDf.fixed_df)",
+        "new": "    @classmethod\n    def fit(cls, Y):\n        _, m, s = dist.fit(Y, fdf=cls.fixed_df)",
+        "why": "PAPER.md fits the location and scale of a Cauchy distribution by maximum likelihood, but fit always uses the base class's 3 degrees of freedom, so the parameters are those of a t distribution with df = 3 and are then plugged into a Cauchy density.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "p01": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Whether the zero-frequency Fourier coefficient (the window mean) is dropped before the words are formed; the Temporal Dictionary Ensemble uses both variants and PAPER.md names neither.",
+        "file": "pipeline.py",
+        "old": "norm=True",
+        "values": ["norm=False", "norm=True"]
+      }
+    ]
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "How many principal components (or what share of the variance) are kept for the naive Bayes classifier.",
+        "file": "lag_wrapper.py",
+        "old": "n_components=1 - 1e-6",
+        "values": ["n_components=0.9", "n_components=0.95", "n_components=0.99", "n_components=None"]
+      }
+    ]
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "bayesian_lin_reg.py",
+        "old": "new_ss = np.eye(new_cap, dtype=np.float64) * diag",
+        "new": "new_ss = np.eye(new_cap, dtype=np.float64) * self.alpha",
+        "why": "PAPER.md gives the weights a prior precision of alpha = 0.01, but the posterior precision matrix (to which beta * X^T X is added and which is then inverted) starts at 1/alpha = 100 on its diagonal, a far stronger shrinkage.",
+        "confidence": 96
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": []
+  }
+}

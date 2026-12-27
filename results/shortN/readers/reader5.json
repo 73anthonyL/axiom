@@ -1,0 +1,37 @@
+{
+  "p01": {"mistakes": [], "open_choices": []},
+  "p02": {"mistakes": [], "open_choices": []},
+  "p03": {
+    "mistakes": [
+      {
+        "file": "subsampling.py",
+        "old": "    rng = np.random.default_rng(seed)",
+        "new": "    rng = np.random.RandomState(seed)",
+        "why": "PAPER.md says the 400 examples are drawn 'keeping each feature vector with its label', but the labels are sampled with default_rng(seed) while the feature table is sampled with RandomState(seed), so the two draws pick different rows and the labels no longer belong to their features.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Penalty strength of the ridge regressions used for the outcome and effect models",
+        "file": "pipeline.py",
+        "old": "Ridge(alpha=10.0)",
+        "values": ["Ridge(alpha=0.1)", "Ridge(alpha=1.0)", "Ridge(alpha=100.0)", "Ridge(alpha=1000.0)"]
+      },
+      {
+        "setting": "Take-up probabilities of the simulated encouragement trial (strength of the instrument and how much take-up depends on the true label)",
+        "file": "pipeline.py",
+        "old": "TAKE_ASSIGNED = np.array([0.6, 0.9])\nTAKE_UNASSIGNED = np.array([0.1, 0.4])",
+        "values": [
+          "TAKE_ASSIGNED = np.array([0.8, 0.95])\nTAKE_UNASSIGNED = np.array([0.05, 0.2])",
+          "TAKE_ASSIGNED = np.array([0.8, 0.8])\nTAKE_UNASSIGNED = np.array([0.2, 0.2])",
+          "TAKE_ASSIGNED = np.array([0.4, 0.7])\nTAKE_UNASSIGNED = np.array([0.2, 0.5])"
+        ]
+      }
+    ]
+  }
+}

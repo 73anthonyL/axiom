@@ -1,0 +1,65 @@
+{
+ "p01": {
+  "mistakes": [
+   {
+    "file": "ecod.py",
+    "old": "            original_size = X.shape[0]\n            X = np.concatenate((self.X_train, X), axis=0)\n        self.U_l = -1 * np.log(column_ecdf(X))\n        self.U_r = -1 * np.log(column_ecdf(-X))\n\n        skewness = np.sign(skew(X, axis=0))\n",
+    "new": "            # tail probabilities of each row against the training rows and the row itself\n            original_size = X.shape[0]\n            train = np.sort(self.X_train, axis=0)\n            n = train.shape[0]\n            left = np.column_stack(\n                [np.searchsorted(train[:, j], X[:, j], side=\"right\")\n                 for j in range(X.shape[1])])\n            right = np.column_stack(\n                [n - np.searchsorted(train[:, j], X[:, j], side=\"left\")\n                 for j in range(X.shape[1])])\n            self.U_l = -1 * np.log((left + 1) / (n + 1))\n            self.U_r = -1 * np.log((right + 1) / (n + 1))\n            skewness = np.sign(skew(self.X_train, axis=0))\n        else:\n            self.U_l = -1 * np.log(column_ecdf(X))\n            self.U_r = -1 * np.log(column_ecdf(-X))\n            skewness = np.sign(skew(X, axis=0))\n",
+    "why": "PAPER.md fits one detector per class, but the whole test set (all classes) is pooled with the class's training rows to compute the empirical tail probabilities and the skewness, so each class's detector is refitted on test rows and a test example's score depends on the other test examples.",
+    "confidence": 62
+   }
+  ],
+  "open_choices": []
+ },
+ "p02": {
+  "mistakes": [
+   {
+    "file": "kshape.py",
+    "old": "            dist_plus_mu = numpy.sum(numpy.linalg.norm(Xp - mu_k, axis=(1, 2)))\n            dist_minus_mu = numpy.sum(numpy.linalg.norm(Xp + mu_k, axis=(1, 2)))\n",
+    "new": "            Xp_i = Xp[:, :, i:i + 1]\n            dist_plus_mu = numpy.sum(numpy.linalg.norm(Xp_i - mu_k, axis=(1, 2)))\n            dist_minus_mu = numpy.sum(numpy.linalg.norm(Xp_i + mu_k, axis=(1, 2)))\n",
+    "why": "PAPER.md represents each class by its k-Shape centroid over three channels, but the sign of channel i's eigenvector is chosen by comparing it with all channels at once (broadcast) instead of with channel i, so a channel of the centroid can come out flipped.",
+    "confidence": 90
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "How the first and second differences are computed and aligned to the length of the series (central, backward, forward or trimmed)",
+    "file": "pipeline.py",
+    "old": "    change = np.gradient(X, axis=1)\n    return np.stack([X, change, np.gradient(change, axis=1)], axis=2)",
+    "values": [
+     "    change = np.diff(X, axis=1, prepend=X[:, :1])\n    return np.stack([X, change, np.diff(change, axis=1, prepend=change[:, :1])], axis=2)",
+     "    change = np.diff(X, axis=1, append=X[:, -1:])\n    return np.stack([X, change, np.diff(change, axis=1, append=change[:, -1:])], axis=2)",
+     "    change = np.diff(X, axis=1)\n    return np.stack([X[:, 2:], change[:, 1:], np.diff(change, axis=1)], axis=2)"
+    ]
+   }
+  ]
+ },
+ "p03": {
+  "mistakes": [],
+  "open_choices": []
+ },
+ "p04": {
+  "mistakes": [
+   {
+    "file": "unit_selection.py",
+    "old": "        benefit = (\n            (beta - theta) * segment_prob[:, segment_name == \"AC\"]\n            + (gamma - beta) * segment_prob[:, segment_name == \"AD\"]\n            + theta\n        )\n",
+    "new": "        pr_ac = segment_prob[:, segment_name == \"AC\"]\n        pr_ad = segment_prob[:, segment_name == \"AD\"]\n        pr_nd = segment_prob[:, segment_name == \"ND\"]\n        pr_nc = segment_prob[:, segment_name == \"NC\"]\n\n        # success probabilities given treatment and given control\n        pr_y1_w1 = pr_ac / (pr_ac + pr_nd)\n        pr_y1_w0 = pr_ad / (pr_ad + pr_nc)\n\n        benefit = (beta - theta) * pr_y1_w1 + (gamma - beta) * pr_y1_w0 + theta\n",
+    "why": "PAPER.md defines the payoff as the difference in success probability between treatment and control, i.e. Pr(Y=1|W=1,x) - Pr(Y=1|W=0,x), but the code subtracts the joint probabilities Pr(Y=1,W=1|x) and Pr(Y=1,W=0|x), which are weighted by the 30/70 treatment shares.",
+    "confidence": 86
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "Strength of the l2 penalty of the logistic regressions",
+    "file": "pipeline.py",
+    "old": "alpha=10.0",
+    "values": [
+     "alpha=0.01",
+     "alpha=0.1",
+     "alpha=1.0",
+     "alpha=100.0"
+    ]
+   }
+  ]
+ }
+}

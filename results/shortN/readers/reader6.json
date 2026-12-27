@@ -1,0 +1,65 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "The probabilities of taking the answer when assigned and when not assigned, for rows of other classes and of the class, in the simulated encouragement trial",
+    "file": "pipeline.py",
+    "old": "TAKE_ASSIGNED = np.array([0.6, 0.9])\nTAKE_UNASSIGNED = np.array([0.1, 0.4])",
+    "values": [
+     "TAKE_ASSIGNED = np.array([0.5, 0.8])\nTAKE_UNASSIGNED = np.array([0.2, 0.5])",
+     "TAKE_ASSIGNED = np.array([0.8, 0.9])\nTAKE_UNASSIGNED = np.array([0.1, 0.2])",
+     "TAKE_ASSIGNED = np.array([0.9, 0.95])\nTAKE_UNASSIGNED = np.array([0.05, 0.1])"
+    ]
+   },
+   {
+    "setting": "The penalty of the ridge regressions for the outcome and the effect",
+    "file": "pipeline.py",
+    "old": "Ridge(alpha=10.0)",
+    "values": [
+     "Ridge(alpha=0.1)",
+     "Ridge(alpha=1.0)",
+     "Ridge(alpha=100.0)"
+    ]
+   },
+   {
+    "setting": "The strength of the penalty of the logistic regressions for take-up",
+    "file": "pipeline.py",
+    "old": "LogisticRegression(alpha=10.0, max_iter=200)",
+    "values": [
+     "LogisticRegression(alpha=0.01, max_iter=200)",
+     "LogisticRegression(alpha=1.0, max_iter=200)",
+     "LogisticRegression(alpha=100.0, max_iter=200)"
+    ]
+   }
+  ]
+ },
+ "p02": {
+  "mistakes": [
+   {
+    "file": "normal.py",
+    "old": "        _, s = sp.stats.norm.fit(Y)\n        return s",
+    "new": "        _, s = sp.stats.norm.fit(Y, floc=0)\n        return np.array([np.log(s)])",
+    "why": "PAPER.md boosts log σ of a normal with mean fixed at zero, but the starting value of the log σ parameter is set to σ itself (and to the spread around the sample mean instead of around zero), so boosting starts from σ = exp(s) > 1 instead of the marginal root mean square of the indicator, which 8 iterations do not undo.",
+    "confidence": 90
+   }
+  ],
+  "open_choices": []
+ },
+ "p03": {
+  "mistakes": [
+   {
+    "file": "split.py",
+    "old": "    avg = len(X) / float(n_intervals)\n    output = []\n    beginning = 0.0\n\n    while beginning < len(X):\n        output.append(X[int(beginning) : int(beginning + avg)])\n        beginning += avg\n",
+    "new": "    output = []\n\n    for i in range(n_intervals):\n        start = i * len(X) // n_intervals\n        end = (i + 1) * len(X) // n_intervals\n        output.append(X[start:end])\n",
+    "why": "PAPER.md divides the series into up to 15 intervals of at least two points, but the running float sum of the interval length can end just below the series length (for example with 13 or 64 features), so the last interval loses the last feature and an extra one-point interval with slope 0 is added.",
+    "confidence": 68
+   }
+  ],
+  "open_choices": []
+ },
+ "p04": {
+  "mistakes": [],
+  "open_choices": []
+ }
+}
