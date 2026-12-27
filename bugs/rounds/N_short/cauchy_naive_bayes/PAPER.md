@@ -1,0 +1,3 @@
+# Method
+
+We use a naive Bayes classifier with Cauchy class-conditional densities on principal components. The heavy tails of the Cauchy distribution limit the influence that a single extreme coordinate can have on the decision. Features are standardised and projected onto the leading 8 principal components, both estimated on the training set. For each class and component, the location and scale of a Cauchy distribution are fitted by maximum likelihood. Class priors are the training frequencies, and a test point is assigned to the class with the highest posterior. No hyperparameters are tuned. We report accuracy on the test set.

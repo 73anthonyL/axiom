@@ -1,0 +1,3 @@
+# Method
+
+We train one-against-rest logistic regressions under an error rate parity constraint, using the grid search variant of the reductions approach of Agarwal et al. Each binary model should err equally often in two groups, formed by splitting the training rows at the median of the first feature. For each class, we fit cost-sensitive models for 9 Lagrange multipliers between −2 and 2 and keep the one with the best equal-weight trade-off between training error and constraint violation. Features are standardised, and test points receive the class with the largest predicted probability. We report test accuracy.

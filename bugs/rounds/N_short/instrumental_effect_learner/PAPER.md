@@ -1,0 +1,3 @@
+# Method
+
+We classify by estimating, for every class, the effect of answering "this is the class" with a doubly robust instrumental variable (DRIV) learner. For each class we simulate an encouragement trial on the training rows: a random assignment serves as the instrument, taking the answer is the treatment, and the outcome is whether the answer is right. Take-up is modelled by cross-fitted logistic regressions, and the outcome and effect models are ridge regressions on standardised features, with sample splitting over three folds. A test point receives the class with the largest estimated effect. We report test accuracy.

@@ -1,0 +1,3 @@
+# Method
+
+We cast classification as counterfactual unit selection (Li and Pearl, 2019): for each point we ask which class answer has the largest expected payoff. For every class we simulate a randomised trial in which 30% of the training rows are answered "this is the class" and the others "this is not the class"; the outcome is whether the answer is right. Compliers pay 1, defiers −1, all others 0, so the payoff is the difference in success probability between treatment and control. Both probabilities are estimated by ℓ2-penalised logistic regressions on standardised features. We report test accuracy.

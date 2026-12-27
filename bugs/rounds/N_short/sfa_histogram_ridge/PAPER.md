@@ -1,0 +1,3 @@
+# Method
+
+Each example is represented by a histogram of Symbolic Fourier Approximation (SFA) words, which is classified with ridge regression. We use at most 300 training examples and read each as a series over its standardised features, in the given order. A sliding window of length 8 is Fourier transformed and discretised into words of 8 letters from an alphabet of four, with breakpoints from equal-depth Multiple Coefficient Binning. The word counts, without numerosity reduction, are passed to a ridge classifier whose penalty is chosen by leave-one-out cross-validation. We report accuracy on the test set.

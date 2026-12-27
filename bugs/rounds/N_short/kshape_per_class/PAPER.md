@@ -1,0 +1,3 @@
+# Method
+
+We use a nearest-centroid classifier in which each class is represented by one k-Shape centroid and similarity is the shift-invariant, shape-based cross-correlation. At most 400 training examples are used. Each example is read as a series over its standardised features, with its first and second differences as additional channels, and every channel is z-normalised. k-Shape with a single cluster is run on the examples of each class for at most 10 iterations, with all channels sharing one shift. A test example receives the class whose centroid is most similar. We report accuracy on the test set.

@@ -1,0 +1,3 @@
+# Method
+
+We combine a divergence filter from uplift modelling with one-against-rest logistic regression. Features are cut at their training quartiles into binary indicators. For each class, we set up an experiment in which the treatment arm answers "this is the class", the control arm answers "this is not the class", and the outcome is whether the answer is right. Indicators are ranked by the gain in Kullback–Leibler divergence between the outcome rates of the arms, and the top 10 are kept. An ℓ2-penalised logistic regression on these indicators separates the class from the rest. We report test accuracy.

@@ -1,0 +1,3 @@
+# Method
+
+We classify with Bayesian linear regression on class indicators, using the conjugate Gaussian model with known noise precision (Bishop, 2006). Features are standardised with training statistics. For each class, a separate one-versus-rest regression is fitted to targets of +1 and −1. The weights have a zero-mean isotropic Gaussian prior with precision α = 0.01, and the noise precision is β = 1; both are fixed in advance. The posterior is updated sequentially in a single pass over mini-batches of 50. A test example is assigned to the class with the largest predictive mean. We report test accuracy.

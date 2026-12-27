@@ -1,0 +1,3 @@
+# Method
+
+We classify with one unsupervised outlier detector per class, using ECOD (empirical-cumulative-distribution-based outlier detection). Every feature is first quantised to 8 equal-width levels over its training range. ECOD then sums, over features, the largest of the left-tail, right-tail and skewness-corrected negative log empirical tail probabilities. Each test example is assigned to the class whose detector gives it the lowest outlier score; raw scores are compared directly across classes, without a class prior. The detector has no parameters to tune, and the procedure is deterministic. We report accuracy on the test set.

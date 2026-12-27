@@ -1,0 +1,3 @@
+# Method
+
+We treat classification as one-step-ahead forecasting of a label series with exogenous variables. The training examples are put in a random order; their labels form the series, and their feature vectors are the exogenous variables. With one autoregressive lag, the input at each step is the current feature vector joined with the preceding label. The inputs are standardised and transformed by principal component analysis, and a Gaussian naive Bayes classifier is fitted to the component scores. Every test example is forecast independently as the step immediately after the training series. We report accuracy on the test set.

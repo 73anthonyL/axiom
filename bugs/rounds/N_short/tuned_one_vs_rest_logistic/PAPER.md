@@ -1,0 +1,3 @@
+# Method
+
+We use one-against-rest logistic regression with an ℓ2 penalty whose strength is chosen separately for every class. Features are standardised with training statistics. For each class, binary models with penalty strengths α ∈ {0.1, 1, 10, 100, 1000} are fitted on two thirds of the training set, and the one with the lowest misclassification rate on the remaining third, held out by a stratified split, is selected. The binary model is then refitted on all training rows with the selected penalty. A test point is assigned to the class with the largest predicted probability. We report test accuracy.

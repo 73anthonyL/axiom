@@ -1,0 +1,3 @@
+# Method
+
+We turn the unsupervised outlier detector ECOD (empirical-cumulative-distribution-based outlier detection) into a classifier by fitting one detector per class. ECOD sums, over features, the largest of the left-tail, right-tail and skewness-corrected negative log empirical tail probabilities. The scores under each class are converted to outlier probabilities by min–max scaling with the range of that class's training scores. Each test example is assigned to the class under which its outlier probability is smallest. The method uses the raw features, has no tuned parameters and is deterministic. We report accuracy on the test set.

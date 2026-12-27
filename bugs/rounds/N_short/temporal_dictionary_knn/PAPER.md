@@ -1,0 +1,3 @@
+# Method
+
+We use a single dictionary classifier in the style of the Temporal Dictionary Ensemble. Each example is read as a series over its standardised features, in the given order. A sliding window of length 8 is turned into Symbolic Fourier Approximation (SFA) words of 8 letters from an alphabet of four, with breakpoints from equal-depth Multiple Coefficient Binning. Words, counted with numerosity reduction, and bigrams of non-overlapping windows are collected in one histogram. A test example receives the label of its nearest training example under histogram intersection. We report accuracy on the test set.
