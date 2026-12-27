@@ -91,6 +91,22 @@ and 5% to 15% of the models gain 5 or more.
 
 **If test 1 fails**, the estimated scores are not published as corrections. The failure is. The one model of part 2 that I had seen: 17 of 48 right (35%).
 
+## Part 4: did it change the ranking? (added 2026-12-27, before it was computed)
+
+The leaderboard ranked models by the average of six tests, and GSM8K was one of them. The final table is still public
+([contents](https://huggingface.co/datasets/open-llm-leaderboard-old/contents), 7,260 rows). When I wrote this I had read only its column names and first row,
+and the estimates of part 3 without four of the five models of its test 1.
+
+**Method.** One row per model: the one whose GSM8K score is the score that I counted, within 0.01. If several fit, the first. Models marked
+as flagged (contaminated) are left out, as in the leaderboard's own default view. New average = old average + the estimated gain on GSM8K / 6. Both averages are
+ranked among the same models. Every cut answer is also drawn as right or wrong with its fitted chance, 200 times, for intervals.
+
+**Main numbers:** the median change of rank, the share of models that move 100 places or more, and how many of the first 100 leave the first 100.
+
+**Prediction.** Median change 50 to 150 places. 10 to 30 of the first 100 leave. I had seen that 40 of the first 100 *by GSM8K alone* would leave.
+
+**Published only if test 1 of part 3 holds.** Even then these are estimates: they say how much the ranking depended on the colon, not which model was better.
+
 ## Results
 
 Run once on 2026-12-27 after the tag `leaderboard-frozen`, about 35 minutes on a laptop, without running a model. Every row: `results/leaderboard/models.csv`.

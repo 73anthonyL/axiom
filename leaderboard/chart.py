@@ -60,7 +60,8 @@ def draw(lost: list[float], style: str) -> str:
                     f"Each column spans {STEP} points; its height is the number of models."))
     edge = LEFT + 10 / STEP * slot
     out += [f'<rect x="{edge + 78:.1f}" y="{TOP + 82}" width="10" height="10" fill="{high}"/>',
-            text(edge + 94, TOP + 91, f"{above:,} models were cut on more than 10%", ink, 13, weight=600),
+            text(edge + 94, TOP + 91, f"{above:,} models were cut on more than 10%", ink, 13,
+                 weight=600),
             text(edge + 94, TOP + 109, "A cut answer is a lost chance, not always a lost point.")]
     return "\n".join([*out, "</svg>\n"])
 

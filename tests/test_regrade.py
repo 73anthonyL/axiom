@@ -2,10 +2,13 @@
 import sys
 from pathlib import Path
 
+import numpy as np
 import pytest
 
 sys.path.insert(0, str(Path(__file__).parent.parent / "leaderboard"))
 regrade = pytest.importorskip("regrade")
+chart = pytest.importorskip("chart")
+estimate = pytest.importorskip("estimate")
 
 
 @pytest.mark.parametrize("kept, whole, tokens, how", [
@@ -70,3 +73,36 @@ def test_the_summary_counts_models_and_answers():
     assert out["cut share"]["median"] == 21.5
     assert out["models above"]["10%"] == [31, 77.5]
     assert out["kinds"]["seen"] == 40
+
+
+def test_the_fit_recovers_the_chances_of_answers_it_did_not_see():
+    draw = np.random.default_rng(1)
+    ability, ease = draw.normal(0, 1.5, 300), draw.normal(0, 1, 200)
+    true = 1 / (1 + np.exp(-(ability[:, None] + ease)))
+    right, seen = draw.random(true.shape) < true, draw.random(true.shape) < 0.8
+    chance = estimate.fit(right, seen)
+    assert abs(chance - true)[~seen].mean() < 0.05
+    changed = estimate.fit(right ^ ~seen, seen)      # answers it may not use make no difference
+    assert np.allclose(chance, changed)
+
+
+def test_the_fit_stays_finite_for_a_model_that_is_always_right_or_always_cut():
+    right = np.array([[1, 1, 1], [0, 0, 0], [1, 0, 1], [1, 1, 0]], dtype=bool)
+    seen = np.ones_like(right)
+    seen[3] = False
+    chance = estimate.fit(right, seen)
+    assert np.isfinite(chance).all() and chance[0].min() > chance[2].min() > chance[1].max()
+
+
+def test_auc_counts_ties_as_half():
+    right = np.array([True, False, True, False])
+    assert estimate.auc(np.array([.9, .1, .8, .2]), right) == 1
+    assert estimate.auc(np.array([.5, .5, .5, .5]), right) == 0.5
+    assert estimate.auc(np.array([.9, .9, .1, .2]), right) == 0.375
+
+
+def test_the_chart_shows_the_published_numbers():
+    lost = chart.shares()
+    assert len(lost) == 6447 and sum(x > 10 for x in lost) == 1772
+    for style in chart.STYLE:
+        assert (chart.OUT / f"cut-{style}.svg").read_text() == chart.draw(lost, style)
