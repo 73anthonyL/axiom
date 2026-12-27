@@ -1,7 +1,7 @@
 # How many leaderboard answers did a colon cut off?
 
 STATUS: registered 2026-12-27, before any of the 6,955 models of the main part was opened. Nothing above the
-line "Results" changes after that commit.
+line "Results" changes after that commit, except for parts that were added later and say so.
 
 ## Question
 
@@ -67,6 +67,29 @@ models on the leaderboard that fit into 8 GB of memory, mostly as 4-bit copies. 
 24 uncut questions each are answered from the start: a 4-bit copy is not the leaderboard's model, and this shows how much that matters.
 
 Small models get few questions right, so their share says little about large ones. For those only the reruns by Abacus AI exist.
+
+## Part 3: what would the scores have been? (added 2026-12-27, before it was computed)
+
+Written after the results of part 1 below and after one of the five models of part 2, and before I looked at the other four.
+
+**The idea.** Llama-3-70B-Instruct scored 85.4% and was cut on 5.8% of the questions. If its cut answers had been as good as its
+others, it would have scored 90.7%. Abacus AI's rerun gave 90.9%. That is one model, and I had seen it when I wrote this.
+
+**The estimate.** A Rasch model, the usual one for exams: the chance that a model gets a question right depends on the
+model's ability plus the question's ease, on the log-odds scale. It is fitted on all answers of the sorted models that were not cut (a
+point or no point, `unknown` left out), with a light penalty of 0.05 x² on every ability and every ease so that they stay finite.
+Estimated score = the points a model has + the fitted chance of every cut answer. This assumes that an answer that was cut is as good as one that
+was not, given the model and the question. That can be false, so it is tested:
+
+1. **Against part 2.** For the finished answers of the five small models, the share that is right against the mean fitted chance. The fit never
+   sees these answers.
+2. **Against the rerun** of Llama-3-70B-Instruct, 90.9%. Weak, because I had seen it.
+3. **On hidden answers.** 5% of the uncut answers, drawn with seed 0, are left out of a second fit. This shows only that the fit works, not that the assumption holds.
+
+**Prediction.** Test 1: pooled over the five models, the two shares differ by less than 10 points. The median model gains 1 to 3 points,
+and 5% to 15% of the models gain 5 or more.
+
+**If test 1 fails**, the estimated scores are not published as corrections. The failure is. The one model of part 2 that I had seen: 17 of 48 right (35%).
 
 ## Results
 
