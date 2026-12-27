@@ -1,7 +1,3 @@
-import json
-import subprocess
-import sys
-
 import numpy as np
 import pytest
 
@@ -118,13 +114,3 @@ def test_decide_never_accuses_when_something_else_explains_the_miss():
                 for open_ in (True, False):
                     accused = decide(as_found, repaired, failed, open_) == "CLAIM"
                     assert accused == (not (as_found or repaired or failed or open_))
-
-
-def test_command_line(made, tmp_path):
-    root, honest, _ = made
-    (tmp_path / "f.json").write_text(json.dumps({"mistakes": FIX}))
-    args = ["--code", root / "bad", "--data", root / "data.npz", "--claim", honest,
-            "--reading", tmp_path / "f.json"]
-    out = subprocess.run([sys.executable, "-m", "axiom.triage", *map(str, args)],
-                         capture_output=True, text=True, check=True)
-    assert json.loads(out.stdout)["verdict"] == "BUG"

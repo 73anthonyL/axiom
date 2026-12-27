@@ -35,8 +35,8 @@ with tempfile.TemporaryDirectory() as tmp:
                "--data", f"{tmp}/data.npz", "--reading", f"{tmp}/reading.json",
                "--claim", str(case["claim"] + extra), "--claim-sd", str(case["claim_sd"]),
                "--claim-seeds", "5"]
-    done = subprocess.run([sys.executable, "-m", "axiom.triage", *command], capture_output=True,
-                          text=True, check=True)
+    done = subprocess.run([sys.executable, "-m", "axiom.cli", "--json", *command],
+                          capture_output=True, text=True, check=True)
 found = json.loads(done.stdout)
 print(f"paper says         {case['claim'] + extra:.3f}")
 print(f"code as found      {np.mean(found['runs']):.3f}  (8 runs)")

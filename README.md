@@ -83,15 +83,27 @@ data audit         nothing wrong
 verdict            BUG
 ```
 
-On your own code: give an LLM `src/axiom/reader_prompt.md`, the paper's method section and the code,
-save its answer, then:
+### On your own code
 
 ```bash
-uv tool install git+https://github.com/73anthonyL/axiom
-axiom --code FOLDER --data split.npz --claim 0.90 --claim-sd 0.004 --claim-seeds 5 --reading answer.json
+uv tool install "axiom[api] @ git+https://github.com/73anthonyL/axiom"
+ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
+axiom --code FOLDER --data split.npz --claim 0.90 --claim-sd 0.004 --claim-seeds 5 --paper method.md
 ```
 
-`FOLDER/pipeline.py` must define `pipeline(Xtr, ytr, Xte, yte, seed) -> score`. **This runs the code you give it and is not a sandbox.**
+`FOLDER/pipeline.py` must define `pipeline(Xtr, ytr, Xte, yte, seed) -> score`, and `method.md` is the
+paper's method section. One command then does everything: a model reads the code and proposes repairs,
+every repair is run, the data is checked, and the verdict is printed with the evidence.
+
+- **Models.** `--model` picks the Claude model. `--reader claude-code` uses the `claude` program instead of
+  the API, and `--reading answer.json` uses a saved answer and no model. Text in a paper or in code cannot
+  make the model act, because it is given no tools.
+- **Sandbox.** The code and the repairs run without network, without your environment variables and without
+  access to your home folder, and can write only to a temporary folder. This uses `sandbox-exec` on macOS and
+  bubblewrap on Linux (`apt install bubblewrap`); without one of them axiom refuses to start. It does not limit
+  memory or disk use, and it is not a virtual machine.
+- **Not the graded setup.** In the tests, the readers were agents that opened the files themselves. Here the
+  model gets everything in one message, and that version has not been graded.
 
 ## What it cannot do
 
@@ -124,7 +136,7 @@ For the second test, use `results/roundH` and train on `results/cases/*.jsonl re
 For the third and the stress test, use `results/roundN` and `results/shortN` and add
 `results/roundH/cases.jsonl`.
 
-`src/axiom/triage.py` is the method, `audit.py` the data check, `exam.py`, `rivals.py` and `grade.py`
+`src/axiom/triage.py` is the method, `reader.py` asks the model, `sandbox.py` runs the code, `audit.py` the data check, `exam.py`, `rivals.py` and `grade.py`
 the test. `bugs/rounds/F` is the opened test material, `bugs/kit` the briefs its authors were given.
 `bugs/human`, `bugs/rounds/H` and `bugs/rounds/N` are the same for the second and third tests, with the
 source of every mistake and the licences of the projects.

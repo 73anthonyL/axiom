@@ -12,12 +12,12 @@ on trust: it explains the miss only if the repaired code then agrees with the pa
 judged on repaired code and audited data only, because blaming a paper for someone else's mistake
 is the worst error this can make.
 
-This runs the code it is given. Use it only on code you would run anyway.
+This runs the code it is given: in a sandbox when `box` is set, as the `axiom` command does, and
+otherwise directly.
 """
 
 from __future__ import annotations
 
-import argparse
 import json
 import os
 import shutil
@@ -28,6 +28,7 @@ from pathlib import Path
 
 import numpy as np
 
+from axiom import sandbox
 from axiom.audit import audit
 
 RERUNS = 8
@@ -46,11 +47,17 @@ print("SCORES" + json.dumps([float(pipeline(*[a.copy() for a in task], s)) for s
 """
 
 
-def run_folder(folder, data_file, seeds) -> list[float]:
-    """Scores of a codebase, in a fresh process so that same-named modules never mix."""
-    done = subprocess.run(
-        [sys.executable, "-B", "-c", WORKER, str(folder), str(data_file), json.dumps(list(seeds))],
-        capture_output=True, text=True, env=os.environ | {"OMP_NUM_THREADS": "1"})
+def run_folder(folder, data_file, seeds, box=None) -> list[float]:
+    """Scores of a codebase, in a fresh process so that same-named modules never mix.
+    `box`: run it in the sandbox, for at most this many seconds."""
+    given = [os.path.realpath(p) for p in (folder, data_file)]
+    command = [sys.executable, "-B", "-c", WORKER, *given, json.dumps(list(seeds))]
+    if box is None:
+        done = subprocess.run(command, capture_output=True, text=True,
+                              env=os.environ | {"OMP_NUM_THREADS": "1"})
+    else:
+        with tempfile.TemporaryDirectory() as tmp:
+            done = sandbox.run(command, given, tmp, box)
     lines = [x for x in done.stdout.splitlines() if x.startswith("SCORES")]
     if done.returncode or not lines:
         raise RuntimeError(f"{folder} failed: {done.stderr.strip()[-500:]}")
@@ -129,15 +136,15 @@ def decide(as_found: bool, repaired: bool, data_failed: list[str], open_: bool) 
 
 
 def triage(folder, data_file, claim, claim_sd, claim_seeds, sizes, reading, seeds,
-           runs=None, data_failed=None) -> dict:
+           runs=None, data_failed=None, box=None) -> dict:
     """`reading` is one entry of the reader's answer. `runs` and `data_failed` may be passed in when
-    they are already known."""
+    they are already known. `box` is passed on to `run_folder`."""
     noise = (claim, claim_sd, claim_seeds)
     seeds = list(seeds)
     if data_failed is None:
         d = np.load(data_file)
         data_failed = audit(*(d[k] for k in ("Xtr", "ytr", "Xte", "yte")), sizes)["failed"]
-    runs = runs or run_folder(folder, data_file, seeds)
+    runs = runs or run_folder(folder, data_file, seeds, box)
     out = dict(runs=runs, data_failed=data_failed, repaired_runs=None, not_applied=[], errors=[],
                open_choices=[], extra_runs=0)
     ok, fixed, can_reach = agrees(runs, *noise), False, False
@@ -147,7 +154,7 @@ def triage(folder, data_file, claim, claim_sd, claim_seeds, sizes, reading, seed
         def attempt(source, changes, name, some):
             out["not_applied"] += repair(source, changes, Path(tmp) / name)
             try:
-                got = run_folder(Path(tmp) / name, data_file, some)
+                got = run_folder(Path(tmp) / name, data_file, some, box)
                 out["extra_runs"] += len(got)
                 return got
             except RuntimeError as e:
@@ -173,21 +180,3 @@ def triage(folder, data_file, claim, claim_sd, claim_seeds, sizes, reading, seed
                 can_reach |= hit
     return out | {"verdict": decide(ok, fixed, data_failed, can_reach)}
 
-
-def main() -> None:
-    ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--code", required=True, help="folder with pipeline.py")
-    ap.add_argument("--data", required=True, help=".npz with Xtr, ytr, Xte, yte")
-    ap.add_argument("--claim", type=float, required=True)
-    ap.add_argument("--claim-sd", type=float, default=0.0)
-    ap.add_argument("--claim-seeds", type=int, default=1)
-    ap.add_argument("--sizes", type=int, nargs=2, help="training and test rows, from the paper")
-    ap.add_argument("--reading", help="JSON with mistakes and open_choices, see reader_prompt.md")
-    a = ap.parse_args()
-    reading = json.loads(Path(a.reading).read_text()) if a.reading else {}
-    print(json.dumps(triage(a.code, a.data, a.claim, a.claim_sd, a.claim_seeds, a.sizes, reading,
-                            range(RERUNS)), indent=1))
-
-
-if __name__ == "__main__":
-    main()
