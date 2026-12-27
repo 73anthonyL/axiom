@@ -1,0 +1,122 @@
+
+reruns 8 (Bayes)
+                           n   BUG  LUCK CLAIM
+false_claim               50  0.02  0.00  0.98
+label_noise               50  0.36  0.08  0.56
+leak                      50  1.00  0.00  0.00
+misalign                  50  0.80  0.02  0.18
+no_norm                   50  0.56  0.24  0.20
+seed_luck                 50  0.30  0.70  0.00
+undertrain                50  0.36  0.14  0.50
+wrong_metric              50  1.00  0.00  0.00
+class_zero_ignored        20  1.00  0.00  0.00
+double_softmax            20  0.25  0.30  0.45
+dropout_at_test           20  1.00  0.00  0.00
+elementwise_accuracy      20  1.00  0.00  0.00
+grad_not_zeroed           20  0.90  0.00  0.10
+integer_cast              20  0.95  0.00  0.05
+missing_relu              20  0.10  0.35  0.55
+rowwise_scaling           20  0.45  0.35  0.20
+sorted_holdout            20  0.55  0.10  0.35
+swapped_fold              20  0.60  0.00  0.40
+test_batch_stats          20  1.00  0.00  0.00
+train_accuracy            20  1.00  0.00  0.00
+  accused although the claim was true, catalogue: 0.206
+  accused although the claim was true, blind: 0.175
+
+day 1 checks x2 (Bayes)
+                           n   BUG  LUCK CLAIM
+false_claim               50  0.08  0.00  0.92
+label_noise               50  0.82  0.08  0.10
+leak                      50  1.00  0.00  0.00
+misalign                  50  0.98  0.00  0.02
+no_norm                   50  0.86  0.04  0.10
+seed_luck                 50  0.10  0.88  0.02
+undertrain                50  0.76  0.08  0.16
+wrong_metric              50  1.00  0.00  0.00
+class_zero_ignored        20  1.00  0.00  0.00
+double_softmax            20  0.55  0.25  0.20
+dropout_at_test           20  0.95  0.00  0.05
+elementwise_accuracy      20  1.00  0.00  0.00
+grad_not_zeroed           20  1.00  0.00  0.00
+integer_cast              20  0.95  0.00  0.05
+missing_relu              20  0.20  0.30  0.50
+rowwise_scaling           20  0.90  0.00  0.10
+sorted_holdout            20  0.65  0.00  0.35
+swapped_fold              20  0.90  0.00  0.10
+test_batch_stats          20  1.00  0.00  0.00
+train_accuracy            20  1.00  0.00  0.00
+  accused although the claim was true, catalogue: 0.057
+  accused although the claim was true, blind: 0.113
+
+reruns 8 (rule of thumb)
+                           n   BUG  LUCK CLAIM
+false_claim               50  0.00  0.00  1.00
+label_noise               50  0.00  0.12  0.88
+leak                      50  0.00  0.04  0.96
+misalign                  50  0.00  0.04  0.96
+no_norm                   50  0.00  0.32  0.68
+seed_luck                 50  0.00  0.96  0.04
+undertrain                50  0.00  0.16  0.84
+wrong_metric              50  0.00  0.64  0.36
+class_zero_ignored        20  0.00  0.35  0.65
+double_softmax            20  0.00  0.35  0.65
+dropout_at_test           20  0.00  0.05  0.95
+elementwise_accuracy      20  0.00  0.20  0.80
+grad_not_zeroed           20  0.00  0.05  0.95
+integer_cast              20  0.00  0.45  0.55
+missing_relu              20  0.00  0.25  0.75
+rowwise_scaling           20  0.00  0.25  0.75
+sorted_holdout            20  0.00  0.05  0.95
+swapped_fold              20  0.00  0.00  1.00
+test_batch_stats          20  0.00  0.10  0.90
+train_accuracy            20  0.00  0.10  0.90
+  accused although the claim was true, catalogue: 0.674
+  accused although the claim was true, blind: 0.817
+
+probes 5 + reruns 3
+                           n   BUG  LUCK CLAIM
+false_claim               50  0.00  0.00  1.00
+label_noise               50  1.00  0.00  0.00
+leak                      50  1.00  0.00  0.00
+misalign                  50  1.00  0.00  0.00
+no_norm                   50  1.00  0.00  0.00
+seed_luck                 50  0.00  0.86  0.14
+undertrain                50  1.00  0.00  0.00
+wrong_metric              50  1.00  0.00  0.00
+class_zero_ignored        20  1.00  0.00  0.00
+double_softmax            20  1.00  0.00  0.00
+dropout_at_test           20  1.00  0.00  0.00
+elementwise_accuracy      20  1.00  0.00  0.00
+grad_not_zeroed           20  0.15  0.05  0.80
+integer_cast              20  1.00  0.00  0.00
+missing_relu              20  0.00  0.25  0.75
+rowwise_scaling           20  0.00  0.25  0.75
+sorted_holdout            20  1.00  0.00  0.00
+swapped_fold              20  1.00  0.00  0.00
+test_batch_stats          20  1.00  0.00  0.00
+train_accuracy            20  1.00  0.00  0.00
+  accused although the claim was true, catalogue: 0.020
+  accused although the claim was true, blind: 0.192
+
+probe failures by cause
+false_claim              {'MEMORISE': '0.00', 'FEW': '0.00', 'UNITS': '0.00', 'SCORER': '0.00', 'LEAK': '0.00'}
+label_noise              {'MEMORISE': '1.00', 'FEW': '0.08', 'UNITS': '0.00', 'SCORER': '0.00', 'LEAK': '0.00'}
+leak                     {'MEMORISE': '0.00', 'FEW': '0.00', 'UNITS': '0.00', 'SCORER': '1.00', 'LEAK': '1.00'}
+misalign                 {'MEMORISE': '0.84', 'FEW': '1.00', 'UNITS': '1.00', 'SCORER': '0.32', 'LEAK': '0.00'}
+no_norm                  {'MEMORISE': '0.00', 'FEW': '0.08', 'UNITS': '1.00', 'SCORER': '0.00', 'LEAK': '0.00'}
+seed_luck                {'MEMORISE': '0.00', 'FEW': '0.00', 'UNITS': '0.00', 'SCORER': '0.00', 'LEAK': '0.00'}
+undertrain               {'MEMORISE': '0.60', 'FEW': '1.00', 'UNITS': '0.06', 'SCORER': '0.00', 'LEAK': '0.00'}
+wrong_metric             {'MEMORISE': '0.00', 'FEW': '0.00', 'UNITS': '0.00', 'SCORER': '1.00', 'LEAK': '0.00'}
+class_zero_ignored       {'MEMORISE': '0.00', 'FEW': '0.00', 'UNITS': '0.00', 'SCORER': '1.00', 'LEAK': '0.00'}
+double_softmax           {'MEMORISE': '1.00', 'FEW': '0.15', 'UNITS': '0.00', 'SCORER': '0.00', 'LEAK': '0.00'}
+dropout_at_test          {'MEMORISE': '1.00', 'FEW': '1.00', 'UNITS': '0.85', 'SCORER': '0.90', 'LEAK': '0.00'}
+elementwise_accuracy     {'MEMORISE': '0.00', 'FEW': '0.00', 'UNITS': '0.00', 'SCORER': '1.00', 'LEAK': '1.00'}
+grad_not_zeroed          {'MEMORISE': '0.15', 'FEW': '0.00', 'UNITS': '0.00', 'SCORER': '0.00', 'LEAK': '0.00'}
+integer_cast             {'MEMORISE': '0.00', 'FEW': '1.00', 'UNITS': '1.00', 'SCORER': '0.95', 'LEAK': '0.00'}
+missing_relu             {'MEMORISE': '0.00', 'FEW': '0.00', 'UNITS': '0.00', 'SCORER': '0.00', 'LEAK': '0.00'}
+rowwise_scaling          {'MEMORISE': '0.00', 'FEW': '0.00', 'UNITS': '0.00', 'SCORER': '0.00', 'LEAK': '0.00'}
+sorted_holdout           {'MEMORISE': '1.00', 'FEW': '1.00', 'UNITS': '1.00', 'SCORER': '0.00', 'LEAK': '0.00'}
+swapped_fold             {'MEMORISE': '1.00', 'FEW': '0.95', 'UNITS': '0.00', 'SCORER': '0.00', 'LEAK': '0.00'}
+test_batch_stats         {'MEMORISE': '0.00', 'FEW': '0.20', 'UNITS': '1.00', 'SCORER': '1.00', 'LEAK': '0.00'}
+train_accuracy           {'MEMORISE': '0.00', 'FEW': '0.00', 'UNITS': '0.00', 'SCORER': '1.00', 'LEAK': '1.00'}

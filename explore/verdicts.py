@@ -1,4 +1,4 @@
-"""EXPLORATORY: three-way verdicts (BUG / LUCK / CLAIM) at 8 runs. Usage: verdicts.py CATALOGUE [BLIND]
+"""EXPLORATORY: three-way verdicts at 8 runs. Usage: verdicts.py CATALOGUE [BLIND]
 
 Bayesian baselines learn from the other datasets. Blind bugs are never in their training cases.
 """
@@ -10,7 +10,7 @@ from collections import defaultdict
 import numpy as np
 
 from axiom.cases import tolerance
-from axiom.diagnose import ACTIONS, RERUN, Model, run_checklists, to_table
+from axiom.diagnose import ACTIONS, Model, run_checklists, to_table
 from axiom.pipeline import BUGS, CAUSES
 from axiom.probes import passed, verdict
 
