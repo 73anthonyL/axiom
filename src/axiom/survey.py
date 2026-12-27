@@ -195,11 +195,13 @@ def inside(job: dict) -> None:
 def boxed(job: dict, readable: list, timeout: float) -> list:
     """Run one step in the sandbox and return its lines."""
     source = str(Path(__file__).parents[1])
+    # `uv run --with` and `uvx --with` keep the extra packages in a folder of their own.
+    packages = [p for p in sys.path if Path(p).name == "site-packages" and Path(p).is_dir()]
     code = ("import sys, json; sys.dont_write_bytecode = True; sys.path.append(sys.argv[1]); "
             "from axiom.survey import inside; inside(json.loads(sys.argv[2]))")
     with tempfile.TemporaryDirectory() as tmp:
         done = sandbox.run([sys.executable, "-c", code, source, json.dumps(job)],
-                           [source, *readable], tmp, timeout)
+                           [source, *packages, *readable], tmp, timeout)
     lines = [json.loads(x[1:]) for x in done.stdout.splitlines() if x.startswith("@")]
     if not lines:
         raise RuntimeError(f"the harness did not start: {done.stderr.strip()[-600:]}")
