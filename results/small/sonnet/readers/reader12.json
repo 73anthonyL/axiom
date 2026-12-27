@@ -1,0 +1,61 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": []
+ },
+ "p02": {
+  "mistakes": [
+   {
+    "file": "pipeline.py",
+    "old": "(ytr == c).astype(np.uint8)",
+    "new": "(ytr == c).astype(int)",
+    "why": "The error rate parity constraint of PAPER.md is miscomputed: with unsigned labels, ErrorRateParity's utilities[:, 1] - utilities[:, 0] wraps from -1 to 255 for positive rows, corrupting both the reweighting and the measured violation.",
+    "confidence": 97
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "Regularisation strength of the logistic regressions",
+    "file": "pipeline.py",
+    "old": "LogisticRegression(max_iter=300, random_state=seed)",
+    "values": [
+     "LogisticRegression(max_iter=300, random_state=seed, C=0.01)",
+     "LogisticRegression(max_iter=300, random_state=seed, C=0.1)",
+     "LogisticRegression(max_iter=300, random_state=seed, C=10.0)"
+    ]
+   }
+  ]
+ },
+ "p03": {
+  "mistakes": [
+   {
+    "file": "pipeline.py",
+    "old": "period = 4 if X.shape[1] >= 8 else 2",
+    "new": "period = 4",
+    "why": "PAPER.md states STL is applied to every series with period 4, but series shorter than 8 points get period 2.",
+    "confidence": 70
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "STL trend smoothing window",
+    "file": "pipeline.py",
+    "old": "output=\"resid\"",
+    "values": [
+     "output=\"resid\", trend=5",
+     "output=\"resid\", trend=7",
+     "output=\"resid\", trend=15"
+    ]
+   },
+   {
+    "setting": "Number of STL inner-loop passes per robustness pass",
+    "file": "pipeline.py",
+    "old": "inner_iter=1",
+    "values": [
+     "inner_iter=2",
+     "inner_iter=5"
+    ]
+   }
+  ]
+ }
+}

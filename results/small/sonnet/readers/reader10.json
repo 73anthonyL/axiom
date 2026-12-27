@@ -1,0 +1,46 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Inverse regularisation strength C of the base logistic regressions",
+    "file": "pipeline.py",
+    "old": "LogisticRegression(max_iter=300, random_state=seed)",
+    "values": [
+     "LogisticRegression(C=0.1, max_iter=300, random_state=seed)",
+     "LogisticRegression(C=10.0, max_iter=300, random_state=seed)"
+    ]
+   }
+  ]
+ },
+ "p02": {
+  "mistakes": [
+   {
+    "file": "pipeline.py",
+    "old": "Ltr = coder.fit_transform(Xtr[:, varying]).astype(np.uint8)",
+    "new": "Ltr = coder.fit_transform(Xtr[:, varying]).astype(np.float64)",
+    "why": "ECOD's right-tail probability is computed from -X, which wraps around on unsigned 8-bit levels (0 stays 0, 1 becomes 255), so it is not the right-tail empirical probability PAPER.md specifies.",
+    "confidence": 95
+   }
+  ],
+  "open_choices": []
+ },
+ "p03": {
+  "mistakes": [],
+  "open_choices": []
+ },
+ "p04": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Whether SFA words are mean-normalised by dropping the first Fourier coefficient",
+    "file": "pipeline.py",
+    "old": "norm=True,",
+    "values": [
+     "norm=False,",
+     "norm=False, lower_bounding=False,"
+    ]
+   }
+  ]
+ }
+}

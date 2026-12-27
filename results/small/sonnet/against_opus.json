@@ -1,0 +1,26 @@
+{
+ "four": {
+  "small_with_checks": 0.954192546583851,
+  "large_at_its_word": 0.7443064182194616,
+  "difference": 0.20988612836438936,
+  "ci95": [
+   0.1729,
+   0.2402
+  ]
+ },
+ "main": {
+  "small_with_checks": 0.9727398205659075,
+  "large_at_its_word": 0.9489302967563837,
+  "difference": 0.023809523809523725,
+  "ci95": [
+   -0.0119,
+   0.0686
+  ]
+ },
+ "result": "SUPPORTED",
+ "true_claims_accused": {
+  "small_with_checks": 1,
+  "large_at_its_word": 4,
+  "of": 78
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": []
+ },
+ "p02": {
+  "mistakes": [
+   {
+    "file": "kshape.py",
+    "old": "            dist_plus_mu = numpy.sum(numpy.linalg.norm(Xp - mu_k, axis=(1, 2)))\n            dist_minus_mu = numpy.sum(numpy.linalg.norm(Xp + mu_k, axis=(1, 2)))",
+    "new": "            dist_plus_mu = numpy.sum(numpy.linalg.norm(Xp[:, :, i:i + 1] - mu_k, axis=(1, 2)))\n            dist_minus_mu = numpy.sum(numpy.linalg.norm(Xp[:, :, i:i + 1] + mu_k, axis=(1, 2)))",
+    "why": "k-Shape picks the sign of each channel's eigenvector by closeness to the aligned data it was extracted from, but here each channel's centroid is compared with all channels, so anticorrelated channels (values vs second differences) can leave a centroid channel negated.",
+    "confidence": 60
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "Which finite-difference formula gives the first and second differences",
+    "file": "pipeline.py",
+    "old": "    change = np.gradient(X, axis=1)\n    return np.stack([X, change, np.gradient(change, axis=1)], axis=2)",
+    "values": [
+     "    change = np.diff(X, axis=1, prepend=X[:, :1])\n    return np.stack([X, change, np.diff(change, axis=1, prepend=change[:, :1])], axis=2)",
+     "    change = np.diff(X, axis=1, append=X[:, -1:])\n    return np.stack([X, change, np.diff(change, axis=1, prepend=change[:, :1])], axis=2)"
+    ]
+   }
+  ]
+ },
+ "p03": {
+  "mistakes": [],
+  "open_choices": []
+ },
+ "p04": {
+  "mistakes": [
+   {
+    "file": "unit_selection.py",
+    "old": "        if self._gain_equality_check():\n            self._fit_segment_model(data, treatment, outcome)\n",
+    "new": "        if self._gain_equality_check():\n            self._fit_condprob_models(data, treatment, outcome)\n",
+    "why": "PAPER.md says both success probabilities (treatment and control) are estimated by logistic regressions, but under gain equality only a joint treatment-outcome segment model is fitted.",
+    "confidence": 92
+   },
+   {
+    "file": "unit_selection.py",
+    "old": "        segment_prob = self.segment_model.predict_proba(X)\n        segment_name = self.segment_model.classes_\n\n        benefit = (\n            (beta - theta) * segment_prob[:, segment_name == \"AC\"]\n            + (gamma - beta) * segment_prob[:, segment_name == \"AD\"]\n            + theta\n        )\n",
+    "new": "        benefit = (\n            (beta - theta) * self.trt_model.predict_proba(X)[:, 1:]\n            + (gamma - beta) * self.ctr_model.predict_proba(X)[:, 1:]\n            + theta\n        )\n",
+    "why": "The payoff must be the difference of success probabilities conditional on treatment and on control, not of joint probabilities P(Y=1,W), which are scaled by the 30/70 arm shares.",
+    "confidence": 92
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "Strength of the l2 penalty of the logistic regressions",
+    "file": "pipeline.py",
+    "old": "alpha=10.0",
+    "values": [
+     "alpha=0.1",
+     "alpha=1.0",
+     "alpha=100.0"
+    ]
+   }
+  ]
+ }
+}

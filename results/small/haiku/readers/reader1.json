@@ -1,0 +1,65 @@
+{
+  "p01": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Whether each sliding window's mean is removed before the Fourier transform (norm flag); PAPER.md does not say.",
+        "file": "pipeline.py",
+        "old": "norm=True",
+        "values": ["norm=True", "norm=False"]
+      }
+    ]
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "How many principal components are kept before the naive Bayes classifier; PAPER.md says only that the inputs are transformed by PCA.",
+        "file": "lag_wrapper.py",
+        "old": "n_components=1 - 1e-6",
+        "values": ["n_components=1 - 1e-6", "n_components=0.95", "n_components=0.8"]
+      }
+    ]
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "bayesian_lin_reg.py",
+        "old": "new_ss = np.eye(new_cap, dtype=np.float64) * diag",
+        "new": "new_ss = np.eye(new_cap, dtype=np.float64) * self.alpha",
+        "why": "PAPER.md gives the weight prior precision as alpha = 0.01, but the code initialises the precision matrix to 1/alpha = 100, which is the inverse of the stated prior.",
+        "confidence": 85
+      }
+    ],
+    "open_choices": [
+      {
+        "setting": "Whether the design matrix includes an intercept column; PAPER.md does not mention an intercept.",
+        "file": "pipeline.py",
+        "old": "    return np.hstack([(X - mean) / std, np.ones((len(X), 1))])",
+        "values": [
+          "    return np.hstack([(X - mean) / std, np.ones((len(X), 1))])",
+          "    return (X - mean) / std"
+        ]
+      }
+    ]
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "LogisticRegression(alpha=penalty, max_iter=500, random_state=seed)",
+        "new": "LogisticRegression(C=1 / penalty, max_iter=500, random_state=seed)",
+        "why": "PAPER.md sets an l2 penalty strength alpha in {0.1, ..., 1000}, but scikit-learn's LogisticRegression has no alpha argument (it takes C, the inverse strength), so the penalty must be passed as C = 1/alpha.",
+        "confidence": 65
+      },
+      {
+        "file": "pipeline.py",
+        "old": "LogisticRegression(alpha=best, max_iter=500, random_state=seed)",
+        "new": "LogisticRegression(C=1 / best, max_iter=500, random_state=seed)",
+        "why": "PAPER.md says the binary model is refitted on all training rows with the selected penalty strength alpha, which must likewise be passed as C = 1/alpha.",
+        "confidence": 65
+      }
+    ],
+    "open_choices": []
+  }
+}

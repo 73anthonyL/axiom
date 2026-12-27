@@ -1,0 +1,23 @@
+{
+  "p01": {
+    "mistakes": [],
+    "open_choices": [
+      {"setting": "Whether windows are mean-normalised by dropping the first Fourier coefficient before words are formed", "file": "pipeline.py", "old": "norm=True,", "values": ["norm=False,", "norm=True,"]}
+    ]
+  },
+  "p02": {
+    "mistakes": [
+      {"file": "pipeline.py", "old": "(ytr == c).astype(np.uint8)", "new": "(ytr == c).astype(int)", "why": "PAPER.md selects by zero-one loss, but with uint8 labels and predictions the subtraction in the loss wraps around, so every false positive counts as 255 instead of 1.", "confidence": 95}
+    ],
+    "open_choices": [
+      {"setting": "Regularisation strength of the logistic regression base learner", "file": "pipeline.py", "old": "LogisticRegression(max_iter=300, random_state=seed)", "values": ["LogisticRegression(C=0.1, max_iter=300, random_state=seed)", "LogisticRegression(C=10.0, max_iter=300, random_state=seed)"]}
+    ]
+  },
+  "p03": {"mistakes": [], "open_choices": []},
+  "p04": {
+    "mistakes": [],
+    "open_choices": [
+      {"setting": "How PAA treats a series whose length is not a multiple of the number of segments (the code drops the trailing features)", "file": "piecewise.py", "old": "end = start + sz_segment", "values": ["end = start + sz_segment if i_seg < self.n_segments - 1 else _ts_size(X[i_ts])", "start, end = (_ts_size(X[i_ts]) * k // self.n_segments for k in (i_seg, i_seg + 1))"]}
+    ]
+  }
+}

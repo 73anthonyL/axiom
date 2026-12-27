@@ -1,0 +1,40 @@
+{
+  "p01": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Range of the Lagrange multiplier grid (grid_limit, the L1 norm of each multiplier pair); PAPER.md gives the number of pairs but not their range",
+        "file": "pipeline.py",
+        "old": "grid_size=9,",
+        "values": ["grid_size=9, grid_limit=1.0,", "grid_size=9, grid_limit=4.0,"]
+      }
+    ]
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "ecod.py",
+        "old": "        if hasattr(self, 'X_train'):\n            original_size = X.shape[0]\n            X = np.concatenate((self.X_train, X), axis=0)\n        self.U_l = -1 * np.log(column_ecdf(X))\n        self.U_r = -1 * np.log(column_ecdf(-X))",
+        "new": "        if hasattr(self, 'X_train'):\n            original_size = X.shape[0]\n            ref = np.asarray(self.X_train, dtype=np.float64)\n            pts = np.asarray(X, dtype=np.float64)\n            self.U_l = -1 * np.log((ref[None, :, :] <= pts[:, None, :]).mean(axis=1))\n            self.U_r = -1 * np.log((ref[None, :, :] >= pts[:, None, :]).mean(axis=1))\n            X = ref\n        else:\n            self.U_l = -1 * np.log(column_ecdf(X))\n            self.U_r = -1 * np.log(column_ecdf(-X.astype(np.float64)))",
+        "why": "Each class detector must be fitted on that class's training rows only (PAPER.md: one detector per class, test examples are scored by it), but the code appends the test rows to the ECDF, and the negated uint8 level codes wrap around so the right-tail ECDF is ordered wrongly.",
+        "confidence": 80
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Whether the SFA words mean-normalise each window by dropping the first Fourier coefficient (norm); PAPER.md only says the window is Fourier transformed",
+        "file": "pipeline.py",
+        "old": "norm=True,",
+        "values": ["norm=False,", "norm=True,"]
+      }
+    ]
+  }
+}

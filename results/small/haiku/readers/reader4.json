@@ -1,0 +1,44 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "choosing.py",
+        "old": "            value = value.astype(int)",
+        "new": "            value = np.floor(value).astype(int)",
+        "why": "PAPER.md draws the gamma exponent uniformly from the integers -4 to 0, but astype(int) truncates toward zero, so exponent -4 is never drawn and 0 is drawn about twice as often; np.floor gives each integer an equal-width bin.",
+        "confidence": 90
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "filters.py",
+        "old": "        x_bin = qcut(x, n_bins)",
+        "new": "        x_bin = x.astype(int) if np.isin(x, (0, 1)).all() else qcut(x, n_bins)",
+        "why": "PAPER.md ranks each indicator by the KL gain between the arms' outcome rates when split on that indicator, but qcut collapses a 0/1 column into a single bin whenever its decile quantiles are all 0 or 1, which is typical, so the gain is zero and the top-10 choice is arbitrary.",
+        "confidence": 60
+      }
+    ],
+    "open_choices": [
+      {
+        "setting": "Strength of the l2 penalty of the logistic regression (C); PAPER.md says only that it is l2-penalised.",
+        "file": "pipeline.py",
+        "old": "LogisticRegression(max_iter=500, random_state=seed)",
+        "values": [
+          "LogisticRegression(max_iter=500, C=0.1, random_state=seed)",
+          "LogisticRegression(max_iter=500, C=10.0, random_state=seed)"
+        ]
+      }
+    ]
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": []
+  }
+}

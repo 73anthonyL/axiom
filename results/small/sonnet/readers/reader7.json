@@ -1,0 +1,65 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Strength of the l2 penalty of the logistic regressions",
+    "file": "pipeline.py",
+    "old": "alpha=10.0",
+    "values": [
+     "alpha=0.01",
+     "alpha=1.0",
+     "alpha=100.0"
+    ]
+   }
+  ]
+ },
+ "p02": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "How the first and second differences are formed at equal length (central gradient, or backward/forward differences with padding)",
+    "file": "pipeline.py",
+    "old": "change = np.gradient(X, axis=1)\n    return np.stack([X, change, np.gradient(change, axis=1)], axis=2)",
+    "values": [
+     "change = np.diff(X, axis=1, prepend=X[:, :1])\n    return np.stack([X, change, np.diff(change, axis=1, prepend=change[:, :1])], axis=2)",
+     "change = np.diff(X, axis=1, append=X[:, -1:])\n    return np.stack([X, change, np.diff(change, axis=1, append=change[:, -1:])], axis=2)"
+    ]
+   }
+  ]
+ },
+ "p03": {
+  "mistakes": [
+   {
+    "file": "outlier_detection.py",
+    "old": "pred[pred == -1] = 0",
+    "new": "pred = (pred == -1).astype(int)",
+    "why": "The adapter returns 1 for inliers and 0 for outliers, so the pipeline prefers the classes whose forest rejects the example, contrary to 'the nearest class mean among the classes whose forest accepts it as an inlier'.",
+    "confidence": 99
+   }
+  ],
+  "open_choices": []
+ },
+ "p04": {
+  "mistakes": [
+   {
+    "file": "pipeline.py",
+    "old": "detector.fit(Xtr[ytr == c])",
+    "new": "detector = ECOD()\n        detector.fit(Xtr[ytr == c])",
+    "why": "'Fitting one detector per class': the reused object still holds the previous class's X_train, so each later class's training scores (the min-max range) are computed against the previous and current class pooled.",
+    "confidence": 95
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "Whether test rows are pooled together into the empirical CDF when scored, or scored one at a time or in small batches against the class's training rows",
+    "file": "pipeline.py",
+    "old": "detector.predict_proba(Xte, method=\"linear\")[:, 1]",
+    "values": [
+     "np.concatenate([detector.predict_proba(Xte[i:i + 1], method=\"linear\")[:, 1] for i in range(len(Xte))])",
+     "np.concatenate([detector.predict_proba(Xte[i:i + 32], method=\"linear\")[:, 1] for i in range(0, len(Xte), 32)])"
+    ]
+   }
+  ]
+ }
+}

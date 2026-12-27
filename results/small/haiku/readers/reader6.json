@@ -1,0 +1,38 @@
+{
+  "p01": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "L2 penalty strength of the take-up logistic regressions. PAPER.md gives no value. The code's `alpha=` keyword is not an argument of scikit-learn's LogisticRegression (its strength parameter is C), so a value has to be chosen as C.",
+        "file": "pipeline.py",
+        "old": "LogisticRegression(alpha=10.0, max_iter=200)",
+        "values": [
+          "LogisticRegression(C=0.01, max_iter=200)",
+          "LogisticRegression(C=0.1, max_iter=200)",
+          "LogisticRegression(C=1.0, max_iter=200)",
+          "LogisticRegression(C=10.0, max_iter=200)"
+        ]
+      }
+    ]
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "normal.py",
+        "old": "        _, s = sp.stats.norm.fit(Y)\n        return s",
+        "new": "        s = np.sqrt(np.mean(np.asarray(Y) ** 2))\n        return np.log(s)",
+        "why": "PAPER.md says the indicator is a normal with mean fixed at zero and boosts log sigma, so the starting value must be the zero-mean scale on the log scale, but the code starts from the free-mean sample standard deviation without taking the log.",
+        "confidence": 75
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": []
+  }
+}

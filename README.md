@@ -66,6 +66,22 @@ score the reader's bug reports alone do as well (94.9%). They fail when the code
 is false: 9 of 69 right, against 60 of 69 for axiom. The cost of a short paper is that axiom excuses more
 false claims, because more settings are open: [docs/prereg/short_papers.md](docs/prereg/short_papers.md).
 
+### Does it need a large model?
+
+The same short papers, read by smaller Claude models. This score weighs four kinds of case equally, including
+broken code with a false claim. "Alone" believes the bugs that the model reports.
+
+| Reader | Cost per program | Alone | With axiom's checks |
+|---|---|---|---|
+| Haiku 5.5 | $0.012 | 70.4% | **90.4%** |
+| Sonnet 5.6 | $0.058 | 75.4% | **95.4%** |
+| Opus 5.6 | $0.179 | 74.4% | **93.0%** |
+
+Registered in advance: the cheapest model with checks beats the most expensive one alone (+16.0, interval 9.5 to
+22.5). **That advantage comes from the cases where code and claim are both wrong.** Without them Haiku with checks
+is behind Opus alone (89.2% against 94.9%, a difference within the noise), and it calls more true claims false, 10 of 78
+against 4: [docs/prereg/small_readers.md](docs/prereg/small_readers.md).
+
 ## Try it
 
 ```bash
