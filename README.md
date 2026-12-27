@@ -171,10 +171,14 @@ the total:" ended the answer, with no point. Hugging Face named the problem and 
 models was too expensive. I found no count of the damage, so I made one, without running a model: the leaderboard
 published the tokens of every answer, and the ":" is still in them.
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="results/leaderboard/cut-dark.svg">
+  <img src="results/leaderboard/cut-light.svg" alt="Histogram of 6,447 models by the share of maths answers cut off at a colon. 1,772 models, 27.5%, were cut on more than 10% of the questions.">
+</picture>
+
 | 8.5 million answers of 6,447 models | |
 |---|---|
 | Answers cut off by the ":", typical model | **6.4%** |
-| Models cut on more than 10% of the questions | **27.5%** |
 | Answers where my copy of the grader gives the leaderboard's verdict | 100% |
 | Models that lost at least one point because a right answer was written as `####5` or `#### $5` | 246 |
 

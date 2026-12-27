@@ -9,6 +9,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent / "leaderboard"))
 regrade = pytest.importorskip("regrade")
 chart = pytest.importorskip("chart")
 estimate = pytest.importorskip("estimate")
+ranking = pytest.importorskip("ranking")
 
 
 @pytest.mark.parametrize("kept, whole, tokens, how", [
@@ -106,3 +107,21 @@ def test_the_chart_shows_the_published_numbers():
     assert len(lost) == 6447 and sum(x > 10 for x in lost) == 1772
     for style in chart.STYLE:
         assert (chart.OUT / f"cut-{style}.svg").read_text() == chart.draw(lost, style)
+
+
+def test_the_ranking_uses_the_row_with_the_counted_score_and_no_flagged_model():
+    row = {"Flagged": False, "Average ⬆️": 50.0}
+    table = [row | {"fullname": "a/x", "GSM8K": 10.0}, row | {"fullname": "a/x", "GSM8K": 20.004,
+                                                              "Average ⬆️": 60.0},
+             row | {"fullname": "b/y", "GSM8K": 30.0, "Flagged": True},
+             row | {"fullname": "c/z", "GSM8K": 41.0}, row | {"fullname": "d/new", "GSM8K": 1.0}]
+    assert ranking.match(table, {"a__x": 20.0, "b__y": 30.0, "c__z": 40.0}) == {"a__x": 60.0}
+
+
+def test_changes_of_rank():
+    old = np.array([70.0, 60.0, 50.0, 50.0])
+    assert list(ranking.places(old)) == [1, 2, 3, 4]
+    assert ranking.moves(old, np.zeros(4)) == (0, 0, 0)
+    many = np.arange(300, 0, -1) / 10                # the last of 300 gains enough to lead
+    gain = np.where(np.arange(300) == 299, 600, 0)
+    assert ranking.moves(many, gain) == pytest.approx((1, 100 / 300, 1))
