@@ -106,3 +106,72 @@ again unchanged and the failure is noted under "Results". The readers' answers a
 ---
 
 # Results
+
+Run once, on 2026-12-26 and on a Mac. `src/` is unchanged since the first exam, the fingerprints matched
+before judging, and no command was repeated.
+
+## Primary outcome: SUPPORTED
+
+216 cases, 23 programs from nine projects, 7 datasets.
+
+| Method | Score | 95% interval | True claims accused |
+|---|---|---|---|
+| `triage` | **97.9%** | 94.1 to 100 | **2 of 78 (2.6%)** |
+| reader's word alone | 97.9% | 94.1 to 100 | 2 of 78 (2.6%) |
+| `16 runs, trained` | 76.2% | 69.1 to 83.1 | 15 of 78 (19.2%) |
+| `8 reruns, rule` | 66.2% | 65.2 to 66.7 | 42 of 78 (53.8%) |
+
+`triage` minus `16 runs, trained`: **+21.8 points (14.0 to 29.4)**. False claims recognised: 68 of 69.
+
+| Secondary | Result |
+|---|---|
+| Mistakes found by reading, checked by hand against the project's fix | **21 of 23** |
+| Findings in the 23 fixed versions | 0 |
+| Mistake named as the cause (`BUG`) | 40 of 42 |
+| Both wrong: code broken and claim false | 69 of 69 (`16 runs, trained` 40, reader's word alone 6) |
+| Whole projects resampled | +21.8 (12.9 to 30.9) |
+| Without the 3 programs whose settings were changed | +23.9 (16.6 to 31.6) |
+
+**Dropped, by the rules set beforehand:** 27 mistakes too weak to matter on that dataset and 33 first runs
+that never missed. Nothing crashed. Six programs have no case where the mistake alone is the cause:
+`interval_slopes_logistic`, `random_search_exponents`, `second_moment_boosting`, `sfa_histogram_ridge`,
+`stl_components_knn`, `unit_selection_payoff_classifier`.
+
+**The two mistakes missed** are the same one in two files (`sfa_histogram_ridge`, `temporal_dictionary_knn`):
+a Fourier value that should be exactly zero is rounding noise, and the code then sorts by its sign. The
+paper says nothing about rounding there. Missing it caused both false accusations (`temporal_dictionary_knn`
+on eeg_eye and wine_red). The third wrong verdict is a false claim called luck (`kernel_density_classes`
+on mfeat_zernike).
+
+## What this does and does not show
+
+- **Memory of the fix is not needed.** The lead did not shrink (+21.8, against +19.1 in the second exam), on
+  mistakes whose fix is newer than the readers' stated knowledge.
+- **On the main score the tool's own checks added nothing here.** The reader's word alone scores the same,
+  because no reader raised a false alarm. Running the repairs matters when the code is broken *and* the
+  claim is false: 69 of 69 against 6 of 69. In the first exam, where the readers did raise false alarms, the
+  checks also raised the main score by 9 points.
+- 21 of 23 is not measurably worse than the 26 of 26 of the second exam. The samples are too small to say.
+- Six of the mistakes entered their project in 2025 or 2026 (`isolation_forest_per_class`,
+  `kshape_per_class`, `random_search_exponents`, `row_subsample_learner`, `stl_components_knn`,
+  `temporal_dictionary_knn`). I cannot tell whether a person or an LLM wrote those lines.
+- The papers are still more complete than real ones, and the programs short.
+
+## My prediction against the result
+
+| | Predicted | Result |
+|---|---|---|
+| `triage` / `16 runs, trained` | 0.92 / 0.79 | 0.979 / 0.762 |
+| Mistakes found | 19 of 23 | 21 of 23 |
+| Fixed versions flagged | 4 | 0 |
+| True claims accused, `triage` / rival | 4% / 8% | 2.6% / 19.2% |
+
+Of the four I named as likely to be missed, two were (`sfa_histogram_ridge`, `temporal_dictionary_knn`) and
+two were found (`cauchy_naive_bayes`, `instrumental_effect_learner`).
+
+## Notes on the procedure
+
+- Each reader opened only its own folder and the instructions, and none used the web (checked in the
+  twelve logs).
+- While checking its own files, one of the three builders briefly saw part of another agent's brief. That
+  was before the freeze and did not involve a reader.

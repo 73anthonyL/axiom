@@ -44,6 +44,19 @@ mistakes and raised no false alarm on the 26 fixed programs.
 the 26 mistakes they said they remembered the bug, its fix or the right code. So the test cannot separate
 finding a mistake from remembering it: [docs/prereg/human_mistakes.md](docs/prereg/human_mistakes.md).
 
+### Third test: mistakes too new to remember
+
+So the same tool was tested again on 23 mistakes from nine projects such as aeon, fairlearn and pyod, all
+fixed between 2026-11-11 and 2026-12-25. The readers' knowledge ends in October 2026. 216 cases,
+registered in advance, graded once: **97.9% against 76.2%** (+21.8, interval 14.0 to 29.4). The readers found
+21 of the 23 mistakes and raised no false alarm on the 23 fixed programs. axiom called 2 of 78 true claims
+false, the trained classifier 15.
+
+The readers did most of the work. Their word alone scores the same 97.9%. Running the repairs made the
+difference when the code was broken *and* the claim was false: 69 of 69 right, against 6 of 69. Both missed
+mistakes, and what else this does not show:
+[docs/prereg/fresh_mistakes.md](docs/prereg/fresh_mistakes.md).
+
 ## Try it
 
 ```bash
@@ -79,9 +92,9 @@ axiom --code FOLDER --data split.npz --claim 0.90 --claim-sd 0.004 --claim-seeds
   ([docs/REAL_CASES.md](docs/REAL_CASES.md)). Before believing `CLAIM`, compare your files with the source.
 - **Tell a false claim from a vague paper.** If a setting is missing and some value of it reaches the
   number, the paper gets the benefit of the doubt.
-- **Show that it works on code no model has seen, or on large models.** The first test used mistakes
-  written by LLMs, the second used projects that the readers knew. All programs are short and run on
-  small tables, and the papers state nearly every setting.
+- **Show that it works on real papers or on large models.** All programs in the tests are short and run on
+  small tables, and their papers were written from the fixed code and state nearly every setting. A
+  mistake on a point that the paper does not mention is easier to miss.
 
 ## What failed first
 
@@ -99,9 +112,10 @@ uv run python tests/same_grade.py regrade.json results/roundF/grade.json
 ```
 
 For the second test, use `results/roundH` and train on `results/cases/*.jsonl results/roundF/cases.jsonl`.
+For the third, use `results/roundN` and add `results/roundH/cases.jsonl`.
 
 `src/axiom/triage.py` is the method, `audit.py` the data check, `exam.py`, `rivals.py` and `grade.py`
 the test. `bugs/rounds/F` is the opened test material, `bugs/kit` the briefs its authors were given.
-`bugs/human` and `bugs/rounds/H` are the same for the second test, with the source of every mistake and
-the licences of the projects.
+`bugs/human`, `bugs/rounds/H` and `bugs/rounds/N` are the same for the second and third tests, with the
+source of every mistake and the licences of the projects.
 Prior work: [docs/PRIOR_ART.md](docs/PRIOR_ART.md).

@@ -43,3 +43,9 @@ jobs:
           uv run python -m axiom.grade results/roundH/judged.jsonl --out regrade_h.json --train \
             results/cases/*.jsonl results/roundF/cases.jsonl
           uv run python tests/same_grade.py regrade_h.json results/roundH/grade.json
+      - name: Regrade the third exam from the saved cases
+        shell: bash
+        run: |
+          uv run python -m axiom.grade results/roundN/judged.jsonl --out regrade_n.json --train \
+            results/cases/*.jsonl results/roundF/cases.jsonl results/roundH/cases.jsonl
+          uv run python tests/same_grade.py regrade_n.json results/roundN/grade.json
