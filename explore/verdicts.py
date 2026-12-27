@@ -42,7 +42,7 @@ for i, r in enumerate(rows):
     tol, reruns = tolerance(r["claim_sd"]), r["results"]["RERUN"]
     miss = abs(np.mean(reruns) - r["claim"]) > tol
     out["reruns 8 (rule of thumb)"][r["id"]] = "CLAIM" if miss else "LUCK"
-    out["probes 5 + reruns 3"][r["id"]] = verdict(r["probes"], reruns[:3], r["claim"], tol)
+    out["7 probes + 3 reruns (7.5 runs)"][r["id"]] = verdict(r["probes"], reruns[:3], r["claim"], tol)
 
 kinds = defaultdict(list)
 for r in rows:
