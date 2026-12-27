@@ -84,6 +84,13 @@ def where(cache: Path, path: str, name: str | None) -> Path:
     return cache / f"{key}.json"
 
 
+def known(cache: Path, path: str, name: str | None, wanted: set[str]) -> set[str]:
+    """Those of the wanted splits that need no download, because they are saved or do not exist."""
+    file = where(cache, path, name)
+    saved = json.loads(file.read_text()) if file.exists() else {}
+    return wanted if "error" in saved else wanted & set(saved.get("splits", {}))
+
+
 def fetch(cache: Path, path: str, name: str | None, asked: set[str], wanted: set[str],
           more: bool = False) -> str | None:
     """Save rows of every wanted split, or the reason why the dataset has none. Returns the reason

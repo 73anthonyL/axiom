@@ -141,14 +141,17 @@ def inside(job: dict) -> None:
     saved = rows.local(Path(job["cache"]))
 
     def record(path, name=None, *_, **options):
-        try:
-            return saved(path, name, **options)  # a task can need a second dataset
-        except ValueError as e:
-            if str(e) != rows.MISSING:
-                raise
         frame, splits = sys._getframe(1), []
         while frame and not splits:
             splits, frame = framework.splits_of(frame.f_locals), frame.f_back
+        # Another task of the same dataset may have saved it without the splits of this one.
+        if set(splits) <= rows.known(Path(job["cache"]), path, name or options.get("data_dir"),
+                                     set(splits)):
+            try:
+                return saved(path, name, **options)  # a task can need a second dataset
+            except ValueError as e:
+                if str(e) != rows.MISSING:
+                    raise
         if not options.get("data_files"):  # a folder of a dataset is often one of its parts
             asked.append([path, name or options.get("data_dir"), splits])
         raise Wanted

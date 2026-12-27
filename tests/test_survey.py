@@ -86,6 +86,15 @@ def test_a_task_without_rows_gets_rows_from_the_whole_file(hub, tmp_path, monkey
     assert len(fake.asked) == before
 
 
+def test_a_split_that_another_task_did_not_need_is_noticed(hub, tmp_path):
+    hub()
+    rows.fetch(tmp_path, "some/data", "main", {"test"}, {"test", "dev"})
+    ask = lambda *splits: rows.known(tmp_path, "some/data", "main", set(splits))  # noqa: E731
+    assert ask("test", "train") == {"test"}
+    assert ask("dev") == {"dev"}  # does not exist, so there is nothing to download
+    assert rows.known(tmp_path, "other/data", None, {"test"}) == set()
+
+
 def test_groups_and_tags_lead_to_a_task(tmp_path):
     pytest.importorskip("yaml")
     file = tmp_path / "group.yaml"
