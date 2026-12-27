@@ -155,6 +155,8 @@ def test_lettered_options_in_the_prompt():
         text = f"A. an example\nB. another\nAnswer: A\n\nWhich?\nA.{a}\nB.{b}\nC.{c}\nAnswer:"
         return bench(questions=[Question(f"{i}. {text}", [right]) for i in range(40)],
                      grade=lambda i, r: {"acc": float(re.findall(r"\b[A-Z]\b", r)[-1:] == [right])})
+    def checks(b):
+        return [c.check for c in inspect(b).complaints if c.check != "same answer"]
     assert checks(ask()) == []
     assert checks(ask(b="  blue")) == ["giveaway"]
     assert checks(ask(b=" red")) == ["same choice twice"]
@@ -222,3 +224,50 @@ def test_a_prompt_that_ends_with_a_space():
     qs = [Question(f"Question number {i}? ", [a]) for i, a in enumerate(NUMBERS)]
     assert [(c.check, c.sure) for c in inspect(bench(questions=qs)).complaints] == [
         ("space at the end", False)]
+
+
+def test_one_answer_for_all_questions_cannot_test_a_grader():
+    report = inspect(bench(["[CODE]"] * 40, lambda i, r: {"acc": 0.0}))
+    assert [(c.check, c.sure) for c in report.complaints] == [("same answer", False)]
+    assert not report.graded
+
+
+def test_a_mark_that_never_changes_is_one_complaint():
+    both = bench(grade=lambda i, r: {"acc": float(NUMBERS[i] in r.split()), "found": 1.0})
+    assert [(c.check, c.column) for c in inspect(both).complaints if c.column == "found"] == [
+        ("every reply", "found")]
+
+
+def test_reasoning_that_rules_out_another_letter_is_only_a_remark():
+    def grade(i, reply):
+        found = re.findall(r"answer is \(?([A-D])|answer is (not)", reply) or [(reply.strip(), "")]
+        return {"acc": float(found[0][0] == LETTERS[i])}
+    b = bench(questions=[Question(f"{i}. Which colour? Think step by step.\n{OPTIONS}\n", [a])
+                         for i, a in enumerate(LETTERS)], grade=grade)
+    assert [(c.check, c.sure) for c in inspect(b).complaints if c.check == "reasoning"] == [
+        ("reasoning", False)]
+
+
+def test_questions_that_stand_in_the_choices():
+    def b(first, last):
+        return Bench(name="toy", choosing=True, better={"acc": True}, questions=[
+            Question("", choices=[f"{first(i)} yes {last(i)}", f"{first(i)} no {last(i)}"],
+                     gold=[i % 2]) for i in range(40)],
+            grade=lambda i, k: {"acc": float(k == i % 2)})
+    assert checks(b(lambda i: f"The sky is {i},", lambda i: "so it rains.")) == []
+    assert "empty prompt" in checks(b(lambda i: "", lambda i: ""))
+
+
+def test_an_answer_that_was_placed_on_purpose():
+    even = [(i % 4, [f"{i} {k}" for k in "vwxyz"]) for i in range(80)]
+    assert [(c.check, c.sure) for c in never_right(even)] == [("never right", False)]
+    assert [(c.check, c.sure) for c in never_right(even[:78])] == [("never right", True)]
+
+
+def test_the_same_words_before_every_question_are_no_leak():
+    words = "Which of these sentences is written correctly in this language?"
+    b = Bench(name="toy", choosing=True, better={"acc": True}, questions=[
+        Question(words, choices=[f"It {w} {i}." for w in ("is", "are")], gold=[i % 2])
+        for i in range(40)], grade=lambda i, k: {"acc": float(k == i % 2)},
+        examples=[(words, "It is 50.")], shown=[f"{words} It is 50.\n\n{words}"])
+    assert checks(b) == []

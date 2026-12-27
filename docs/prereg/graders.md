@@ -79,3 +79,26 @@ only slightly off (#3201, #3239, #3461, #3693, #4045), replies or answers that a
 
 **Not testable:** no public rows on the Hugging Face server (#3589, #3691, #3735, #3887, #4671), a package
 missing here (#2983, #3023, #3273, #3921), a tokenizer needed (#3979), no task named (#3035, #4067).
+
+## False alarms: 40 random tasks, same frozen checks
+
+12 of the 40 could not be tested (11 have no public rows, 1 has none that belong to it). Of the 28 others, 12
+got at least one firm complaint (`!`). I judged each from the code and the data:
+
+| | Tasks | Which |
+|---|---|---|
+| **Real** | 4 | `afrixnli_yor_prompt_4` (18 of 100 hypotheses end in a space, so two spaces stand before the answer), `bangla_commonsenseqa` (options A and D are the same word, only D counts), `coqa` (duplicate reference answers are removed before one is left out in turn, so the agreed answer gets half marks; others had already proposed a fix, [#4492](https://github.com/EleutherAI/lm-evaluation-harness/pull/4492)), `longproc_tom_tracking_8k` (7 of 100 reference answers are longer than the 9,216 tokens allowed, counted with the Qwen2.5 tokenizer, a limit taken from the original code; `extraction_rate` is 1.0 even for an empty reply) |
+| **Intended** | 3 | `mmlu_flan_cot_fewshot_college_mathematics`, `non_greedy_robustness_agieval_aqua_rat`, `option_order_robustness_agieval_lsat_rc` |
+| **False** | 5 | `mrpc`, `qqp` (F1 of a single "no" is 0), `xnli_th`, `french_bench_grammar` (the question stands in the choices), `cruxeval_input` (the target is only the start of an answer) |
+
+So **8 of 28 tested tasks (29%) got a firm complaint that is not a bug, and only 4 of the 12 complaints were
+right.** That is too many. The first runs of this sample were stopped by a hanging task, so in the end every
+task ran in a sandbox of its own. The checks stayed the same.
+
+## A second sample, written down before it is drawn
+
+I changed the checks because of these 40 tasks, so they can no longer say how good the checks are. New
+sample: 60 tasks drawn with seed 1 from the same 2,912 setups without the first 40, run once with the commit
+that adds this paragraph, judged in the same way. Prediction: at most 15% of the tested tasks get a firm
+complaint that is not a bug. The held-out exam is not repeated, so 6 of 23 stays the result for the checks of
+commit 5a35c85.

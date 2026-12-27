@@ -51,6 +51,11 @@ class Harness:
         return [made]
 
 
+# Totals that say nothing about a single question, such as F1 of one "no". There it counts whether
+# the choice is right.
+OVER_ALL = ("f1_score", "matthews_corrcoef")
+
+
 def without_models() -> None:
     """Loading a task must not load torch. The code that runs models is imported only if a task
     asks for a part of it."""
@@ -196,7 +201,9 @@ def bench(task, name: str, most: int) -> Bench:
         for key in requests[i][0].filtered_resps:
             got = task.process_results(docs[i], [r.filtered_resps[key] for r in requests[i]])
             for metric, value in got.items():
-                if not isinstance(value, (bool, int, float)):
+                if getattr(totals.get(metric), "__name__", "") in OVER_ALL:
+                    value = float(value[0] == value[1])
+                elif not isinstance(value, (bool, int, float)):
                     try:
                         value = value.item() if hasattr(value, "item") else totals[metric]([value])
                     except Exception:  # some totals need more than one question

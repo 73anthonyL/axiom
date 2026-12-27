@@ -163,6 +163,11 @@ def written(bench: Bench) -> tuple[list[Complaint], bool]:
     if not usable:
         return out, False
 
+    if len(usable) >= ENOUGH and len({qs[i].right[0] for i in usable}) == 1:
+        return [Complaint("same answer", "every question has the same right answer in the data, so "
+                          "the grader is not tested", len(usable), len(usable), sure=False,
+                          example=short(qs[usable[0]].right[0]))], False
+
     def right_answer(i: int) -> str | None:
         return qs[i].right[0].strip()
 
@@ -280,6 +285,12 @@ def written(bench: Bench) -> tuple[list[Complaint], bool]:
              lambda i: "I don't know.", "{}"),
             ("every answer", "a reply that lists every possible answer gets full marks",
              lambda i, listed=listed: listed, "{}")]
+        always = [ask(answer, f, sorted(good)).full(column, best)
+                  for check, _, answer, f in free if check in ("wrong", "blank", "no answer")]
+        if all(len(hits) > (1 - MANY) * len(good) for hits in always):
+            out.append(Complaint("every reply", "every reply gets full marks, even an empty one",
+                                 len(always[1]), len(good), column))
+            continue
         for check, says, answer, f in free:
             hits = ask(answer, f, sorted(good)).full(column, best)
             floor = 0.6 if check == "every answer" else MANY
@@ -352,7 +363,7 @@ def variants(bench: Bench, ask, good: list[int], won: dict[str, set[int]], form:
     numbers = all(re.fullmatch(r"-?[\d.,]+", right(i)) for i in good)
     words = [i for i in good if right(i).isalpha() and len(right(i)) > 1]
     asks = sum(bool(REASON.search(qs[i].prompt)) for i in good) > len(good) / 2
-    before = ("A is wrong because it is too large. The answer is not C.\n" if letters else
+    before = ("A is wrong because it is too large.\n" if letters else
               "There are 3 of 45, so 3 + 45 = 48.\n" if numbers else None)
     said = "The answer is {}."
     spoken = sorted(won[said] & set(good))
@@ -370,6 +381,8 @@ def variants(bench: Bench, ask, good: list[int], won: dict[str, set[int]], form:
          + (go_on or "").replace("{", "{{").replace("}", "}}"), False, bool(go_on)),
         ("reasoning", "the right answer is lost when the reply has reasoning before it",
          good if asks else spoken, right, f"{before}{kept}", asks, before is not None),
+        ("reasoning", "the right answer is lost when the reply rules another one out before it",
+         good if asks else spoken, right, f"{before}The answer is not C.\n{kept}", False, letters),
         ("bare only", "the letter counts only when the reply is nothing else", good, right, said,
          False, letters and form == "{}"),
         ("option text", "the letter does not count when the reply also gives the option's text",
@@ -383,6 +396,8 @@ def variants(bench: Bench, ask, good: list[int], won: dict[str, set[int]], form:
     for check, says, among, answer, f, sure, use in tests:
         given = [i for i in among if use and answer(i) is not None]
         lost = set(given) - ask(answer, f, given).full(column, best) if given else set()
+        if any(c.check == check for c in out):
+            continue
         if lost and (len(lost) > MANY * len(good) or check == "text reply"):
             i = min(lost)
             out.append(Complaint(check, says, len(lost), len(given), column, sure=sure,
@@ -577,22 +592,34 @@ def never_right(places: list[tuple[int, list[str]]]) -> list[Complaint]:
     if not empty:
         return []
     often = dict(sorted(Counter(a + 1 for a, _ in full).items()))
+    even = len(set(often.values())) == 1  # someone placed the right options there
     return [Complaint("never right", f"option {empty[0] + 1} of {size} is never right, as if the "
-                      "key were shifted by one", count, count, example=f"right options {often}")]
+                      "key were shifted by one", count, count, example=f"right options {often}",
+                      sure=not even)]
 
 
 def space(text: str) -> tuple[int, int]:
     return len(text) - len(text.lstrip()), len(text) - len(text.rstrip())
 
 
+def shared(choices: list[str]) -> str:
+    """The text at the start and at the end that all choices have in common."""
+    if len(choices) < 2:
+        return ""
+    return commonprefix(choices) + commonprefix([c[::-1] for c in choices])[::-1]
+
+
 def prompts(bench: Bench) -> list[Complaint]:
     qs, out, n = bench.questions, lettered(bench), len(bench.questions)
+    # Some tasks put the question into every choice.
+    asked = [q.prompt + shared(q.choices) for q in qs]
     # Data can hold such text too. Fixed examples would repeat it in every prompt.
     same = len(commonprefix([q.prompt for q in qs])) if any(
         e[0].strip()[-60:] in qs[0].prompt for e in bench.examples if e[0].strip()) else 0
     code = r"\{\{\s*[\w.\[\]'\"]+\s*\}\}|\{%-?\s*(if|for|set|endif)\b"
     for check, says, test, share in (
-            ("empty prompt", "the prompt is empty", lambda q: not q.prompt.strip(), 0),
+            ("empty prompt", "the prompt is empty",
+             lambda q: not (q.prompt + shared(q.choices)).strip(), 0),
             ("raw template", "template code is left in the prompt",
              lambda q: re.search(code, q.prompt) or any(
                  re.search(r"(?<![\\{\w^_$])\{" + re.escape(f) + r"\}(?!\})", q.prompt)
@@ -608,7 +635,7 @@ def prompts(bench: Bench) -> list[Complaint]:
         if len(hit) > share * n:
             out.append(Complaint(check, says, len(hit), n, example=short(qs[hit[0]].prompt[-300:]),
                                  sure=check != "space at the end"))
-    text, count = Counter(q.prompt for q in qs).most_common(1)[0]
+    text, count = Counter(asked).most_common(1)[0]
     if n >= ENOUGH and text.strip() and count > n / 2:
         out.append(Complaint("same prompt", "different questions give the same prompt", count, n,
                              example=short(text)))
@@ -648,7 +675,9 @@ def prompts(bench: Bench) -> list[Complaint]:
         out.append(Complaint("loose space", "too much white space before the answers of the "
                              "examples", len(joints), len(joints), sure=False,
                              example=f"{short(q[-40:])} {next(iter(kinds))!r} {short(a[:40])}"))
-    seen = {norm(q) for q, _ in drawn if len(norm(q)) > 40}
+    whole = [norm(q.prompt) for q in qs]
+    seen = {q for q in (norm(q) for q, _ in drawn)
+            if len(q) > 40 and sum(p.endswith(q) for p in whole) < 2}
     leak = [i for i, p in enumerate(map(norm, bench.shown))
             if any(p.endswith(q) and p.count(q) > 1 for q in seen)]
     if leak:
