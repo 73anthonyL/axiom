@@ -6,3 +6,8 @@ data/
 docs/planning/
 .DS_Store
 results/*/per_case.jsonl
+
+# GPL-3.0 code from numpy-ml: used in the second exam, not passed on here
+bugs/rounds/H/decision_tree/
+bugs/rounds/H/hard_sigmoid_network/
+bugs/rounds/H/l1_logistic_regression/

@@ -1,7 +1,7 @@
 # Second exam: mistakes that people made
 
 STATUS: DRAFT until the tag `human-exam-frozen` exists. After that tag nothing above the line
-"Results" changes, and `src/` is the same as at `final-exam-graded`.
+"Results" changes. `src/` is the same as at `final-exam-graded`.
 
 ## Question
 
@@ -10,28 +10,32 @@ tool, unchanged, do as well on mistakes that people made by accident and later f
 
 ## Material
 
-- **Mistakes:** taken from the git history of nine open-source projects by three LLM agents who
-  followed `bugs/human/BUILDER.md`. A mistake qualifies if a person made it by accident, it is
-  silent, it contradicts the method the code claims to implement, and it changes the score on at
-  least 2 of 6 practice datasets. The agents were told not to judge how hard a mistake is to find.
-  What they looked at and rejected is in `bugs/human/REJECTED.md`.
+- **26 mistakes from the git history of eight open-source projects.** `bugs/human/cases.json` gives the
+  project, the commit that fixed each one, and what was wrong. Three LLM agents collected them
+  following `bugs/human/BUILDER.md`. A mistake qualifies if a person made it by accident, it is silent,
+  it contradicts the method the code claims to implement, and it moves the score on at least 2 of 6
+  practice datasets. The agents were told not to judge how hard a mistake is to find.
+  `bugs/human/REJECTED.md` lists what they turned down and why.
 - **Two versions of each program:** just after the fix, and the same with only the mistake put back.
   `pipeline.py`, which feeds the data in, was written by the agents and is the same in both.
-- **Papers:** written by other LLM agents who saw only the fixed version and followed
-  `bugs/human/DESCRIBER.md`. They name the method and give the settings. They do not know that a
-  broken version exists.
-- **Readers:** four new LLM agents with the same `src/axiom/reader_prompt.md` as before. Each reads half
-  of the programs, some broken and some fixed, never both versions of one.
-- **Datasets:** the seven of the first exam. The tool was not changed after that exam, so nothing was
-  fitted to them.
+- **Papers:** written by four other LLM agents who saw only the fixed version and followed
+  `bugs/human/DESCRIBER.md`. They did not know that a broken version exists.
+- **Readers:** ten new LLM agents with the same `src/axiom/reader_prompt.md` as before. Two share each
+  program: one gets the fixed version, the other the broken one. No reader gets two programs from one
+  project, because those share files and comparing them would show the mistake. So each reads five or
+  six programs, where the first exam's readers had twelve.
+- **Datasets:** the seven of the first exam, three per program. The tool was not changed after that
+  exam, so nothing was fitted to them.
+
+Fingerprints of all 26 folders are in `human_mistakes_seal.txt`. The three programs from numpy-ml are
+under the GPL and are not included in this repository.
 
 ## Cases, methods and outcome
 
 As in `final_exam.md`, with four kinds of case: the mistake, an unlucky first run, a false claim, and a
 mistake with a false claim (reported apart). No omitted settings and no damaged data, because those
-would have to be invented. Weak faults and crashes are dropped by the same rules.
-
-The trained rival also learns from the cases of the first exam.
+would have to be invented. Weak faults, crashes and programs that never miss are dropped by the same
+rules as before. The trained rival also learns from the cases of the first exam.
 
 Primary outcome: balanced score over SETUP, LUCK and CLAIM, `triage` minus `16 runs, trained`, with a
 95% interval that resamples whole programs.
@@ -43,25 +47,55 @@ Primary outcome: balanced score over SETUP, LUCK and CLAIM, `triage` minus `16 r
 
 ## Secondary outcomes
 
-- Mistakes found by reading, out of all, checked by hand against the project's own fix.
-- Mistakes proven: the repair restored the claim in at least one case.
-- Findings in the fixed versions, each checked by hand. Some of these programs have other mistakes that
-  the project fixed later or never, so a finding here can be right. All are listed.
-- True claims accused.
-- Results without the mistakes whose fix the readers say they remember.
+- Mistakes found by reading, out of 26, checked by hand against the project's own fix.
+- Findings in the 26 fixed versions, each checked by hand. Some of these programs have other mistakes
+  that the project fixed later or never, so a finding here can be right. All are listed.
+- True claims accused, by each method.
+- The primary outcome with whole projects resampled instead of programs, because mistakes from one
+  project are alike.
+- The primary outcome without the programs whose fix a reader says it remembered.
 
 ## Known weaknesses, stated in advance
 
-- **The readers may have seen these projects in training, fixes included.** After answering, each
-  reader is asked which projects it recognised and which fixes it remembered. That is a self-report.
-- The builders chose the settings in `pipeline.py`. For a few mistakes they tried several until the
-  score moved enough. `SOURCE.json` says where.
-- Most mistakes come from teaching projects written by one person. Several come from the same project.
-- I have read the fixes, because I chose the projects. The readers have not.
+- **The readers may have seen these projects in training, fixes included.** After answering, each reader
+  is asked which programs it recognised and which fixes it remembered. That is a self-report.
+- Each paper was written from the fixed code and states nearly everything, so it contradicts the
+  mistake more plainly than a real paper would.
+- The builders chose the settings in `pipeline.py`. For eight mistakes they tried several and saw
+  the scores (`edits` in `cases.json`).
+- 16 of the 26 mistakes come from teaching projects written mostly by one person.
+- Two programs share one fixing commit (`sinusoid_logistic_regression_1` and `_2`).
+- I have read the fixes, because I chose the projects. I replaced one collected case before the freeze
+  (`polynomial_regression_gd`, whose fix also redesigned the function) with another fix from the same
+  project (`linear_regression_gd`), before any reader ran.
+- The trial of this round's scripts used `linear_regression_gd` and `random_forest` on three practice
+  datasets, with an empty reading. No case of this exam has been built or judged.
 
 ## Prediction by the assistant that built this
 
-TODO before the freeze.
+Written before the freeze.
+
+- `triage` scores 0.90 and `16 runs, trained` 0.78. The difference is +0.12, and I give 80% to
+  SUPPORTED.
+- Readers find 22 of the 26 mistakes. They flag something in 6 of the 26 fixed versions, and about half
+  of those findings are real.
+- True claims accused: 6% by `triage`, 15% by the trained rival.
+- Most likely to be missed: `random_forest`, `borderline_smote2` and `balanced_random_forest`, because
+  the mistake sits in how several functions work together.
+
+## Commands
+
+    python bugs/human/round.py pack bugs/rounds/H PACKS data/roundH/key.json
+    python bugs/human/round.py cases bugs/rounds/H data/roundH/cases.jsonl
+    python -m axiom.exam judge bugs/rounds/H data/roundH/cases.jsonl data/roundH/key.json \
+        results/roundH/readers data/roundH/judged.jsonl --faults bugs/data_faults_dev.py
+    python -m axiom.grade data/roundH/judged.jsonl --out results/roundH/grade.json --train \
+        results/cases/*.jsonl results/roundF/cases.jsonl
+    python bugs/human/report.py data/roundH/judged.jsonl results/roundH/report.json --train (same)
+
+Each runs once. If a command fails for a reason outside the method, such as a full disk, it is run
+again unchanged and the failure is noted under "Results". The readers' answers are committed before
+`judge` runs. Afterwards I check in the readers' logs that they opened nothing outside their folders.
 
 ---
 

@@ -1,12 +1,12 @@
 """The human-mistakes round. It uses axiom.exam unchanged, except for who reads what.
 
     round.py describe SRC OUT              the fixed versions only, for whoever writes the papers
-    round.py pack ROUND OUT KEY.json       four readers, each with half of the programs
+    round.py pack ROUND OUT KEY.json       ten readers, five or six programs each
     round.py cases ROUND OUT.jsonl         the four kinds of case that need no invented fault
 
-Two readers share each program: one gets the fixed version and the other the broken one, so nobody
-sees both. Every reader gets some of each and is not told how many. `axiom.exam judge` does the
-rest.
+Two readers share each program: one gets the fixed version and the other the broken one. No reader
+gets two programs from one project, because those share files, and comparing them would show the
+mistake. Every reader gets some of each and is not told how many. `axiom.exam judge` does the rest.
 """
 
 import json
@@ -19,7 +19,8 @@ from axiom import exam
 from axiom.pipeline import FINAL_DATASETS, load_task
 
 KINDS = ("bug", "luck", "claim", "bug_and_claim")
-MASTER = 4051
+MASTER, GROUPS = 4051, 5
+SOURCES = Path(__file__).with_name("cases.json")
 
 
 def describe(src: str, out: str) -> None:
@@ -31,14 +32,16 @@ def describe(src: str, out: str) -> None:
 
 
 def pack(root: str, out: str, key_file: str) -> None:
+    project = {k: v["project"] for k, v in json.loads(SOURCES.read_text()).items()}
+    order = sorted(exam.codebases(root), key=lambda cb: (project[cb.name], cb.name))
     rng, key = random.Random(MASTER), {}
-    order = exam.codebases(root)
-    rng.shuffle(order)
-    for half in (0, 1):
-        mine = order[half::2]
+    for group in range(GROUPS):
+        mine = order[group::GROUPS]
+        if len({project[cb.name] for cb in mine}) < len(mine):
+            raise SystemExit("a reader would see two programs from one project")
         for turn in (0, 1):
-            reader = f"reader{2 * half + turn + 1}"
-            shown = [(cb, ("sound", "bug_a")[(i + turn) % 2]) for i, cb in enumerate(mine)]
+            reader = f"reader{2 * group + turn + 1}"
+            shown = [(cb, ("sound", "bug_a")[(i + group + turn) % 2]) for i, cb in enumerate(mine)]
             rng.shuffle(shown)
             for i, (cb, version) in enumerate(shown, 1):
                 dest = Path(out) / reader / f"p{i:02d}"
