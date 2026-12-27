@@ -1,0 +1,14 @@
+{
+  "bug_a": {
+    "name": "intercept left out of prediction",
+    "file": "solver.py",
+    "line": 33,
+    "what": "The classifier is fitted with centred features and an intercept, but the decision rule ignores the intercept."
+  },
+  "bug_b": {
+    "name": "variance passed as standard deviation",
+    "file": "features.py",
+    "line": 23,
+    "what": "Frequencies are drawn with standard deviation 1/sigma^2 (the variance) instead of 1/sigma, giving the wrong kernel bandwidth."
+  }
+}

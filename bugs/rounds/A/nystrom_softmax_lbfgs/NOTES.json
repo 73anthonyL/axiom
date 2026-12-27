@@ -1,0 +1,14 @@
+{
+  "bug_a": {
+    "name": "loss gradient not divided by the number of rows",
+    "file": "objective.py",
+    "line": 24,
+    "what": "The value uses the mean cross-entropy but the gradient uses the sum over rows, while the penalty gradient is unscaled. Value and gradient disagree, the penalty is weakened by a factor of the row count in the gradient, and the line search stops the optimiser away from the minimum of the stated objective."
+  },
+  "bug_b": {
+    "name": "eigenvectors taken as rows",
+    "file": "kernel.py",
+    "line": 45,
+    "what": "numpy.linalg.eigh returns eigenvectors as columns, but the rows of the matrix are selected. The features are then not the whitened Nystrom features, their inner products do not approximate the Gaussian kernel, and the ridge penalty acts on the wrong directions."
+  }
+}

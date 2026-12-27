@@ -1,0 +1,14 @@
+{
+  "bug_a": {
+    "name": "generator re-created for every tree",
+    "file": "forest.py",
+    "line": 29,
+    "what": "The random generator is built from the same seed inside the loop, so every tree gets the same bootstrap sample, columns and cuts. The forest is 64 copies of one tree instead of 64 different trees."
+  },
+  "bug_b": {
+    "name": "tie at the cut routed differently at prediction",
+    "file": "tree.py",
+    "line": 108,
+    "what": "Growing sends codes equal to the cut to the left child, prediction sends them to the right. With 16 integer codes ties are common, so many rows end in a leaf of the wrong subtree. This also distorts the left-out accuracies used as tree weights."
+  }
+}

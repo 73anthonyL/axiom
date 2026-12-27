@@ -1,0 +1,14 @@
+{
+  "bug_a": {
+    "name": "evaluation in training mode",
+    "file": "train.py",
+    "line": 47,
+    "what": "The model is never switched back to evaluation mode after the last update, so both dropout layers keep dropping tokens and hidden units while the test rows are scored. The paper applies dropout during training only."
+  },
+  "bug_b": {
+    "name": "mixup partners differ for inputs and targets",
+    "file": "train.py",
+    "line": 27,
+    "what": "The partner permutation is drawn inside the helper, once for the inputs and again for the targets, so the second part of every soft target belongs to a different row than the one mixed into the input. The paper mixes inputs and targets with the same partner."
+  }
+}
