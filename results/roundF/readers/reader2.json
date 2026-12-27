@@ -1,0 +1,132 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "model.fit(train_x[subset], targets[subset], frequency)",
+        "new": "model.fit(train_x, targets, frequency)",
+        "why": "PAPER.md says all training rows enter the likelihood of the sparse posterior, but the code conditions only on the 300-row tuning subset.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "The value of the L2 penalty lambda in the split score and leaf values",
+        "file": "config.py",
+        "old": "l2: float = 1.0",
+        "values": [
+          "l2: float = 0.1",
+          "l2: float = 3.0",
+          "l2: float = 10.0"
+        ]
+      }
+    ]
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [
+      {
+        "file": "optim.py",
+        "old": "v += lr * g",
+        "new": "v += g",
+        "why": "PAPER.md defines the update as v <- 0.9 v + g, theta <- theta - eta v, but the code multiplies by the learning rate in both steps, so the effective rate is eta squared.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p06": {
+    "mistakes": [
+      {
+        "file": "covariance.py",
+        "old": "pooled = second_moment(X - X.mean(axis=0))",
+        "new": "pooled = second_moment(X - means[codes])",
+        "why": "PAPER.md defines S as the pooled within-class covariance, with each row centred on the mean of its own class, but the code centres on the overall mean and so computes the total covariance.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p07": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "The depth of the complete binary tree (number of split levels, hence number of leaves)",
+        "file": "settings.py",
+        "old": "depth: int = 3",
+        "values": [
+          "depth: int = 2",
+          "depth: int = 4",
+          "depth: int = 5",
+          "depth: int = 6"
+        ]
+      }
+    ]
+  },
+  "p08": {
+    "mistakes": [
+      {
+        "file": "optim.py",
+        "old": "self.v[i] = v",
+        "new": "self.m[i] = m\n            self.v[i] = v",
+        "why": "PAPER.md specifies AdamW with beta1 = 0.9, but the first moment is never stored back, so it stays at zero and every step uses only the current gradient, shrunk by the bias correction.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p09": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p10": {
+    "mistakes": [
+      {
+        "file": "shapes.py",
+        "old": "    rows = np.maximum(np.bincount(codes, minlength=size), 1)[:, None]\n    G = bin_sums(codes, grad, size) / rows\n    H = bin_sums(codes, hess, size) / rows\n",
+        "new": "    G = bin_sums(codes, grad, size)\n    H = bin_sums(codes, hess, size)\n",
+        "why": "PAPER.md takes the Newton step -G / (H + 2) per bin of the summed negative log likelihood, but the code divides G and H by the bin's row count first, so the ridge of 2 swamps the Hessian and the steps become far too small.",
+        "confidence": 92
+      }
+    ],
+    "open_choices": []
+  },
+  "p11": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "The prior variance tau^2 of the regression weights",
+        "file": "hyper.py",
+        "old": "prior_variance: float = 1.0",
+        "values": [
+          "prior_variance: float = 0.1",
+          "prior_variance: float = 10.0",
+          "prior_variance: float = 100.0"
+        ]
+      }
+    ]
+  },
+  "p12": {
+    "mistakes": [
+      {
+        "file": "objective.py",
+        "old": "    g_own = outer * 2.0 * d_own / total**2 / n\n    g_other = -outer * 2.0 * d_other / total**2 / n\n",
+        "new": "    g_own = outer * 2.0 * d_other / total**2 / n\n    g_other = -outer * 2.0 * d_own / total**2 / n\n",
+        "why": "PAPER.md says prototypes and Omega follow the exact gradient of the cost, and the derivative of mu with respect to d+ is 2 d- / (d+ + d-)^2 and with respect to d- is -2 d+ / (d+ + d-)^2, but the code has the two distances swapped.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  }
+}

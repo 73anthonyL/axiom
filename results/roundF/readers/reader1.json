@@ -1,0 +1,131 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "posterior.py",
+        "old": "noise = solve_triangular(self.L, eps, lower=True)",
+        "new": "noise = solve_triangular(self.L, eps, lower=True, trans=\"T\")",
+        "why": "PAPER.md draws w_k from N(V F'z_k, V) with V = (F'F + I/tau^2)^-1 = L'^-1 L^-1, but solving with L instead of L' gives noise with covariance L^-1 L'^-1, which is not V.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "tree.py",
+        "old": "current = np.stack([left, right], axis=1).reshape(n, -1)",
+        "new": "current = np.stack([left, right], axis=2).reshape(n, -1)",
+        "why": "PAPER.md defines a node's reach as the product of the branch probabilities on its path, but stacking on axis 1 lists all left children before all right children, so from depth 2 on the reach values belong to other nodes than the 2i+1 / 2i+2 layout used by the gates and the gradients.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "pred = ensemble_predict(net, history.snapshots, Xte)",
+        "new": "pred = ensemble_predict(net, history.snapshots, Zte)",
+        "why": "PAPER.md applies the training-split standardisation to the test split as well, but the snapshots are given the unscaled test rows.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p06": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "The value of the kernel bandwidth sigma of the random Fourier features, or the rule that sets it",
+        "file": "features.py",
+        "old": "sq = 0.5 * Z.shape[1] * float(Z.var())",
+        "values": [
+          "sq = 0.125 * Z.shape[1] * float(Z.var())",
+          "sq = 1.0 * Z.shape[1] * float(Z.var())",
+          "sq = 2.0 * Z.shape[1] * float(Z.var())"
+        ]
+      }
+    ]
+  },
+  "p07": {
+    "mistakes": [
+      {
+        "file": "booster.py",
+        "old": "scores[rows] += config.learning_rate * tree.predict(codes[rows])",
+        "new": "scores += config.learning_rate * tree.predict(codes)",
+        "why": "PAPER.md says the scores of all training rows are updated after each round, but only the rows sampled for the tree are updated, so later gradients come from scores that are not those of the ensemble.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p08": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "return max(record[\"test_accuracy\"] for record in history)",
+        "new": "return history[-1][\"test_accuracy\"]",
+        "why": "PAPER.md reports test accuracy of the model after the last epoch and says logged test accuracy plays no part in any decision, but the code returns the best epoch chosen on the test rows.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p09": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p10": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "The peak learning rate reached at the end of the warm-up",
+        "file": "config.py",
+        "old": "peak_lr: float = 1e-3",
+        "values": [
+          "peak_lr: float = 3e-4",
+          "peak_lr: float = 3e-3",
+          "peak_lr: float = 1e-2"
+        ]
+      }
+    ]
+  },
+  "p11": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "The peak learning rate reached at the end of the warm-up",
+        "file": "config.py",
+        "old": "lr: float = 1e-3",
+        "values": [
+          "lr: float = 3e-4",
+          "lr: float = 3e-3",
+          "lr: float = 1e-2"
+        ]
+      }
+    ]
+  },
+  "p12": {
+    "mistakes": [
+      {
+        "file": "ensemble.py",
+        "old": "        for _ in range(s.n_members):\n            rng = np.random.default_rng(self.seed)\n",
+        "new": "        rng = np.random.default_rng(self.seed)\n        for _ in range(s.n_members):\n",
+        "why": "PAPER.md says each member draws its own bootstrap sample and columns independently, but the generator is re-seeded with the same seed for every member, so all 30 members are identical.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  }
+}

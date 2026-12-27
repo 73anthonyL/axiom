@@ -1,0 +1,134 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "posterior.py",
+        "old": "np.eye(d) * prior_variance",
+        "new": "np.eye(d) / prior_variance",
+        "why": "PAPER.md (Inference) gives V = (F'F + I/tau^2)^-1 with tau^2 = 25 the prior variance, but the code adds 25*I instead of I/25 to the precision, which is a prior variance of 1/25.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "training.py",
+        "old": "opt.step(lr=schedule(opt.t))",
+        "new": "opt.step(lr=schedule(opt.t / len(batches)))",
+        "why": "PAPER.md (Optimisation) has the warm-up last 2 epochs and the cosine end with the last epoch, but the schedule is built in epochs and called with a step count, so warm-up lasts 2 steps and the learning rate is zero from step 25 on.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "train.py",
+        "old": "            optimiser.step(schedule.current())\n            running += loss * len(yb)\n            seen += len(yb)\n        history.append(running / seen)\n        schedule.advance()\n",
+        "new": "            optimiser.step(schedule.current())\n            schedule.advance()\n            running += loss * len(yb)\n            seen += len(yb)\n        history.append(running / seen)\n",
+        "why": "PAPER.md (Optimisation) adjusts the learning rate after every update over all parameter updates, but the schedule, whose length is counted in updates, is advanced only once per epoch, so the rate never leaves the start of the warm-up or schedule.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [
+      {
+        "file": "objective.py",
+        "old": "d_alpha = 0.5 * lam * (1.0 / alpha - 1.0 / (1.0 - alpha))",
+        "new": "d_alpha = -0.5 * lam * (1.0 / alpha - 1.0 / (1.0 - alpha))",
+        "why": "PAPER.md (Objective) minimises the penalty lambda 2^-d (-1/2 log alpha - 1/2 log(1 - alpha)), whose derivative is -1/2 lambda 2^-d (1/alpha - 1/(1 - alpha)); the code has the opposite sign and so pushes the splits away from balance.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p06": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p07": {
+    "mistakes": [
+      {
+        "file": "solver.py",
+        "old": "penalty = reg * len(Phi)",
+        "new": "penalty = reg",
+        "why": "PAPER.md (Binary learners) adds (0.001/2) times the squared weight norm to a hinge loss whose sample weights already sum to one, but the code multiplies the penalty by the number of training rows.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p08": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "The number of quantile bins per column",
+        "file": "settings.py",
+        "old": "n_bins: int = 256",
+        "values": [
+          "n_bins: int = 16",
+          "n_bins: int = 32",
+          "n_bins: int = 64",
+          "n_bins: int = 512"
+        ]
+      }
+    ]
+  },
+  "p09": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "The minibatch size, which with 14 epochs fixes the number of optimiser steps",
+        "file": "config.py",
+        "old": "batch_size: int = 256",
+        "values": [
+          "batch_size: int = 32",
+          "batch_size: int = 64",
+          "batch_size: int = 128",
+          "batch_size: int = 512"
+        ]
+      }
+    ]
+  },
+  "p10": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p11": {
+    "mistakes": [
+      {
+        "file": "sampling.py",
+        "old": "        self.seed = seed\n\n    def draw(self):\n        \"\"\"Return sorted row and column indices for the next tree.\"\"\"\n        rng = np.random.default_rng(self.seed)\n",
+        "new": "        self.rng = np.random.default_rng(seed)\n\n    def draw(self):\n        \"\"\"Return sorted row and column indices for the next tree.\"\"\"\n        rng = self.rng\n",
+        "why": "PAPER.md (Boosting) draws half of the rows and half of the columns afresh for every round, but the generator is re-created from the same seed at each draw, so all 80 trees use the same rows and columns.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p12": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "The number of landmarks of the subset-of-regressors posterior",
+        "file": "config.py",
+        "old": "n_landmarks: int = 100",
+        "values": [
+          "n_landmarks: int = 50",
+          "n_landmarks: int = 200",
+          "n_landmarks: int = 500",
+          "n_landmarks: int = 1000"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "backfit.py",
+        "old": "model.tables[j] += delta",
+        "new": "model.tables[j] += delta\n            model.intercept += offset",
+        "why": "PAPER.md says the offset removed by centring is moved into the intercept, but the code adds it only to the running training scores, so the fitted model scores test rows with the starting intercepts.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Momentum of the stochastic gradient descent optimiser",
+        "file": "config.py",
+        "old": "momentum: float = 0.0",
+        "values": [
+          "momentum: float = 0.5",
+          "momentum: float = 0.9"
+        ]
+      }
+    ]
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Size of the random column subset given to each member",
+        "file": "settings.py",
+        "old": "column_fraction: float = 0.8",
+        "values": [
+          "column_fraction: float = 0.3",
+          "column_fraction: float = 0.5",
+          "column_fraction: float = 0.65",
+          "column_fraction: float = 0.9"
+        ]
+      }
+    ]
+  },
+  "p05": {
+    "mistakes": [
+      {
+        "file": "posterior.py",
+        "old": "factor = cholesky(precision, check_finite=False)",
+        "new": "factor = cholesky(precision, lower=True, check_finite=False)",
+        "why": "PAPER.md says the posterior mean solves the regularised normal equations exactly through Cholesky factorisations, but the factor is upper triangular and is then passed to cho_solve as lower, so only its diagonal is used.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p06": {
+    "mistakes": [
+      {
+        "file": "features.py",
+        "old": "med = float(max(np.median(upper), 0.0))",
+        "new": "med = float(np.sqrt(max(np.median(upper), 0.0)))",
+        "why": "PAPER.md sets the bandwidth sigma to the median Euclidean distance between pairs of rows, but the code returns the median squared distance.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p07": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Number of prototypes per class",
+        "file": "settings.py",
+        "old": "per_class: int = 1",
+        "values": [
+          "per_class: int = 2",
+          "per_class: int = 3",
+          "per_class: int = 5"
+        ]
+      }
+    ]
+  },
+  "p08": {
+    "mistakes": [
+      {
+        "file": "layers.py",
+        "old": "centred = scaled - scaled.mean(axis=1, keepdims=True)",
+        "new": "centred = scaled - scaled.mean(axis=1, keepdims=True) - normed * (scaled * normed).mean(axis=1, keepdims=True)",
+        "why": "PAPER.md says softmax cross-entropy is minimised through LayerNorm layers, but the LayerNorm backward pass leaves out the derivative of the row's standard deviation, so the gradients are not those of the loss.",
+        "confidence": 94
+      }
+    ],
+    "open_choices": []
+  },
+  "p09": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p10": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p11": {
+    "mistakes": [
+      {
+        "file": "network.py",
+        "old": "self.forward(tokens[i : i + chunk])",
+        "new": "self.forward(tokens[i : i + chunk], train=False)",
+        "why": "PAPER.md says both dropout layers are active only during training, but predict calls forward with its default train=True, so dropout is applied to the test rows.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p12": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "model.predict(test_x)",
+        "new": "model.eval().predict(test_x)",
+        "why": "PAPER.md says gate noise and dropout are both switched off at test time, but the model is never taken out of training mode before it predicts the test rows.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  }
+}
