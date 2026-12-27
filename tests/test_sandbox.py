@@ -53,8 +53,12 @@ def test_it_cannot_read_your_files(score, tmp_path):
     secret = tmp_path / "secret.txt"
     secret.write_text("key")
     assert score(tries(f"open({str(secret)!r}).read()")) == [0.0]
-    home = os.path.expanduser("~")
-    assert score(tries(f"os.listdir({home!r})")) == [0.0]
+    home = os.path.realpath(os.path.expanduser("~"))
+    # Linux shows the names of the folders that lead to Python, and nothing else.
+    needed = [os.path.relpath(p, home).split("/")[0] for p in [*sandbox.python_folders(), tmp_path]]
+    assert set(os.listdir(home)) - set(needed), "nothing to hide, so this would prove nothing"
+    leaked = f"return float(bool(set(os.listdir({home!r})) - set({needed!r})))"
+    assert score(f"try:\n    {leaked}\nexcept OSError:\n    return 0.0") == [0.0]
     read = f"subprocess.run(['cat', {str(secret)!r}], check=True, capture_output=True)"
     assert score(f"try:\n    {read}\n    return 1.0\nexcept Exception:\n    return 0.0") == [0.0]
 

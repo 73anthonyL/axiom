@@ -87,7 +87,8 @@ def boxed(command: list[str], readable, tmp) -> list[str]:
     given = [x for p in paths for x in ("--ro-bind", p, p)]
     return [program, "--unshare-all", "--die-with-parent", "--new-session", *binds,
             "--proc", "/proc", "--dev", "/dev", "--tmpfs", "/tmp", *given, "--bind", tmp, tmp,
-            "--chdir", tmp, *command]
+            # Around these, bwrap builds empty folders in memory. Nothing should be written there.
+            "--remount-ro", "/tmp", "--remount-ro", "/", "--chdir", tmp, *command]
 
 
 def quote(path: str) -> str:
