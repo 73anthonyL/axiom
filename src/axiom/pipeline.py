@@ -24,6 +24,12 @@ OPENML_IDS = {
     "spambase": 44, "yeast": 181, "pendigits": 32, "mfeat_morph": 18,
 }
 DATASETS = ("digits", *OPENML_IDS)
+# Reserved for the final test. No diagnosis has been run on these.
+FINAL_IDS = {
+    "mfeat_zernike": 22, "wall_robot": 1497, "steel_plates": 40982, "gesture": 4538,
+    "qsar_biodeg": 1494, "eeg_eye": 1471, "wine_red": 40691, "har": 1478,
+}
+FINAL_DATASETS = tuple(FINAL_IDS)
 TRAIN_MAX, TEST_MAX, EPOCHS, HIDDEN = 700, 600, 30, 32
 
 BUGS = ("label_noise", "leak", "undertrain", "no_norm", "misalign", "wrong_metric")
@@ -43,7 +49,7 @@ def load_task(name: str):
     if name == "digits":
         X, y = load_digits(return_X_y=True)
     else:
-        d = fetch_openml(data_id=OPENML_IDS[name], as_frame=True, parser="auto",
+        d = fetch_openml(data_id=(OPENML_IDS | FINAL_IDS)[name], as_frame=True, parser="auto",
                          data_home=str(DATA_HOME))
         X, y = d.data.to_numpy(dtype=float), d.target.astype(str).to_numpy()
     y = np.unique(y, return_inverse=True)[1]
