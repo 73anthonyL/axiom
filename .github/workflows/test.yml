@@ -39,3 +39,15 @@ jobs:
           grep -q "verdict            CLAIM" demo.txt
       - name: Regrade every published test from the saved cases
         run: bash tests/regrade.sh
+
+  harness:  # axiom-graders on the real lm-evaluation-harness, with saved rows
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Sandbox for Linux
+        run: |
+          sudo apt-get install -y -q bubblewrap
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - run: uv run --with lm-eval==0.4.13 pytest -q tests/test_survey.py -rs

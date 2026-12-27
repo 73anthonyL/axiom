@@ -33,3 +33,18 @@ after it, with the same downloaded rows, at most 100 questions.
 
 **Main number.** Caught clearly, out of the testable held-out cases, with a 95% Wilson interval. If
 fewer than 10 held-out cases are testable, the result is called a pilot.
+
+## Added when the code was frozen, before the held-out half
+
+**The half used for building** (28 cases, final code): 11 caught clearly, 5 caught with only a `?`, 9
+missed, 3 not testable. This number says little, because checks were added until these bugs were caught.
+
+Changes to the plan: none in the cases, the split or the counts. The tool now also checks groups of tasks
+(from cases 4008 and 4154), and the computer that runs the exam has more of the harness's optional packages.
+
+**Prediction for the held-out half.** Clearly caught: about 25% of the testable cases, fewer than in the
+other half (44%). Most misses should be mistakes that no reply can show: wrong data, wrong error bars,
+names of tasks.
+
+**False alarms.** The 40 tasks were drawn from 2,912 different setups before any of them was run with the
+final code. One of them (`coqa`) had been looked at while building.

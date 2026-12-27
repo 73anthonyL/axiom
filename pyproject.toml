@@ -11,12 +11,18 @@ api = ["anthropic>=1"]
 
 [project.scripts]
 axiom = "axiom.cli:main"
+axiom-graders = "axiom.survey:main"
 
 [project.urls]
 Repository = "https://github.com/73anthonyL/axiom"
 
 [dependency-groups]
-dev = ["pytest", "ruff", "anthropic>=1"]
+dev = [
+    "pytest",
+    "ruff",
+    "anthropic>=1",
+    "pyyaml>=6.0.5",
+]
 
 [build-system]
 requires = ["hatchling"]
@@ -36,3 +42,6 @@ ignore = ["B905", "B007"]
 [tool.ruff.lint.per-file-ignores]
 # Blind bug files stay byte-for-byte as their authors delivered them.
 "bugs/blind_*.py" = ["I001"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,10 +1,11 @@
 """Each check has to complain about a grader with that mistake and stay silent on a sound one."""
 
+import math
 import re
 
 import pytest
 
-from axiom.graders import Bench, Question, inspect
+from axiom.graders import Bench, Question, Unlikely, inspect, never_right
 
 NUMBERS = [str(n) for n in range(12, 52)]
 
@@ -22,8 +23,8 @@ def last_number(right):
 
 def bench(right=NUMBERS, grade=None, **more):
     questions = [Question(f"Question number {i}?\nAnswer:", [a]) for i, a in enumerate(right)]
-    return Bench("toy", more.pop("questions", questions), grade or last_number(right),
-                 better={"acc": True}, **more)
+    return Bench(name="toy", questions=more.pop("questions", questions),
+                 grade=grade or last_number(right), better={"acc": True}, **more)
 
 
 def checks(b):
@@ -52,12 +53,25 @@ def broken_crash(i, reply):
     ("space", {"grade": lambda i, r: {"acc": float(r == NUMBERS[i])}}),
     ("stop", {"stops": ["1"]}),
     ("crash", {"grade": broken_crash}),
+    ("tight limit", {"limit": 256, "questions": [
+        Question(f"Think step by step. What is {a} + 0?", [a]) for a in NUMBERS]}),
     ("too short", {"limit": 100, "solutions": ["so " * 400] * 40}),
     ("moving gold", {"reload": lambda: [[a] for a in reversed(NUMBERS)]}),
     ("answer shown", {"questions": [Question(f"What is it? Answer: {a}", [a]) for a in NUMBERS]}),
     ("same prompt", {"questions": [Question("What is it?", [a]) for a in NUMBERS]}),
     ("empty prompt", {"questions": [Question("", [a]) for a in NUMBERS]}),
     ("raw template", {"questions": [Question("{{question}} " + a, [a]) for a in NUMBERS]}),
+    ("raw template", {"questions": [Question("Read {text}: " + a + "?", [a], fields=["text"])
+                                    for a in NUMBERS]}),
+    ("raw line break", {"questions": [Question(f"Add {a}\\nAnswer:", [a]) for a in NUMBERS]}),
+    ("space", {"grade": lambda i, r: {"acc": float(r.lstrip() == NUMBERS[i])}}),
+    ("crash", {"grade": lambda i, r: {"acc": float(NUMBERS[i] in r.split()) if r[0] else 0.0}}),
+    ("no number", {"grade": lambda i, r: {"acc": float("nan" if i == 5 else "1")}}),
+    ("part", {"grade": lambda i, r: {"acc": float(NUMBERS[i] in r) / (1 + (i == 5))}}),
+    ("uneven examples", {"examples": [("One and one?", "2"), ("One and two?", "3")],
+                         "shown": ["One and one? 2\n\nOne and two?3\n\nQuestion: 5?"]}),
+    ("loose space", {"examples": [("One and one?", "2"), ("One and two?", "3")],
+                     "shown": ["One and one?\n 2\n\nOne and two?\n 3\n\nQuestion: 5?"]}),
     ("hidden example", {"examples": [("What is one and one?", "2")], "shown": ["Question: 5?"]}),
     ("example without answer", {"examples": [("What is one and one?", "2")],
                                 "shown": ["What is one and one?\n\nQuestion: 5?"]}),
@@ -89,8 +103,62 @@ def test_a_metric_that_should_be_low():
 def test_a_missing_package_is_not_a_finding():
     def grade(i, reply):
         raise ModuleNotFoundError("sympy")
-    with pytest.raises(ModuleNotFoundError):
-        inspect(bench(grade=grade))
+    report = inspect(bench(grade=grade))
+    assert report.complaints == [] and "sympy" in report.untested
+
+
+LETTERS = ["ABCD"[i % 4] for i in range(48)]
+OPTIONS = "A. red\nB. blue\nC. green\nD. grey"
+
+
+@pytest.mark.parametrize("check,grade,more", [
+    ("goes on", lambda a, r: r.strip() == a, {}),
+    ("reasoning", lambda a, r: re.findall(r"\b[A-D]\b", r)[:1] == [a], {}),
+    ("bare only", lambda a, r: r.strip() == a, {}),
+    ("option text", lambda a, r: re.search(r"(\w)\W*$", r + " ")[1] == a if r else False, {}),
+    ("text reply", lambda a, r: re.findall(r"\b[A-D]\b", r)[-1:] == [a] or (
+        r != "blue" and f"{a}. {r}" in OPTIONS.split("\n")), {}),
+    ("never right", lambda a, r: re.findall(r"\b[A-D]\b", r)[-1:] == [a], {"only": "BCD"}),
+])
+def test_other_ways_to_write_the_right_answer(check, grade, more):
+    more = dict(more)
+    right = [a if a in more.get("only", "ABCD") else "B" for a in LETTERS]
+    more.pop("only", None)
+    b = bench(questions=[Question(f"{i}. Which colour?\n{OPTIONS}\nAnswer:", [a])
+                         for i, a in enumerate(right)],
+              grade=lambda i, r: {"acc": float(bool(grade(right[i], r)))},
+              examples=[("Which size?", "C")], shown=["Which size? C\n\nWhich colour?"], **more)
+    assert check in checks(b)
+
+
+def test_numbers_and_words_in_other_spellings():
+    big = [str(1000 + 37 * n) for n in range(40)]
+    assert "comma" in checks(bench(big, last_number(big)))
+    words = ["yes", "no"] * 20
+    assert "capitals" in checks(bench(words, exact(words)))
+
+
+def test_examples_with_another_kind_of_answer():
+    shown = [("What is one and one?", "One apple and one more apple make two apples, so 2")]
+    assert checks(bench(examples=shown, shown=[" ".join(shown[0])])) == ["other examples"]
+
+
+def test_a_question_that_is_its_own_example():
+    q = "How many apples are left when three of the seven are eaten?"
+    leaks = f"{q} 4\n\nWhat is one and one? 2\n\n{q}"
+    assert checks(bench(examples=[(q, "4")], shown=[leaks])) == ["leak"]
+    assert checks(bench(examples=[(q, "4")], shown=[f"{q} 4\n\nWhat is one and one?"])) == []
+
+
+def test_lettered_options_in_the_prompt():
+    def ask(a=" red", b=" blue", c=" green", right="B"):
+        text = f"A. an example\nB. another\nAnswer: A\n\nWhich?\nA.{a}\nB.{b}\nC.{c}\nAnswer:"
+        return bench(questions=[Question(f"{i}. {text}", [right]) for i in range(40)],
+                     grade=lambda i, r: {"acc": float(re.findall(r"\b[A-Z]\b", r)[-1:] == [right])})
+    assert checks(ask()) == []
+    assert checks(ask(b="  blue")) == ["giveaway"]
+    assert checks(ask(b=" red")) == ["same choice twice"]
+    assert checks(ask(right="E")) == ["right option missing"]
 
 
 def choosing(gold=None, choices=("red", "blue", "green"), gap=(":", " "), right_wins=True, **more):
@@ -98,8 +166,8 @@ def choosing(gold=None, choices=("red", "blue", "green"), gap=(":", " "), right_
     questions = [Question(f"Question number {i}?", choices=list(choices), gold=[g],
                           pieces=[(f"Question number {i}?{gap[0]}", gap[1] + c) for c in choices],
                           **more) for i, g in enumerate(gold)]
-    return Bench("toy", questions, lambda i, k: {"acc": float((k == gold[i]) == right_wins)},
-                 choosing=True, better={"acc": True})
+    return Bench(name="toy", questions=questions, choosing=True, better={"acc": True},
+                 grade=lambda i, k: {"acc": float((k == gold[i]) == right_wins)})
 
 
 def test_choices():
@@ -107,8 +175,44 @@ def test_choices():
     assert "no gold" in checks(choosing(gold=[7] * 40))
     assert set(checks(choosing(right_wins=False))) == {"right", "wrong", "direction"}
     assert checks(choosing(gap=(" ", " "))) == ["two spaces"]
+    listed = inspect(choosing(gap=("\n", "  ")))  # "  - " can be the layout of a list
+    assert [(c.check, c.sure) for c in listed.complaints] == [("two spaces", False)]
     assert checks(choosing(gap=(":", ""))) == ["no space"]
+    assert checks(choosing(gap=("\n", " "))) == ["loose space"]
+    tell = choosing()
+    for q in tell.questions:
+        q.choices[q.gold[0]] = " " + q.choices[q.gold[0]]
+    assert "giveaway" in checks(tell)
+    letters = choosing(choices=("A", "B", "C"))
+    for q in letters.questions:
+        q.prompt += " A. red B. blue"
+    assert checks(letters) == ["choice not shown"]
     assert "same choice twice" in checks(choosing(choices=("red", "red", "blue")))
     assert checks(choosing(also_right=["Red", "blue", "green"])) == ["also right"]
+    several = choosing(also_right=["red", "blue"])  # as in truthfulqa_mc2
+    for q in several.questions:
+        q.gold = [0]
+    several.grade = lambda i, k: {"acc": float(k in (0, 1))}
+    assert "also right" not in checks(several) and "wrong" not in checks(several)
+    faint = choosing()
+    faint.grade = lambda i, k: {"acc": math.nan if isinstance(k, Unlikely) else float(k == i % 3)}
+    assert checks(faint) == ["no number"]
     always_a = inspect(choosing(gold=[0] * 40, choices=("A", "B"))).complaints
     assert [(c.check, c.sure) for c in always_a] == [("same position", True)]
+
+
+def test_grading_all_replies_at_once_or_one_by_one_is_the_same():
+    alone = bench()
+    together = bench(grade_all=lambda replies: {i: alone.grade(i, r) for i, r in replies.items()})
+    stopped = bench(grade_all=lambda replies: None)
+    broken = bench(grade_all=lambda replies: {i: ValueError("no") for i in replies})
+    assert checks(alone) == checks(together) == checks(stopped)
+    assert checks(broken) == ["crash"]
+
+
+def test_a_filler_option_may_never_be_right():
+    def places(last):
+        return [(i % 3, [f"a{i}", f"b{i}", f"c{i}", last(i)]) for i in range(60)]
+    assert never_right(places(lambda i: "None of these")) == []
+    assert [c.check for c in never_right(places(lambda i: f"d{i}"))] == ["never right"]
+    assert never_right([(a + 1, texts) for a, texts in places(lambda i: f"d{i}")])[0].hit == 60
