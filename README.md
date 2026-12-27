@@ -20,15 +20,16 @@ The rules, a prediction and fingerprints of the sealed test material were commit
 was opened. Five LLM agents wrote it (12 codebases, 24 mistakes, eight kinds of data damage), and
 four others read the code. 285 cases, graded once.
 
-| Method | Right cause named | True claims called false |
+| Method | Balanced accuracy | True claims called false |
 |---|---|---|
 | **axiom** | **93.6%** | **6.4%** |
 | Believe the reader, test nothing | 84.5% | 22.7% |
 | Trained classifier on 16 runs | 77.6% | 14.2% |
 | Rerun 8 times and compare | 65.7% | 68.1% |
 
-axiom beats the trained classifier by 15.9 points (95% interval 6.9 to 25.5). Always blaming the setup
-would score 33.3%. Registration, every number and the failures: [docs/prereg/final_exam.md](docs/prereg/final_exam.md).
+Balanced accuracy counts setup problems, luck and false claims equally, so always blaming the setup
+would score 33.3%. axiom beats the trained classifier by 15.9 points (95% interval 6.9 to 25.5).
+Counted plainly, it named the exact cause in 259 of all 285 cases (90.9%). Registration, every number and the failures: [docs/prereg/final_exam.md](docs/prereg/final_exam.md).
 
 ## Try it
 
