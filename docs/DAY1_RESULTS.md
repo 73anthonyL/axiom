@@ -71,15 +71,15 @@ were run on each bug separately, three seeds each.
 
 | Method | Bugs found | Findings that were not real |
 |---|---|---|
-| Larger model, reading | 6 of 6 | 0 |
-| Small model, reading | 5 of 6 | 0 |
+| Larger model, reading | 6 of 6 | 0, and 0 on the untouched copy |
+| Small model, reading | 5 of 6 | 0 (untouched copy not tried) |
 | Seven probes | 3 of 6 | 0 on the untouched copy |
 
 **Length alone does not save the probes.** The readers followed the path the pipeline uses instead of
 reading everything. The scoring rule was committed before either reader had answered.
 
-scikit-learn is famous code that these models have very likely seen, the readers were warned that the
-copy might be modified, and the bugs were chosen by the probes' designer. Unfamiliar code could be
+scikit-learn is famous code. On the untouched copy the larger model said it was partly comparing with
+its memory of the original. The readers were also warned that the copy might be modified, and the bugs were chosen by the probes' designer. Unfamiliar code could be
 harder to read.
 
 ## 6. Exploratory: the code is right and the data file is wrong

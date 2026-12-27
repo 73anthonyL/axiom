@@ -5,6 +5,7 @@ is generated. Drafted 2026-12-26, before blind round 2 was scored.
 
 **Do not register this as written.** Since it was drafted, blind round 2 found no advantage for the
 probes over reruns, and an LLM reading the code beat both (`docs/DAY1_RESULTS.md`, sections 3 to 6).
+A replacement is drafted in `final_test_reading_DRAFT.md`.
 
 ## Question
 
