@@ -301,7 +301,8 @@ def test_the_same_words_before_every_question_are_no_leak():
 @pytest.mark.parametrize("asks,examples,phrase", [
     ("", [("Which size?", "It is small. 정답은 (C) 입니다."), ("Why?", "정답은 (A) 입니다.")],
      r"정답은 \(([A-D])\) 입니다"),
-    ('End with "La réponse est (X)".', [], r"La réponse est \(([A-D])\)")])
+    ('End with "La réponse est (X)".', [], r"La réponse est \(([A-D])\)"),
+    ("最後に「答えは (X) です」と回答してください。", [], r"答えは \(([A-D])\) です")])
 def test_the_phrase_that_the_task_teaches_is_tried(asks, examples, phrase):
     more = {"examples": examples, "shown": ["\n\n".join(map(" ".join, examples))]}
 

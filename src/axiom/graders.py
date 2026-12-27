@@ -174,7 +174,8 @@ def taught(bench: Bench, usable: list[int]) -> list[str]:
     found = Counter({f: k for f, k in found.items() if k > 1})  # once can be chance
     blank = r"(?:X|\[[A-Za-z][\w ]*\]|<[A-Za-z][\w ]*>|\(the[ _]\w+\))"
     for before, after in re.findall(
-            r"[\"“«'‘]([^\"“”«»'‘’\n]{2,60}?\(?)" + blank + r"(\)?[^\"“”«»'‘’\n]{0,10})[\"”»'’]",
+            r"[\"“«'‘「]([^\"“”«»'‘’「」\n]{2,60}?\(?)" + blank
+            + r"(\)?[^\"“”«»'‘’「」\n]{0,10})[\"”»'’」]",
             bench.questions[usable[0]].prompt):
         found[escaped(before) + "{}" + escaped(after)] += 1
     return [f for f, _ in found.most_common(3) if f not in FORMATS]
