@@ -30,6 +30,7 @@ from axiom import rows, sandbox
 from axiom.graders import ENOUGH, Bench, Marks, Report, inspect
 
 FRAMEWORKS = {"lm-eval": "axiom.lmeval", "lighteval": "axiom.light", "inspect": "axiom.insp"}
+STARTED = "the harness has started"
 SECONDS = 60          # of computing for one task
 REPLIES = 25          # about how many replies are graded per question
 
@@ -57,6 +58,7 @@ def with_time_limit(seconds: int, work):
     try:
         return work()
     finally:
+        signal.signal(signal.SIGPROF, signal.SIG_IGN)  # one that comes late must not stop the rest
         clock.cancel()
         signal.setitimer(signal.ITIMER_PROF, 0)
 
@@ -153,6 +155,7 @@ def inside(job: dict) -> None:
     if job["step"] != "names":
         datasets.load_dataset = record if job["step"] == "plan" else saved
     harness = framework.Harness()
+    print(STARTED, flush=True)
     if job["step"] == "names":
         print("@" + json.dumps(harness.names()), flush=True)
         return
@@ -213,7 +216,7 @@ def boxed(job: dict, readable: list, timeout: float) -> list:
         done = sandbox.run([sys.executable, "-c", code, source, json.dumps(job)],
                            [source, *packages, *readable], tmp, timeout)
     lines = [json.loads(x[1:]) for x in done.stdout.splitlines() if x.startswith("@")]
-    if not lines and "stopped after" not in done.stderr:
+    if not lines and STARTED not in done.stdout and "stopped after" not in done.stderr:
         raise RuntimeError(f"the harness did not start: {done.stderr.strip()[-600:]}")
     return lines
 

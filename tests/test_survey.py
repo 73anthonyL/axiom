@@ -5,6 +5,7 @@ The last test runs the real harness on saved rows. It needs `lm_eval`, so CI has
 import importlib.util
 import json
 import os
+import signal
 import ssl
 import sys
 import time
@@ -152,6 +153,12 @@ def test_a_grader_that_waits_for_another_program_is_stopped():
     with pytest.raises(survey.TooSlow):
         survey.with_time_limit(0.1, lambda: time.sleep(20))
     time.sleep(0.4)  # the clock of finished work is off
+
+
+def test_a_signal_that_comes_late_is_ignored():
+    assert survey.with_time_limit(5, lambda: "done") == "done"
+    os.kill(os.getpid(), signal.SIGPROF)
+    time.sleep(0.05)
 
 
 def test_a_slow_grader_gets_fewer_questions(monkeypatch):
