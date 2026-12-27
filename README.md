@@ -143,17 +143,14 @@ comes first here: [docs/DAY1_RESULTS.md](docs/DAY1_RESULTS.md).
 
 ```bash
 uv run pytest
-uv run python -m axiom.grade results/roundF/judged.jsonl --out regrade.json --train \
-    results/cases/{day1,dev2,dev3,blind_dev,blind_round2,data_faults,roundA,roundA_first}.jsonl
-uv run python tests/same_grade.py regrade.json results/roundF/grade.json
+bash tests/regrade.sh   # recompute all six published grades from the saved verdicts, about a minute
 ```
 
-For the second test, use `results/roundH` and train on `results/cases/*.jsonl results/roundF/cases.jsonl`.
-For the third and the stress test, use `results/roundN` and `results/shortN` and add
-`results/roundH/cases.jsonl`.
+GitHub runs both on Linux and macOS for every change.
 
-`src/axiom/triage.py` is the method, `reader.py` asks the model, `sandbox.py` runs the code, `audit.py` the data check, `exam.py`, `rivals.py` and `grade.py`
-the test. `bugs/rounds/F` is the opened test material, `bugs/kit` the briefs its authors were given.
+`src/axiom/triage.py` is the method. `reader.py` asks the model, `sandbox.py` runs the code and `audit.py`
+checks the data. `exam.py`, `rivals.py` and `grade.py` are the test. `bugs/rounds/F` is the opened test
+material, `bugs/kit` the briefs its authors were given.
 `bugs/human`, `bugs/rounds/H` and `bugs/rounds/N` are the same for the second and third tests, with the
 source of every mistake and the licences of the projects.
 Prior work: [docs/PRIOR_ART.md](docs/PRIOR_ART.md).
