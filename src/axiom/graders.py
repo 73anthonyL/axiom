@@ -112,6 +112,10 @@ class Marks:
                 if not math.isnan(mark):
                     self.columns.setdefault(column, {})[i] = float(mark)
 
+    def some(self, column: str) -> set[int]:
+        """Replies with part of the marks. Some graders average over several right answers."""
+        return {i for i, m in self.columns.get(column, {}).items() if m}
+
     def full(self, column: str, best: float) -> set[int]:
         return {i for i, m in self.columns.get(column, {}).items()
                 if math.isclose(m, best, rel_tol=1e-6, abs_tol=1e-9)}
@@ -179,11 +183,12 @@ def written(bench: Bench) -> tuple[list[Complaint], bool]:
             out.append(Complaint(
                 "stop", "a stop string cuts the right answer off", len(whole), len(usable), column,
                 f"right answer {short(qs[i].right[0])}, stops {bench.stops}"))
-        lost = [i for i in lost if i not in whole]
+        part = set().union(*(m.some(column) for m in everything)) if best else set()
+        lost = [i for i in lost if i not in whole | part]
         if lost:
             i = lost[0]
             out.append(Complaint(
-                "right", "the right answer gets no full marks in any format tried", len(lost),
+                "right", "the right answer gets no marks in any format tried", len(lost),
                 len(usable), column, f"right answer {short(qs[i].right[0])} -> "
                 f"{tried[form].crashed.get(i) or tried[form].columns.get(column, {}).get(i)}"))
         if len(good) < len(usable) / 2:
@@ -220,11 +225,12 @@ def written(bench: Bench) -> tuple[list[Complaint], bool]:
             return next((a for a in qs[i].also_right if norm(a) and norm(a) not in known), None)
 
         more = [i for i in sorted(good) if other_accepted(i) is not None]
-        refused = set(more) - ask(other_accepted, form, more).full(column, best)
+        second = ask(other_accepted, form, more)
+        refused = set(more) - second.full(column, best) - (second.some(column) if best else set())
         if len(refused) > MANY * len(usable):
             i = min(refused)
             out.append(Complaint(
-                "also right", "another answer that the data marks as right gets no full marks",
+                "also right", "another answer that the data marks as right gets no marks",
                 len(refused), len(usable), column, f"accepted {short(right_answer(i), 60)}, "
                 f"refused {short(other_accepted(i), 60)}"))
 

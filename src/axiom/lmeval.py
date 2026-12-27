@@ -26,18 +26,19 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from axiom import sandbox
-from axiom.graders import SHOWN, Bench, Question, Report, inspect
+from axiom.graders import ENOUGH, SHOWN, Bench, Question, Report, inspect
 
 HUB = "https://datasets-server.huggingface.co"
 DEFAULT_LIMIT = 256   # new tokens, when a task sets no limit (HF, vLLM and API backends)
 PAGE = 40             # rows from the start, the middle and the end of each split
-SECONDS = 60          # for one task
+SECONDS = 60          # of computing for one task
+REPLIES = 25          # about how many replies are graded per question
 ANSWER_FIELD = re.compile(r"(^|_)(answers?|targets?|alias(es)?|golds?|references?)$", re.I)
 FLAG_FIELD = re.compile(r"(scores?|labels?|correct)$", re.I)
 SOLUTION_FIELD = re.compile(r"^(solution|rationale|cot|reasoning|worked_solution)$", re.I)
 
 
-# ---------------------------------------------------------------- outside the box: rows from the Hub
+# ---------------------------------------------------------------- outside the box: rows
 
 def ask_hub(path: str, tries: int = 5, **query) -> dict:
     url = f"{HUB}/{path}?{urllib.parse.urlencode(query)}"
@@ -105,14 +106,27 @@ class TooSlow(BaseException):
 
 
 def with_time_limit(seconds: int, work):
+    """Counts computing time, because many graders set and clear the usual alarm themselves."""
     def stop(*_):
         raise TooSlow(f"took more than {seconds} seconds")
-    signal.signal(signal.SIGALRM, stop)
-    signal.alarm(seconds)
+    signal.signal(signal.SIGPROF, stop)
+    signal.setitimer(signal.ITIMER_PROF, seconds)
     try:
         return work()
     finally:
-        signal.alarm(0)
+        signal.setitimer(signal.ITIMER_PROF, 0)
+
+
+def affordable(bench: Bench) -> int:
+    """How many questions fit in half of the time. Some graders do algebra for every reply."""
+    began, tries = time.process_time(), min(4, len(bench.questions))
+    for i in range(tries):
+        try:
+            bench.grade(i, 0 if bench.choosing else (bench.questions[i].right or [""])[0])
+        except Exception:  # the checks report it
+            pass
+    each = (time.process_time() - began) / max(1, tries)
+    return max(ENOUGH, int(SECONDS / 2 / REPLIES / max(each, 1e-6)))
 
 
 def leaves(loaded) -> list:
@@ -163,20 +177,22 @@ def local(cache: Path):
     return load_dataset
 
 
-def texts(value) -> list[str]:
+def lists(value) -> list[list[str]]:
+    """Every list of texts inside a value."""
     if isinstance(value, dict):
-        return [t for v in value.values() for t in texts(v)]
+        return [x for v in value.values() for x in lists(v)]
     if isinstance(value, (list, tuple)):
-        return [t for v in value for t in texts(v)]
-    return [value] if isinstance(value, str) else []
+        if value and all(isinstance(v, str) for v in value):
+            return [list(value)]
+        return [x for v in value for x in lists(v)]
+    return []
 
 
 def also_right(doc: dict, right: list[str]) -> list[str]:
-    """Other answers in a field for right answers that also holds the task's own right answer."""
+    """A list in a field for answers that holds the task's own right answer and more."""
     for key, value in doc.items():
-        if ANSWER_FIELD.search(key) and isinstance(value, (list, dict)):
-            found = list(dict.fromkeys(texts(value)))
-            if 1 < len(found) and right and right[0].strip() in {f.strip() for f in found}:
+        for found in lists(value) if ANSWER_FIELD.search(key) else []:
+            if len(found) > 1 and right and right[0].strip() in {f.strip() for f in found}:
                 return found
     return []
 
@@ -198,6 +214,8 @@ def bench(task, name: str, most: int) -> Bench:
     many_contexts = bool(getattr(task, "multiple_input", 0))
     repeats, shots = cfg.repeats or 1, cfg.num_fewshot or 0
     docs = [d for _, d in zip(range(most), task.eval_docs)]
+    if not docs:
+        raise ValueError("none of the downloaded rows belongs to this task")
     if hasattr(task, "set_fewshot_seed"):
         task.set_fewshot_seed(1234)
 
@@ -328,7 +346,9 @@ def inside(job: dict) -> None:
             return Report(name, skipped=f"{task.OUTPUT_TYPE} has no right answer")
         if getattr(task.config, "unsafe_code", False):
             return Report(name, skipped="runs the model's code")
-        return inspect(bench(task, name, job["most"]))
+        made = bench(task, name, job["most"])
+        made.questions = made.questions[:affordable(made)]
+        return inspect(made)
     for name in job["tasks"]:
         asked.clear()
         began = time.time()
@@ -370,8 +390,10 @@ def survey(patterns: list[str], harness: str | None, cache: Path, most: int = 10
     cache.mkdir(parents=True, exist_ok=True)
     readable = [cache, *([harness] if harness else [])]
     base = {"harness": harness, "cache": str(cache), "most": most}
-    names = boxed(base | {"step": "names"}, readable, 300)[0]
-    names = [n for n in names if any(fnmatch.fnmatch(n, p) for p in patterns)]
+    names = list(patterns)
+    if any(c in p for p in patterns for c in "*?["):
+        there = boxed(base | {"step": "names"}, readable, 300)[0]
+        names = [n for n in there if any(fnmatch.fnmatch(n, p) for p in patterns)]
 
     def spread(step, todo):
         parts = [todo[i:i + batch] for i in range(0, len(todo), batch)]
