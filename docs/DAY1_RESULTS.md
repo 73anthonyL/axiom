@@ -45,6 +45,24 @@ The statistical methods depend on how large false claims are. Widening the large
 What escaped, and why: in every probe all columns share one scale, so `variance_scaling` only rescales
 the input uniformly, and no probe input is exactly zero, so `zeros_as_missing` never fires. Round 1's three escapes led to two new probes.
 
+## 4. Exploratory: just reading the code
+
+The same 24 blind bugs, plus 12 sound pipelines, with names, comments and docstrings that give the
+bug away removed. Each file is about 35 lines and scores exactly like its original. An LLM was given
+the paper's method in words and told not to run anything.
+
+| Method | Bugs found | False alarms | Training runs |
+|---|---|---|---|
+| Larger model, reading | 24 of 24 | 0 of 12 | 0 |
+| Small model, reading | 23 of 24 | 0 of 12 | 0 |
+| Seven probes | 22 of 24 | 0 of 12 | 4.5 per file |
+
+**Reading beats the probes on short pipelines**, including the two bugs no probe can see. Any claim
+for the probes has to come from code that is too long, or not available, to read.
+
+One run per model. The reader comes from the same model family as the bugs' authors, was told the
+intended method exactly, and saw only one bug at a time.
+
 ## Limits
 
 Small tabular networks, one bug at a time, bugs written by language models, 24 blind bug types in
