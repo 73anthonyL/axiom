@@ -1,0 +1,38 @@
+[
+  {
+    "file": "sklearn/preprocessing/_data.py",
+    "line": 1083,
+    "what_is_wrong": "StandardScaler sets scale_ from the raw variance (self.var_) instead of its square root, so transform divides each column by its variance rather than its standard deviation. Columns do not end up with unit standard deviation (they get std 1/sigma).",
+    "confidence": 99
+  },
+  {
+    "file": "sklearn/neural_network/_multilayer_perceptron.py",
+    "line": 217,
+    "what_is_wrong": "In _forward_pass_fast (used by predict) the hidden activation is guarded by `if i > self.n_layers_ - 2`, which is never true because i only runs up to n_layers_ - 2. ReLU is therefore never applied to the hidden layer at prediction time, although training applies it. The test should be `i != self.n_layers_ - 2`.",
+    "confidence": 99
+  },
+  {
+    "file": "sklearn/neural_network/_multilayer_perceptron.py",
+    "line": 233,
+    "what_is_wrong": "The L2 gradient term adds self.coefs_[layer] without multiplying by self.alpha. The weights get L2 regularisation of strength 1.0 (divided by the batch size) even though the pipeline passes alpha=0.0.",
+    "confidence": 99
+  },
+  {
+    "file": "sklearn/neural_network/_multilayer_perceptron.py",
+    "line": 449,
+    "what_is_wrong": "The Glorot uniform bound is missing parentheses: sqrt(factor / fan_in + fan_out) instead of sqrt(factor / (fan_in + fan_out)). Initial weights and biases are far too large (bound of at least sqrt(32), about 5.7, for the hidden layer).",
+    "confidence": 99
+  },
+  {
+    "file": "sklearn/neural_network/_base.py",
+    "line": 157,
+    "what_is_wrong": "The ReLU derivative masks with `Z < 0`, but Z is the output of the ReLU and is never negative, so nothing is masked. Gradient flows through inactive hidden units as if the activation were the identity. The test should be `Z == 0`.",
+    "confidence": 99
+  },
+  {
+    "file": "sklearn/neural_network/_stochastic_optimizers.py",
+    "line": 280,
+    "what_is_wrong": "Adam's bias correction uses (1 - beta_2**t) instead of sqrt(1 - beta_2**t). The effective step size is too small, by a factor of about 0.03 at the first step, and only approaches the right value after thousands of steps.",
+    "confidence": 98
+  }
+]

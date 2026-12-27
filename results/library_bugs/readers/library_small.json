@@ -1,0 +1,32 @@
+[
+  {
+    "file": "sklearn/neural_network/_multilayer_perceptron.py",
+    "line": 217,
+    "what_is_wrong": "In _forward_pass_fast (used by predict/predict_proba), the hidden-layer ReLU is applied only when `i > self.n_layers_ - 2`, which is never true inside `range(self.n_layers_ - 1)`. The hidden activation is therefore skipped at prediction time, so predictions come from a purely linear network while training (_forward_pass) uses ReLU. The condition should be `if i != self.n_layers_ - 2:`. This changes the reported test accuracy.",
+    "confidence": 97
+  },
+  {
+    "file": "sklearn/neural_network/_multilayer_perceptron.py",
+    "line": 449,
+    "what_is_wrong": "Glorot uniform bound is computed as np.sqrt(factor / fan_in + fan_out) instead of np.sqrt(factor / (fan_in + fan_out)). The operator precedence makes the bound roughly sqrt(fan_out), e.g. about 5.7 for the 32-unit layer instead of about 0.09, so the initial weights are far too large and the initialisation is not Glorot uniform as specified.",
+    "confidence": 97
+  },
+  {
+    "file": "sklearn/neural_network/_multilayer_perceptron.py",
+    "line": 233,
+    "what_is_wrong": "In _compute_loss_grad the L2 gradient term is `coef_grads[layer] += self.coefs_[layer]` with no alpha factor. The correct term is alpha * coefs_. Because the pipeline sets alpha=0.0 and the method is specified as no regularisation, this should add nothing, but it adds the raw weights to every coefficient gradient, which is an implicit L2 penalty of strength 1 and changes training.",
+    "confidence": 90
+  },
+  {
+    "file": "sklearn/neural_network/_stochastic_optimizers.py",
+    "line": 278,
+    "what_is_wrong": "AdamOptimizer._get_updates computes the bias-corrected step size as learning_rate_init * (1 - beta_2**t) / (1 - beta_1**t). The second-moment correction needs a square root: learning_rate_init * sqrt(1 - beta_2**t) / (1 - beta_1**t), as in Kingma and Ba. Without it the early steps are about 30 times smaller than the specified Adam, so the optimiser does not match the Adam (lr 0.005) described in the method.",
+    "confidence": 90
+  },
+  {
+    "file": "sklearn/preprocessing/_data.py",
+    "line": 1082,
+    "what_is_wrong": "StandardScaler._partial_fit sets scale_ = _handle_zeros_in_scale(self.var_, ...), so the scale is the variance rather than the standard deviation. The fix is to pass np.sqrt(self.var_). Transform then divides by the variance, so the inputs to the network are not standardised to unit variance and the features are mis-scaled for every column whose variance is not 1.",
+    "confidence": 97
+  }
+]
