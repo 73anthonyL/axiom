@@ -1,0 +1,68 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "lag_wrapper.py",
+        "old": "n_components=np.argmax(1 - cum_expl_var < 1e-6))",
+        "new": "n_components=np.argmax(1 - cum_expl_var < 1e-6) + 1)",
+        "why": "PAPER.md says the inputs are transformed by PCA (a rotation that keeps the information), but np.argmax returns the index of the first component that reaches the 1e-6 residual threshold, so passing it as n_components drops that component, which the code's own criterion says is needed.",
+        "confidence": 55
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Whether each SFA window has its mean removed before the Fourier transform (norm). PAPER.md only says SFA words of length 8 over an alphabet of four are formed from sliding windows.",
+        "file": "pipeline.py",
+        "old": "norm=True, bigrams=True",
+        "values": [
+          "norm=True, bigrams=True",
+          "norm=False, bigrams=True"
+        ]
+      }
+    ]
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Whether the regression has an intercept term. PAPER.md describes only standardised features and a zero-mean prior on the weights, and the code adds a constant column that the same prior shrinks.",
+        "file": "pipeline.py",
+        "old": "np.hstack([(X - mean) / std, np.ones((len(X), 1))])",
+        "values": [
+          "np.hstack([(X - mean) / std, np.ones((len(X), 1))])",
+          "(X - mean) / std"
+        ]
+      }
+    ]
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "label = (ytr == c).astype(np.uint8)",
+        "new": "label = (ytr == c).astype(np.int64)",
+        "why": "PAPER.md selects the penalty by the lowest misclassification rate on the held-out third, but with uint8 labels the predictions are uint8 too, so label minus prediction wraps around in ErrorRate.gamma and every false positive is counted as a huge false negative.",
+        "confidence": 80
+      },
+      {
+        "file": "pipeline.py",
+        "old": "model = LogisticRegression(alpha=penalty, max_iter=500, random_state=seed)",
+        "new": "model = LogisticRegression(C=1.0 / penalty, max_iter=500, random_state=seed)",
+        "why": "PAPER.md sets an l2 penalty strength alpha, but scikit-learn's LogisticRegression has no alpha argument and takes C, the inverse of the penalty strength, so C=1/alpha is needed.",
+        "confidence": 60
+      },
+      {
+        "file": "pipeline.py",
+        "old": "model = LogisticRegression(alpha=best, max_iter=500, random_state=seed)",
+        "new": "model = LogisticRegression(C=1.0 / best, max_iter=500, random_state=seed)",
+        "why": "PAPER.md refits the binary model with the selected penalty strength alpha, but scikit-learn's LogisticRegression has no alpha argument and takes C, the inverse of the penalty strength, so C=1/alpha is needed.",
+        "confidence": 60
+      }
+    ],
+    "open_choices": []
+  }
+}

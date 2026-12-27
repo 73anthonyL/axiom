@@ -1,0 +1,52 @@
+{
+ "p01": {
+  "mistakes": [
+   {
+    "file": "lag_wrapper.py",
+    "old": "n_components=np.argmax(1 - cum_expl_var < 1e-6))",
+    "new": "n_components=np.argmax(1 - cum_expl_var < 1e-6) + 1)",
+    "why": "PAPER.md says the inputs are transformed by PCA and the classifier fitted to the component scores, but using the zero-based argmax as a count drops the component that reaches the variance threshold, so a component with real variance is lost.",
+    "confidence": 85
+   }
+  ],
+  "open_choices": []
+ },
+ "p02": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Whether each window is mean-normalised by dropping the first Fourier coefficient pair (TDE's norm parameter).",
+    "file": "pipeline.py",
+    "old": "norm=True",
+    "values": [
+     "norm=False"
+    ]
+   }
+  ]
+ },
+ "p03": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Whether each regression has an intercept (a constant column).",
+    "file": "pipeline.py",
+    "old": "np.hstack([(X - mean) / std, np.ones((len(X), 1))])",
+    "values": [
+     "(X - mean) / std"
+    ]
+   }
+  ]
+ },
+ "p04": {
+  "mistakes": [
+   {
+    "file": "pipeline.py",
+    "old": "label = (ytr == c).astype(np.uint8)",
+    "new": "label = (ytr == c).astype(np.int64)",
+    "why": "PAPER.md selects the penalty with the lowest misclassification rate, but with unsigned labels y - y_pred in ErrorRate.gamma wraps 0 - 1 to 255, so each false positive counts 255 times.",
+    "confidence": 95
+   }
+  ],
+  "open_choices": []
+ }
+}

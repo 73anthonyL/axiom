@@ -1,0 +1,57 @@
+{
+ "p01": {
+  "mistakes": [
+   {
+    "file": "stl.py",
+    "old": "        # reset buffers\n        for i in range(n):\n            seasonal_buf[i] = 0.0\n            trend_buf[i] = 0.0\n",
+    "new": "        # seasonal and trend carry over from the previous robustness pass\n",
+    "why": "PAPER.md applies STL, in which only the very first inner pass starts from a zero trend; resetting it after each robustness update, with one inner pass, discards the previous trend estimate.",
+    "confidence": 68
+   },
+   {
+    "file": "pipeline.py",
+    "old": "period = 4 if X.shape[1] >= 8 else 2",
+    "new": "period = 4",
+    "why": "PAPER.md: 'STL is applied to every series with period 4', whatever the series length.",
+    "confidence": 72
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "number of STL inner-loop passes per robustness iteration",
+    "file": "pipeline.py",
+    "old": "inner_iter=1,",
+    "values": [
+     "inner_iter=2,",
+     "inner_iter=5,"
+    ]
+   }
+  ]
+ },
+ "p02": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "regularisation strength of the logistic regressions",
+    "file": "pipeline.py",
+    "old": "LogisticRegression(max_iter=300, random_state=seed)",
+    "values": [
+     "LogisticRegression(C=0.1, max_iter=300, random_state=seed)",
+     "LogisticRegression(C=10.0, max_iter=300, random_state=seed)"
+    ]
+   }
+  ]
+ },
+ "p03": {
+  "mistakes": [
+   {
+    "file": "kde.py",
+    "old": "self.kde_.fit(X)\n",
+    "new": "self.kde_.set_params(bandwidth=self.bandwidth).fit(X)\n",
+    "why": "PAPER.md chooses the bandwidth from {0.2, 0.35, 0.6, 1.0, 1.7} on held-out data, but the inner KernelDensity is built once in __init__, so set_params never reaches it and 1.0 is always used.",
+    "confidence": 99
+   }
+  ],
+  "open_choices": []
+ }
+}

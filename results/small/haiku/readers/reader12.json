@@ -1,0 +1,70 @@
+{
+  "p01": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "(ytr == c).astype(np.uint8)",
+        "new": "(ytr == c).astype(int)",
+        "why": "The error-rate-parity reduction needs signed utility differences of +1/-1 for the binary labels, but uint8 labels make the subtraction utilities[:,1] - utilities[:,0] wrap to 255 for positive rows, corrupting the weights and constraint values that PAPER.md's reductions approach depends on.",
+        "confidence": 85
+      }
+    ],
+    "open_choices": [
+      {
+        "setting": "Regularisation strength (C) of the one-against-rest logistic regressions, which PAPER.md does not state",
+        "file": "pipeline.py",
+        "old": "LogisticRegression(max_iter=300, random_state=seed)",
+        "values": [
+          "LogisticRegression(C=0.1, max_iter=300, random_state=seed)",
+          "LogisticRegression(C=1.0, max_iter=300, random_state=seed)",
+          "LogisticRegression(C=10.0, max_iter=300, random_state=seed)"
+        ]
+      }
+    ]
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "period = 4 if X.shape[1] >= 8 else 2",
+        "new": "period = 4",
+        "why": "PAPER.md says STL is applied to every series with period 4, but this line switches to period 2 for any series shorter than 8 points.",
+        "confidence": 50
+      }
+    ],
+    "open_choices": [
+      {
+        "setting": "Trend LOESS window, which PAPER.md does not state (only the seasonal window of 7 is given); the code uses the default computed from the period",
+        "file": "stl.py",
+        "old": "trend: int | None = None,",
+        "values": [
+          "trend: int | None = 5,",
+          "trend: int | None = None,",
+          "trend: int | None = 13,"
+        ]
+      },
+      {
+        "setting": "Polynomial degree of the seasonal LOESS smoother, which PAPER.md does not state",
+        "file": "stl.py",
+        "old": "seasonal_deg: int = 1,",
+        "values": [
+          "seasonal_deg: int = 0,",
+          "seasonal_deg: int = 1,"
+        ]
+      },
+      {
+        "setting": "Which at most 250 training examples are kept; PAPER.md does not say how they are chosen",
+        "file": "pipeline.py",
+        "old": "keep = rng.permutation(len(Xtr))[:MAX_TRAIN]",
+        "values": [
+          "keep = rng.permutation(len(Xtr))[:MAX_TRAIN]",
+          "keep = np.arange(len(Xtr))[:MAX_TRAIN]"
+        ]
+      }
+    ]
+  }
+}

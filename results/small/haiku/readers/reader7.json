@@ -1,0 +1,50 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "alpha=10.0",
+        "new": "C=1.0",
+        "why": "PAPER.md specifies l2-penalised logistic regressions, but LogisticRegression has no `alpha` parameter (its penalty strength is C), so the penalised model as written is not a valid LogisticRegression; C=1.0 is the default l2 penalty.",
+        "confidence": 55
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "    change = np.gradient(X, axis=1)\n    return np.stack([X, change, np.gradient(change, axis=1)], axis=2)",
+        "new": "    change = np.diff(X, axis=1, prepend=X[:, :1])\n    return np.stack([X, change, np.diff(change, axis=1, prepend=change[:, :1])], axis=2)",
+        "why": "PAPER.md asks for the first and second differences as channels, but np.gradient computes central differences ((x[t+1]-x[t-1])/2), which is a different signal from the differences the paper describes.",
+        "confidence": 55
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "anomalous[:, c] = detector.predict(Xte)",
+        "new": "anomalous[:, c] = 1 - detector.predict(Xte)",
+        "why": "PAPER.md assigns a test example among the classes whose forest accepts it as an inlier, but OutlierDetectionAdapter maps inliers to 1 and outliers to 0, so the code marks the accepting classes as anomalous and pushes them to the back of the ranking.",
+        "confidence": 88
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "    detector = ECOD()\n    probabilities = []\n    for c in range(int(ytr.max()) + 1):\n        detector.fit(Xtr[ytr == c])",
+        "new": "    probabilities = []\n    for c in range(int(ytr.max()) + 1):\n        detector = ECOD()\n        detector.fit(Xtr[ytr == c])",
+        "why": "PAPER.md fits one detector per class on that class's rows, but one ECOD object is reused, and ECOD.decision_function concatenates the stored X_train from the previous fit, so each later class's ECDF includes the rows of the earlier classes.",
+        "confidence": 85
+      }
+    ],
+    "open_choices": []
+  }
+}

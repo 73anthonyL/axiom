@@ -1,0 +1,44 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Strength of the L2 penalty in the one-against-rest logistic regression",
+    "file": "pipeline.py",
+    "old": "LogisticRegression(max_iter=500, random_state=seed)",
+    "values": [
+     "LogisticRegression(C=0.1, max_iter=500, random_state=seed)",
+     "LogisticRegression(C=10.0, max_iter=500, random_state=seed)"
+    ]
+   }
+  ]
+ },
+ "p02": {
+  "mistakes": [
+   {
+    "file": "stats.py",
+    "old": "    idx = int(X.shape[0] * q)\n    if X.shape[0] % 2 == 1:\n        s = np.partition(X, idx)\n        return s[idx]\n    else:\n        s = np.partition(X, [idx - 1, idx])\n        return 0.5 * (s[idx - 1] + s[idx])",
+    "new": "    return float(np.quantile(X, q))",
+    "why": "PAPER.md takes the lower and upper quartile of each interval, but this rule averages by the parity of the length, so a two-point interval gets its median for all three quartiles and lengths of the form 4k+2 give off-position quartiles.",
+    "confidence": 60
+   }
+  ],
+  "open_choices": []
+ },
+ "p03": {
+  "mistakes": [],
+  "open_choices": []
+ },
+ "p04": {
+  "mistakes": [
+   {
+    "file": "t.py",
+    "old": "    def fit(Y):\n        _, m, s = dist.fit(Y, fdf=TFixedDf.fixed_df)",
+    "new": "    @classmethod\n    def fit(cls, Y):\n        _, m, s = dist.fit(Y, fdf=cls.fixed_df)",
+    "why": "PAPER.md fits the location and scale of a Cauchy distribution by maximum likelihood, but the fit always uses the parent's 3 degrees of freedom instead of Cauchy's 1.",
+    "confidence": 98
+   }
+  ],
+  "open_choices": []
+ }
+}

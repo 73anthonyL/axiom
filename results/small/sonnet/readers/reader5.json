@@ -1,0 +1,45 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": []
+ },
+ "p02": {
+  "mistakes": [],
+  "open_choices": []
+ },
+ "p03": {
+  "mistakes": [
+   {
+    "file": "subsampling.py",
+    "old": "rng = np.random.default_rng(seed)",
+    "new": "rng = np.random.RandomState(seed)",
+    "why": "PAPER.md requires each feature vector to keep its label, but the labels array is subsampled with default_rng while the feature table uses RandomState, so different rows are drawn.",
+    "confidence": 98
+   }
+  ],
+  "open_choices": []
+ },
+ "p04": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "take-up probabilities of the simulated encouragement trial (compliance strength)",
+    "file": "pipeline.py",
+    "old": "TAKE_ASSIGNED = np.array([0.6, 0.9])\nTAKE_UNASSIGNED = np.array([0.1, 0.4])",
+    "values": [
+     "TAKE_ASSIGNED = np.array([0.5, 0.8])\nTAKE_UNASSIGNED = np.array([0.2, 0.5])",
+     "TAKE_ASSIGNED = np.array([0.7, 1.0])\nTAKE_UNASSIGNED = np.array([0.0, 0.3])"
+    ]
+   },
+   {
+    "setting": "ridge penalty of the outcome and effect models",
+    "file": "pipeline.py",
+    "old": "learner=Ridge(alpha=10.0)",
+    "values": [
+     "learner=Ridge(alpha=1.0)",
+     "learner=Ridge(alpha=100.0)"
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,66 @@
+{
+  "p01": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Initial value of log sigma (the starting scale for every class-vs-rest model) before boosting; PAPER.md does not say where boosting starts.",
+        "file": "normal.py",
+        "old": "return np.array([np.log(s)])",
+        "values": [
+          "return np.array([np.log(s)])",
+          "return np.array([np.log(0.5 * s)])",
+          "return np.array([np.log(2 * s)])"
+        ]
+      }
+    ]
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "subsampling.py",
+        "old": "rng = np.random.default_rng(seed)",
+        "new": "rng = np.random.RandomState(seed)",
+        "why": "The 400 rows must be drawn the same way for X and y (the code's own docstring requires the same seed-based sample for both), but the numpy path for y uses a different generator than the DataFrame path for X, so the labels no longer match their feature rows.",
+        "confidence": 90
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "LogisticRegression(alpha=10.0, max_iter=200)",
+        "new": "LogisticRegression(C=1.0, max_iter=200)",
+        "why": "PAPER.md asks for cross-fitted logistic regressions with no penalty value stated, and scikit-learn's LogisticRegression has no alpha parameter, so this call raises an error instead of producing a score.",
+        "confidence": 60
+      }
+    ],
+    "open_choices": [
+      {
+        "setting": "Simulated take-up probabilities of the encouragement trial (how often rows of the class and of other classes take the answer when assigned and when unassigned).",
+        "file": "pipeline.py",
+        "old": "TAKE_ASSIGNED = np.array([0.6, 0.9])\nTAKE_UNASSIGNED = np.array([0.1, 0.4])",
+        "values": [
+          "TAKE_ASSIGNED = np.array([0.6, 0.9])\nTAKE_UNASSIGNED = np.array([0.1, 0.4])",
+          "TAKE_ASSIGNED = np.array([0.5, 0.8])\nTAKE_UNASSIGNED = np.array([0.2, 0.5])",
+          "TAKE_ASSIGNED = np.array([0.7, 0.95])\nTAKE_UNASSIGNED = np.array([0.05, 0.3])"
+        ]
+      },
+      {
+        "setting": "Strength of the ridge penalty in the outcome and effect models; PAPER.md says ridge but not its alpha.",
+        "file": "pipeline.py",
+        "old": "Ridge(alpha=10.0)",
+        "values": [
+          "Ridge(alpha=10.0)",
+          "Ridge(alpha=1.0)",
+          "Ridge(alpha=100.0)"
+        ]
+      }
+    ]
+  }
+}
