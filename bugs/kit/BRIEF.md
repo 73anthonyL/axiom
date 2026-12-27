@@ -1,4 +1,4 @@
-# Write three small ML codebases, each in a correct version and two broken ones
+# Write three small ML codebases, each in four versions
 
 You are supplying test material. Someone will later try to work out, for each version, whether its
 reported score is wrong and why. You will not be told how. Do not guess at it or design around it.
@@ -9,7 +9,9 @@ reported score is wrong and why. You will not be told how. Do not guess at it or
     <name>/sound/          the faithful implementation
     <name>/bug_a/          the same code with one ordinary mistake
     <name>/bug_b/          the same code with one mistake that is hard to spot in code review
-    <name>/NOTES.json      {"bug_a": {"name", "file", "line", "what"}, "bug_b": {...}}
+    <name>/PAPER_gap.md    PAPER.md with exactly one setting or choice no longer stated
+    <name>/gap/            `sound/` with a different, equally reasonable value for that setting
+    <name>/NOTES.json      {"bug_a": {"name", "file", "line", "what"}, "bug_b": {...}, "gap": {...}}
 
 - `pipeline.py` in each version defines `pipeline(Xtr, ytr, Xte, yte, seed) -> float`. Inputs are
   numpy arrays, already split; labels are 0..k-1 with k from 2 to 26.
@@ -33,7 +35,18 @@ reported score is wrong and why. You will not be told how. Do not guess at it or
 - Comments and names in a broken version read as if its author believed the code is right.
 - A broken version differs from `sound/` only by its mistake.
 
+## The omitted setting
+
+Real papers often forget to state something. In `gap/` nothing is a mistake: the paper is silent, and
+the code uses another value that a careful engineer could reasonably pick, such as a common default.
+
+- It moves the average score by a real amount on at least 4 of the checker's 6 datasets.
+- PAPER_gap.md reads naturally and gives no hint that something is missing. Everything else that
+  PAPER.md states is still stated and still true of the code in `gap/`.
+- Comments in `gap/` do not suggest that the value is a guess or was changed.
+- Your three omitted settings are different in kind.
+
 ## Checking
 
-`python check.py <folder with your codebases>` reports speed, repeatability, and how far each mistake
+`python check.py <folder with your codebases>` reports speed, repeatability, and how far each version
 moves the score. Fix anything it flags. Read nothing outside your own folder and this kit.
