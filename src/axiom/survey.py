@@ -17,9 +17,11 @@ import dataclasses
 import fnmatch
 import importlib
 import json
+import os
 import signal
 import sys
 import tempfile
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -43,14 +45,19 @@ class TooSlow(BaseException):
 
 
 def with_time_limit(seconds: int, work):
-    """Counts computing time, because many graders set and clear the usual alarm themselves."""
+    """Counts computing time, because many graders set and clear the usual alarm themselves. After
+    three times as long, a second clock stops graders that wait for other programs."""
     def stop(*_):
         raise TooSlow(f"took more than {seconds} seconds")
     signal.signal(signal.SIGPROF, stop)
     signal.setitimer(signal.ITIMER_PROF, seconds)
+    clock = threading.Timer(3 * seconds, os.kill, (os.getpid(), signal.SIGPROF))
+    clock.daemon = True
+    clock.start()
     try:
         return work()
     finally:
+        clock.cancel()
         signal.setitimer(signal.ITIMER_PROF, 0)
 
 
@@ -58,11 +65,11 @@ def affordable(bench: Bench) -> int:
     """How many questions fit in half of the time. Some graders do algebra for every reply, and some
     take long to start."""
     def seconds(count: int) -> float:
-        began = time.process_time()
+        began = time.monotonic()  # some graders run other programs
         Marks(bench, {i: 0 if bench.choosing else
                       f"The answer is {(bench.questions[i].right or [''])[0]}."
                       for i in range(count)})
-        return time.process_time() - began
+        return time.monotonic() - began
     many = min(5, len(bench.questions))
     try:
         seconds(1)  # loads what the grader needs
@@ -205,13 +212,13 @@ def boxed(job: dict, readable: list, timeout: float) -> list:
         done = sandbox.run([sys.executable, "-c", code, source, json.dumps(job)],
                            [source, *packages, *readable], tmp, timeout)
     lines = [json.loads(x[1:]) for x in done.stdout.splitlines() if x.startswith("@")]
-    if not lines:
+    if not lines and "stopped after" not in done.stderr:
         raise RuntimeError(f"the harness did not start: {done.stderr.strip()[-600:]}")
     return lines
 
 
 def survey(patterns: list[str], source: str | None, cache: Path, most: int = 100,
-           workers: int = 2, batch: int = 150, framework: str = "lm-eval",
+           workers: int = 2, batch: int = 50, framework: str = "lm-eval",
            say=lambda text: None) -> list[dict]:
     """Test every task whose name matches one of the patterns."""
     cache.mkdir(parents=True, exist_ok=True)
@@ -229,9 +236,13 @@ def survey(patterns: list[str], source: str | None, cache: Path, most: int = 100
             work = [pool.submit(boxed, base | {"step": step, "tasks": p}, readable,
                                 600 + 15 * len(p)) for p in parts]
             lines = [line for w in work for line in w.result()]
-        lost = set(todo) - {line["name"] for line in lines}
-        return lines + [{"name": n, "wants": [], "skipped": "the sandbox stopped before this task"}
-                        for n in todo if n in lost]
+        done = {line["name"] for line in lines}
+        lost = [[n for n in p if n not in done] for p in parts]
+        # The first one that is lost stopped the others.
+        lines += [{"name": p[0], "wants": [], "skipped": "the sandbox stopped at this task"}
+                  for p in lost if p]
+        rest = [n for p in lost for n in p[1:]]
+        return lines + (spread(step, rest) if rest else [])
     say(f"{len(names)} tasks")
     plan = {line["name"]: line for line in spread("plan", names)}
 

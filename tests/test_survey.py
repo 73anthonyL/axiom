@@ -132,21 +132,21 @@ def test_the_time_limit_survives_a_grader_that_uses_the_alarm():
         survey.with_time_limit(1, slow)
 
 
-def busy(seconds):
-    end = time.process_time() + seconds
-    while time.process_time() < end:
-        pass
+def test_a_grader_that_waits_for_another_program_is_stopped():
+    with pytest.raises(survey.TooSlow):
+        survey.with_time_limit(0.1, lambda: time.sleep(20))
+    time.sleep(0.4)  # the clock of finished work is off
 
 
 def test_a_slow_grader_gets_fewer_questions():
     questions = [SimpleNamespace(right=["1"])] * 100
 
     def slow(i, reply):
-        busy(0.05)
+        time.sleep(0.05)
         return {"acc": 1.0}
 
     def slow_to_start(replies):
-        busy(0.3)
+        time.sleep(0.3)
         return {i: {"acc": 1.0} for i in replies}
     b = SimpleNamespace(questions=questions, choosing=False, grade=slow, grade_all=None)
     assert survey.affordable(b) == 20
@@ -193,3 +193,17 @@ def test_the_real_harness_on_saved_rows():
     found = {r["name"]: r for r in survey.survey(["copa", "gsm8k"], HARNESS, saved)}
     assert "two spaces" in [c["check"] for c in found["copa"]["complaints"]]
     assert found["gsm8k"]["graded"] and not found["gsm8k"]["complaints"]
+
+
+def test_a_stuck_task_does_not_take_the_others_with_it(monkeypatch, tmp_path):
+    def boxed(job, readable, timeout):
+        lines = []
+        for name in job["tasks"]:
+            if name == "stuck" and job["step"] == "check":
+                break  # out of time: this task and all after it are lost
+            lines.append({"name": name, "wants": []})
+        return lines
+    monkeypatch.setattr(survey, "boxed", boxed)
+    found = {r["name"]: r.get("skipped") for r in survey.survey(["a", "stuck", "b", "c"], None,
+                                                              tmp_path)}
+    assert found == {"a": None, "stuck": "the sandbox stopped at this task", "b": None, "c": None}
