@@ -1,0 +1,91 @@
+[
+ {
+  "name": "drop",
+  "stops": [
+   "."
+  ],
+  "questions": 9536,
+  "lost": {
+   "em": 1382,
+   "f1": 1382
+  },
+  "examples": [
+   "34.3",
+   "11.3",
+   "70.7",
+   "77.8",
+   "87.9"
+  ]
+ },
+ {
+  "name": "nq_open",
+  "stops": [
+   "\n",
+   ".",
+   ","
+  ],
+  "questions": 3610,
+  "lost": {
+   "exact_match (remove_whitespace)": 310
+  },
+  "examples": [
+   "R. H. Thomson",
+   "W. Edwards Deming",
+   "11.16",
+   "January 31, 2018",
+   "about 3.99 degrees"
+  ]
+ },
+ {
+  "name": "norsummarize_instruct",
+  "stops": [
+   "\n"
+  ],
+  "questions": 197,
+  "lost": {
+   "bleu": 10,
+   "chrf": 10
+  },
+  "examples": [
+   "* Poteter er opprinnelig fra Sør-Amerika\n* Poteten er ansvarlig for å mate store deler av verdens be",
+   "* I Norsk skog på fastmark begrenser nitrogen veksten\n* Gjødsling av eldre gran og furuskog med fosf",
+   "Ekstrahering av sukker fungerte slik før:\n* Man presset sukkerrørene for å tvinge ut sukkersaften.\n*",
+   "Petter Northug er:\n* Født i 1986.\n* En norsk langrennsløper.\n* En vinner av gull i VM, hvorav syv av",
+   "* Kvadratisk og muskuløs kropp.\n* Steilt bakparti.\n* Kort hale med sort ytterdel.\n* Kraftige lemmer "
+  ]
+ },
+ {
+  "name": "norrewrite_instruct",
+  "stops": [
+   "\n"
+  ],
+  "questions": 144,
+  "lost": {
+   "bleu": 2,
+   "chrf": 2
+  },
+  "examples": [
+   "Har du gamle vinduer som trenger en varm og forståelsesfull behandling? Kanskje kan det virke som de",
+   "Lohengrin ble designet av Henrik Bull, den utrolige arkitekten bak Nationaltheatret der den også før"
+  ]
+ },
+ {
+  "name": "triviaqa",
+  "stops": [
+   "\n",
+   ".",
+   ","
+  ],
+  "questions": 17944,
+  "lost": {
+   "exact_match (remove_whitespace)": 45
+  },
+  "examples": [
+   "In 1912, in Stockholm",
+   "24,900 miles",
+   "Red, Blue and Green",
+   "War, Famine, Pestilence and Death",
+   "Measles, Mumps and Rubella"
+  ]
+ }
+]

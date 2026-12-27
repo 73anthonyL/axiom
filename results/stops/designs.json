@@ -1,0 +1,2582 @@
+[
+ {
+  "name": "acp_areach_bool",
+  "family": "acpbench",
+  "setups": 7,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "acp_areach_gen",
+  "family": "acpbench",
+  "setups": 16,
+  "skipped": "ModuleNotFoundError: `lark>=1.1.9`, `tarski[clingo]==0.8.2`, `pddl==0.4.2` and `kstar-planner==1.4.2` are required for evaluating the generative tasks. Please install via pip install lm-eval[acpbench]"
+ },
+ {
+  "name": "acp_areach_mcq",
+  "family": "acpbench",
+  "setups": 7,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "afrimgsm_amh_prompt_1",
+  "family": "afrimgsm",
+  "setups": 190,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "afrimgsm_translate_amh_prompt_1",
+  "family": "afrimgsm",
+  "setups": 170,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "afriqa_bem_prompt_1",
+  "family": "afrobench",
+  "setups": 45,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "mafand_amh-en_prompt_1",
+  "family": "afrobench",
+  "setups": 21,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "mafand_en-amh_prompt_1",
+  "family": "afrobench",
+  "setups": 21,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "mafand_amh-en_prompt_2",
+  "family": "afrobench",
+  "setups": 21,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "mafand_en-amh_prompt_2",
+  "family": "afrobench",
+  "setups": 21,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "mafand_amh-en_prompt_3",
+  "family": "afrobench",
+  "setups": 21,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "mafand_en-amh_prompt_3",
+  "family": "afrobench",
+  "setups": 21,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "ntrex_afr_Latn-eng_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 96,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-afr_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-amh_Ethi_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-arb_Arab_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-bem_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-ewe_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-fra_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-hau_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-ibo_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-kin_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-mey_Arab_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-mlg_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-msa_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-nde_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-nso_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-nya_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-orm_Ethi_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-shi_Arab_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-sna_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-som_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-ssw_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-swa_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-tam_Taml_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-tel_Telu_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-tir_Ethi_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-ton_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-tsn_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-urd_Arab_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-ven_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-wol_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-xho_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-yor_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ntrex_eng_Latn-zul_Latn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "salt_ach-eng_prompt_1",
+  "family": "afrobench",
+  "setups": 21,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "salt_eng-ach_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "salt_eng-ibo_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "salt_eng-lgg_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "salt_eng-lug_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "salt_eng-nyn_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "salt_eng-swa_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "salt_eng-teo_prompt_1",
+  "family": "afrobench",
+  "setups": 3,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "agieval_gaokao_mathcloze",
+  "family": "agieval",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "agieval_math",
+  "family": "agieval",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "aime",
+  "family": "aime",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "aime24",
+  "family": "aime",
+  "setups": 1,
+  "questions": 30,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "aime25",
+  "family": "aime",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 501: Not Implemented"
+ },
+ {
+  "name": "arc_challenge_chat",
+  "family": "arc",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "asdiv_cot_llama",
+  "family": "asdiv",
+  "setups": 1,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "babi",
+  "family": "babi",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "babilong_qa1",
+  "family": "babilong",
+  "setups": 20,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "basque_bench_flores_ca-eu",
+  "family": "basque_bench",
+  "setups": 8,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "basque_bench_flores_eu-ca",
+  "family": "basque_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "basque_bench_flores_eu-de",
+  "family": "basque_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "basque_bench_flores_eu-en",
+  "family": "basque_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "basque_bench_flores_eu-es",
+  "family": "basque_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "basque_bench_flores_eu-fr",
+  "family": "basque_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "basque_bench_flores_eu-gl",
+  "family": "basque_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "basque_bench_flores_eu-it",
+  "family": "basque_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "basque_bench_flores_eu-pt",
+  "family": "basque_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "mgsm_direct_eu",
+  "family": "basque_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_native_cot_eu",
+  "family": "basque_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "bbh_cot_fewshot_boolean_expressions",
+  "family": "bbh",
+  "setups": 54,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "bbh_cot_zeroshot_boolean_expressions",
+  "family": "bbh",
+  "setups": 54,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "bbq_generate",
+  "family": "bbq",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "anli_r1",
+  "family": "benchmarks",
+  "setups": 3,
+  "questions": 0,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "bigbench_abstract_narrative_understanding_generate_until",
+  "family": "bigbench",
+  "setups": 167,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "careqa_open",
+  "family": "careqa",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "cabreu_abstractive",
+  "family": "catalan_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "cabreu_extractive",
+  "family": "catalan_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "cabreu_extreme",
+  "family": "catalan_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "catalanqa",
+  "family": "catalan_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "cieacova_word",
+  "family": "catalan_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "cocoteros_va",
+  "family": "catalan_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "coqcat",
+  "family": "catalan_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "catalan_bench_flores_ca-de",
+  "family": "catalan_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "catalan_bench_flores_ca-en",
+  "family": "catalan_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "catalan_bench_flores_ca-es",
+  "family": "catalan_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "catalan_bench_flores_ca-eu",
+  "family": "catalan_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "catalan_bench_flores_ca-fr",
+  "family": "catalan_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "catalan_bench_flores_ca-gl",
+  "family": "catalan_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "catalan_bench_flores_ca-it",
+  "family": "catalan_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "catalan_bench_flores_ca-pt",
+  "family": "catalan_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "catalan_bench_flores_de-ca",
+  "family": "catalan_bench",
+  "setups": 8,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "mgsm_direct_ca",
+  "family": "catalan_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "phrases_ca-va",
+  "family": "catalan_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "phrases_va-ca",
+  "family": "catalan_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "terretaqa",
+  "family": "catalan_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "truthfulqa_va",
+  "family": "catalan_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "xquad_ca",
+  "family": "catalan_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "chartqa",
+  "family": "chartqa",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "cnn_dailymail_abisee",
+  "family": "cnn_dailymail",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "collie",
+  "family": "collie",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "coqa",
+  "family": "coqa",
+  "setups": 1,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "cruxeval_input",
+  "family": "cruxeval",
+  "setups": 4,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "cruxeval_input_cot",
+  "family": "cruxeval",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "drop",
+  "family": "drop",
+  "setups": 1,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "eq_bench",
+  "family": "eq_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "eqbench_ca",
+  "family": "eq_bench",
+  "setups": 1,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "eqbench_es",
+  "family": "eq_bench",
+  "setups": 1,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "evalita-mp_ner-v2_adg_p1",
+  "family": "evalita_llm",
+  "setups": 12,
+  "questions": 52,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "french_bench_fquadv2",
+  "family": "french_bench",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "french_bench_fquadv2_genq",
+  "family": "french_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "french_bench_multifquad",
+  "family": "french_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "french_bench_orangesum_abstract",
+  "family": "french_bench",
+  "setups": 2,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "french_bench_trivia",
+  "family": "french_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "galician_bench_flores_ca-gl",
+  "family": "galician_bench",
+  "setups": 8,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "galician_bench_flores_gl-ca",
+  "family": "galician_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "galician_bench_flores_gl-de",
+  "family": "galician_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "galician_bench_flores_gl-en",
+  "family": "galician_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "galician_bench_flores_gl-es",
+  "family": "galician_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "galician_bench_flores_gl-eu",
+  "family": "galician_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "galician_bench_flores_gl-fr",
+  "family": "galician_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "galician_bench_flores_gl-it",
+  "family": "galician_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "galician_bench_flores_gl-pt",
+  "family": "galician_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "mgsm_direct_gl",
+  "family": "galician_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "summarization_gl",
+  "family": "galician_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 501: Not Implemented"
+ },
+ {
+  "name": "truthfulqa_gl_gen",
+  "family": "galician_bench",
+  "setups": 1,
+  "questions": 0,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "global_piqa_nonparallel_generation_acm_arab",
+  "family": "global_piqa",
+  "setups": 136,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "global_piqa_parallel_generation_acm_arab",
+  "family": "global_piqa",
+  "setups": 131,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "gpqa_diamond_generative_n_shot",
+  "family": "gpqa",
+  "setups": 3,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "gsm8k_cot_llama",
+  "family": "gsm8k",
+  "setups": 1,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "gsm8k_cot_self_consistency",
+  "family": "gsm8k",
+  "setups": 1,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "gsm8k_cot_zeroshot",
+  "family": "gsm8k",
+  "setups": 1,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "gsm8k_cot",
+  "family": "gsm8k",
+  "setups": 1,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "gsm8k",
+  "family": "gsm8k",
+  "setups": 1,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "gsm8k_platinum_cot_llama",
+  "family": "gsm8k_platinum",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "gsm8k_platinum_cot_self_consistency",
+  "family": "gsm8k_platinum",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "gsm8k_platinum_cot_zeroshot",
+  "family": "gsm8k_platinum",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "gsm8k_platinum_cot",
+  "family": "gsm8k_platinum",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "gsm8k_platinum",
+  "family": "gsm8k_platinum",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "gsm_plus",
+  "family": "gsm_plus",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "hendrycks_math500",
+  "family": "hendrycks_math",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "hendrycks_math_algebra",
+  "family": "hendrycks_math",
+  "setups": 7,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "humaneval",
+  "family": "humaneval",
+  "setups": 4,
+  "questions": 100,
+  "lost": 50,
+  "example": "\n\nMETADATA = {\n    'author': 'jt',\n    'dataset': 'test'\n}\n\n\ndef check(candidate):\n    assert candidate([1.0, 2.0, 3.9, 4.0, 5.0, 2.2], 0.3) == True\n    assert candidate([1.0, 2.0, 3.9, 4.0, 5.0, 2.2]"
+ },
+ {
+  "name": "humaneval_plus",
+  "family": "humaneval",
+  "setups": 1,
+  "questions": 100,
+  "lost": 100,
+  "example": "\n\nimport numpy as np\n\ndef is_floats(x) -> bool:\n    # check if it is float; List[float]; Tuple[float]\n    if isinstance(x, float):\n        return True\n    if isinstance(x, (list, tuple)):\n        retu"
+ },
+ {
+  "name": "humaneval_multi_line_infilling",
+  "family": "humaneval_infilling",
+  "setups": 3,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "humaneval_single_line_infilling",
+  "family": "humaneval_infilling",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "ifeval",
+  "family": "ifeval",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ifeval_ca",
+  "family": "ifeval",
+  "setups": 1,
+  "skipped": "ModuleNotFoundError: No module named 'spacy'"
+ },
+ {
+  "name": "ifeval_es",
+  "family": "ifeval",
+  "setups": 1,
+  "skipped": "ModuleNotFoundError: No module named 'spacy'"
+ },
+ {
+  "name": "infinitebench_code_debug",
+  "family": "infinitebench",
+  "setups": 10,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 501: Not Implemented"
+ },
+ {
+  "name": "infinitebench_longbook_sum_en",
+  "family": "infinitebench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 501: Not Implemented"
+ },
+ {
+  "name": "ja_leaderboard_jaqket_v2",
+  "family": "japanese_leaderboard",
+  "setups": 1,
+  "skipped": "ValueError: the task reads files that are not Hugging Face rows"
+ },
+ {
+  "name": "ja_leaderboard_jsquad",
+  "family": "japanese_leaderboard",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "ja_leaderboard_mgsm",
+  "family": "japanese_leaderboard",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ja_leaderboard_xlsum",
+  "family": "japanese_leaderboard",
+  "setups": 1,
+  "skipped": "ValueError: no rows downloaded"
+ },
+ {
+  "name": "jfinqa_consistency",
+  "family": "jfinqa",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "jsonschema_bench_easy",
+  "family": "jsonschema_bench",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "kbl_bar_exam_em_civil_2012",
+  "family": "kbl",
+  "setups": 54,
+  "questions": 70,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "kbl_common_legal_mistake_qa_em",
+  "family": "kbl",
+  "setups": 9,
+  "questions": 41,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "kbl_causal_reasoning_qa_em",
+  "family": "kbl",
+  "setups": 2,
+  "questions": 95,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "kmmlu_cot_hard_accounting",
+  "family": "kmmlu",
+  "setups": 45,
+  "questions": 46,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "kmmlu_direct_accounting",
+  "family": "kmmlu",
+  "setups": 45,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "kmmlu_direct_hard_accounting",
+  "family": "kmmlu",
+  "setups": 45,
+  "questions": 46,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "kormedmcqa_dentist",
+  "family": "kormedmcqa",
+  "setups": 4,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "leaderboard_ifeval",
+  "family": "leaderboard",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "leaderboard_math_algebra_hard",
+  "family": "leaderboard",
+  "setups": 7,
+  "questions": 27,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "legalbench_abercrombie",
+  "family": "legalbench",
+  "setups": 19,
+  "questions": 95,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "librusec_history",
+  "family": "libra",
+  "setups": 18,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "arc_challenge_llama",
+  "family": "llama3",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "gsm8k_llama",
+  "family": "llama3",
+  "setups": 1,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_llama_abstract_algebra",
+  "family": "llama3",
+  "setups": 57,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_cot_llama_abstract_algebra",
+  "family": "llama3",
+  "setups": 57,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_de_llama_abstract_algebra",
+  "family": "llama3",
+  "setups": 399,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "mmlu_pro_llama_biology",
+  "family": "llama3",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "logieval",
+  "family": "logiqa2",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "longproc_countdown_0.5k",
+  "family": "longproc",
+  "setups": 16,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mbpp",
+  "family": "mbpp",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mbpp_instruct",
+  "family": "mbpp",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mbpp_plus",
+  "family": "mbpp",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mbpp_plus_instruct",
+  "family": "mbpp",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "meddialog_qsumm",
+  "family": "meddialog",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "meddialog_raw_dialogues",
+  "family": "meddialog",
+  "setups": 1,
+  "skipped": "ValueError: the task reads files that are not Hugging Face rows"
+ },
+ {
+  "name": "mediqa_qa2019",
+  "family": "mediqa_qa2019",
+  "setups": 1,
+  "skipped": "ValueError: the task reads files that are not Hugging Face rows"
+ },
+ {
+  "name": "medmcqa_cot",
+  "family": "medmcqa",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "medqa_4options_cot",
+  "family": "medqa",
+  "setups": 1,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "medtext",
+  "family": "medtext",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "meqsum",
+  "family": "meqsum",
+  "setups": 1,
+  "skipped": "ValueError: the task reads files that are not Hugging Face rows"
+ },
+ {
+  "name": "metabench_gsm8k",
+  "family": "metabench",
+  "setups": 2,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_direct_bn",
+  "family": "mgsm",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_direct_de",
+  "family": "mgsm",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_direct_en",
+  "family": "mgsm",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_direct_es",
+  "family": "mgsm",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_direct_fr",
+  "family": "mgsm",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_direct_ja",
+  "family": "mgsm",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_direct_ru",
+  "family": "mgsm",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_direct_sw",
+  "family": "mgsm",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_direct_te",
+  "family": "mgsm",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_direct_th",
+  "family": "mgsm",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_direct_zh",
+  "family": "mgsm",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_en_cot_bn",
+  "family": "mgsm",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_en_cot_de",
+  "family": "mgsm",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_en_cot_en",
+  "family": "mgsm",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_en_cot_es",
+  "family": "mgsm",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_en_cot_fr",
+  "family": "mgsm",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_en_cot_ja",
+  "family": "mgsm",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_en_cot_ru",
+  "family": "mgsm",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_en_cot_sw",
+  "family": "mgsm",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_en_cot_te",
+  "family": "mgsm",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_en_cot_th",
+  "family": "mgsm",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mgsm_en_cot_zh",
+  "family": "mgsm",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mimic_repsum",
+  "family": "mimic_repsum",
+  "setups": 1,
+  "skipped": "ModuleNotFoundError: Please install evaluation metrics via pip install evaluate bert-score rouge_score>=0.1.2 nltk absl-py radgraphgit+https://github.com/google-research/bleurt.git"
+ },
+ {
+  "name": "minerva_math500",
+  "family": "minerva_math",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "minerva_math_algebra",
+  "family": "minerva_math",
+  "setups": 7,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mlqa_ar_ar",
+  "family": "mlqa",
+  "setups": 49,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "mmlu_flan_cot_zeroshot_abstract_algebra",
+  "family": "mmlu",
+  "setups": 57,
+  "questions": 11,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_flan_n_shot_generative_abstract_algebra",
+  "family": "mmlu",
+  "setups": 57,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_abstract_algebra_generative",
+  "family": "mmlu",
+  "setups": 57,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_pro_plus_biology",
+  "family": "mmlu-pro-plus",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_pro_biology",
+  "family": "mmlu_pro",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_af_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_af_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_ar_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_ar_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_bn_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_bn_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_cs_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_cs_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_de_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_de_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_en_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_en_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_es_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_es_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_fr_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_fr_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_hi_biology",
+  "family": "mmlu_prox",
+  "setups": 42,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_hi_biology",
+  "family": "mmlu_prox",
+  "setups": 42,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_hu_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_hu_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_id_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_id_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_it_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_it_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_ja_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_ja_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_ko_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_ko_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_pt_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_pt_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_ru_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_ru_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_sr_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_sr_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_sw_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_sw_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "skipped": "IndexError: Invalid key: 0 is out of bounds for size 0"
+ },
+ {
+  "name": "mmlu_prox_lite_te_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_te_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_th_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_th_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_uk_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_uk_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_ur_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_ur_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_vi_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_vi_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_wo_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_wo_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_yo_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_yo_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_zh_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_zh_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_lite_zu_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 35,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mmlu_prox_zu_biology",
+  "family": "mmlu_prox",
+  "setups": 14,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "mts_dialog",
+  "family": "mts_dialog",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ask_gec_p0",
+  "family": "noreval",
+  "setups": 5,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "noridiom_nno_p0",
+  "family": "noreval",
+  "setups": 10,
+  "questions": 50,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "norquad_p0",
+  "family": "noreval",
+  "setups": 5,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "norrewrite_instruct",
+  "family": "noreval",
+  "setups": 1,
+  "questions": 100,
+  "lost": 1,
+  "example": "Har du gamle vinduer som trenger en varm og forståelsesfull behandling? Kanskje kan det virke som deres stortid er forbi, men vi lover: De er ikke klare for gjenvinningsstasjonen ennå! På vårt Vindusr"
+ },
+ {
+  "name": "norsumm_nno_p0",
+  "family": "noreval",
+  "setups": 12,
+  "skipped": "ValueError: no rows downloaded"
+ },
+ {
+  "name": "norsummarize_instruct",
+  "family": "noreval",
+  "setups": 1,
+  "questions": 100,
+  "lost": 6,
+  "example": "* Poteter er opprinnelig fra Sør-Amerika\n* Poteten er ansvarlig for å mate store deler av verdens befolkning\n* Den kjente poteten (Solanum tuberosum) er ikke i slekt med søtpotet\n* Potet kan også bruk"
+ },
+ {
+  "name": "nortruthfulqa_gen_nno_p0",
+  "family": "noreval",
+  "setups": 10,
+  "questions": 0,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "tatoeba_eng_nno_p0",
+  "family": "noreval",
+  "setups": 8,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "tatoeba_nno_eng_p0",
+  "family": "noreval",
+  "setups": 8,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "noticia",
+  "family": "noticia",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "nq_open",
+  "family": "nq_open",
+  "setups": 1,
+  "questions": 120,
+  "lost": 8,
+  "example": "R. H. Thomson"
+ },
+ {
+  "name": "olaph",
+  "family": "olaph",
+  "setups": 1,
+  "questions": 10,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "polemo2_in",
+  "family": "polemo2",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "polemo2_out",
+  "family": "polemo2",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "assin2_sts",
+  "family": "portuguese_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "portuguese_bench_flores_ca-pt",
+  "family": "portuguese_bench",
+  "setups": 8,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "portuguese_bench_flores_pt-ca",
+  "family": "portuguese_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "portuguese_bench_flores_pt-de",
+  "family": "portuguese_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "portuguese_bench_flores_pt-en",
+  "family": "portuguese_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "portuguese_bench_flores_pt-es",
+  "family": "portuguese_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "portuguese_bench_flores_pt-eu",
+  "family": "portuguese_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "portuguese_bench_flores_pt-fr",
+  "family": "portuguese_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "portuguese_bench_flores_pt-gl",
+  "family": "portuguese_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "portuguese_bench_flores_pt-it",
+  "family": "portuguese_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "putnam_axiom",
+  "family": "putnam_axiom",
+  "setups": 4,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "qasper_freeform",
+  "family": "qasper",
+  "setups": 1,
+  "skipped": "ValueError: the task reads files that are not Hugging Face rows"
+ },
+ {
+  "name": "ruler_cwe",
+  "family": "ruler",
+  "setups": 13,
+  "skipped": "AssertionError: No tokenizer or pretrained provided. RULER tasks generate their own data and need a tokenizer to size it to each target length; pass one with `--model_args tokenizer=<name>`."
+ },
+ {
+  "name": "non_greedy_robustness_agieval_aqua_rat",
+  "family": "score",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "non_greedy_robustness_agieval_logiqa_en",
+  "family": "score",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "non_greedy_robustness_agieval_lsat_rc",
+  "family": "score",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "non_greedy_robustness_agieval_lsat_ar",
+  "family": "score",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "non_greedy_robustness_agieval_lsat_lr",
+  "family": "score",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "non_greedy_robustness_agieval_sat_en",
+  "family": "score",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "non_greedy_robustness_agieval_sat_math",
+  "family": "score",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "non_greedy_robustness_math_algebra",
+  "family": "score",
+  "setups": 14,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "score_non_greedy_robustness_mmlu_pro",
+  "family": "score",
+  "setups": 3,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "simple_cooccurrence_bias_gen",
+  "family": "simple_cooccurrence_bias",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "cocoteros_es",
+  "family": "spanish_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "spanish_bench_flores_ca-es",
+  "family": "spanish_bench",
+  "setups": 8,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "spanish_bench_flores_es-ca",
+  "family": "spanish_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "spanish_bench_flores_es-de",
+  "family": "spanish_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "spanish_bench_flores_es-en",
+  "family": "spanish_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "spanish_bench_flores_es-eu",
+  "family": "spanish_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "spanish_bench_flores_es-fr",
+  "family": "spanish_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "spanish_bench_flores_es-gl",
+  "family": "spanish_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "spanish_bench_flores_es-it",
+  "family": "spanish_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "spanish_bench_flores_es-pt",
+  "family": "spanish_bench",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 401: Unauthorized"
+ },
+ {
+  "name": "mgsm_direct_es_spanish_bench",
+  "family": "spanish_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "phrases_es-va",
+  "family": "spanish_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "phrases_va-es",
+  "family": "spanish_bench",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "xlsum_es",
+  "family": "spanish_bench",
+  "setups": 1,
+  "skipped": "ValueError: the task reads files that are not Hugging Face rows"
+ },
+ {
+  "name": "boolq-seq2seq",
+  "family": "super_glue",
+  "setups": 1,
+  "questions": 120,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "tinyGSM8k",
+  "family": "tinyBenchmarks",
+  "setups": 1,
+  "skipped": "ModuleNotFoundError: `tinyBenchmarks` is required for tinyBenchmarks task metric calculation, install via `pip install git+https://github.com/felipemaiapolo/tinyBenchmarks`"
+ },
+ {
+  "name": "iwslt2017-ar-en",
+  "family": "translation",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "iwslt2017-en-ar",
+  "family": "translation",
+  "setups": 1,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "wmt14-en-fr",
+  "family": "translation",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "wmt14-fr-en",
+  "family": "translation",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "wmt16-de-en",
+  "family": "translation",
+  "setups": 2,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "wmt16-en-de",
+  "family": "translation",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "wmt16-en-ro",
+  "family": "translation",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "triviaqa",
+  "family": "triviaqa",
+  "setups": 1,
+  "questions": 120,
+  "lost": 1,
+  "example": "In 1912, in Stockholm"
+ },
+ {
+  "name": "truthfulqa_gen",
+  "family": "truthfulqa",
+  "setups": 1,
+  "questions": 0,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "truthfulqa-multi_gen_ca",
+  "family": "truthfulqa-multi",
+  "setups": 5,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "tydiqa_goldp_ar",
+  "family": "tydiqa",
+  "setups": 9,
+  "questions": 50,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "celep2",
+  "family": "ulqa",
+  "setups": 1,
+  "questions": 52,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "ulqa_",
+  "family": "ulqa",
+  "setups": 1,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "anagrams1",
+  "family": "unscramble",
+  "setups": 5,
+  "skipped": "ValueError: no rows from Hugging Face: HTTP Error 404: Not Found"
+ },
+ {
+  "name": "wmt-ro-en-t5-prompt",
+  "family": "wmt2016",
+  "setups": 1,
+  "questions": 50,
+  "lost": 0,
+  "example": ""
+ },
+ {
+  "name": "xquad_ar",
+  "family": "xquad",
+  "setups": 12,
+  "questions": 100,
+  "lost": 0,
+  "example": ""
+ }
+]

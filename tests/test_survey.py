@@ -19,6 +19,7 @@ from axiom import lmeval, rows, survey
 
 sys.path.append(str(Path(__file__).parents[1] / "graders"))
 import exam  # noqa: E402
+import stops  # noqa: E402
 
 
 class FakeHub:
@@ -215,6 +216,14 @@ def report(*found, **more):
 ])
 def test_the_exam_counts_only_complaints_that_the_fix_removes(before, after, result):
     assert exam.judge(["t"], {"before": {"t": before}, "after": {"t": after}})["result"] == result
+
+
+@pytest.mark.parametrize("answer,ends,gone", [
+    ("R. H. Thomson", ["\n", ".", ","], True), ("September 8, 2017", [","], True),
+    ("Paris.", ["."], False), (" Paris\n", ["\n"], False), ("Paris", ["\n", "."], False),
+    ("<a>2</a>", ["</a>"], False), ("* one\n* two", ["\n"], True)])
+def test_a_stop_string_inside_an_answer(answer, ends, gone):
+    assert stops.lost(answer, ends) is gone
 
 
 def test_wilson():

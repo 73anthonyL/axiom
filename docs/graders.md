@@ -39,8 +39,8 @@ on purpose, and the tool can be wrong (see "How good is it").
 
 It also reads the prompts: raw template code, a missing right option, the same option twice, examples
 without answers or written differently from the question, the question itself among the examples, two
-spaces before the answer, a stop string inside the right answer, a length limit shorter than the
-worked solutions. For groups of lm-evaluation-harness tasks it checks that the average uses a mark that
+spaces before the answer, a stop string inside the right answer or inside an example, step-by-step reasoning that
+ends at the first line break, a length limit shorter than the worked solutions. For groups of lm-evaluation-harness tasks it checks that the average uses a mark that
 the members have.
 
 ## How it runs the benchmark's code
@@ -68,6 +68,36 @@ first 28 tasks that could be tested, 12 got one: 4 were real problems, 3 were st
 mistakes of the tool. After fixing those, 7 of 27 new tasks got one: 3 real, 4 mistakes. So **15% of
 the new tasks (95% interval 6% to 32%) got a firm complaint that is not a bug**. Expect to check about two
 complaints for every real problem. The causes of the last four are fixed too, but that is not measured yet.
+
+## Right answers that get cut off
+
+The maintainers of lm-evaluation-harness have asked since December 2023 for a check of all tasks for stop
+strings that cut valid answers off ([#1086](https://github.com/EleutherAI/lm-evaluation-harness/issues/1086)).
+The tool found such a task by itself, so I ran that check over every task in which the model writes text (commit
+65a25f43): one task for each distinct design, about 100 questions each. 252 of 346 designs
+could be read. The others need gated data, files outside the Hugging Face rows, or missing packages. Then I counted
+the hits on the whole split, graded by the harness itself:
+
+| Task | Stops | Questions that a perfect reply loses |
+|---|---|---|
+| `drop` | `.` | 1,382 of 9,536 (14.5%), known since 2023 ([blog post](https://huggingface.co/blog/open-llm-leaderboard-drop)) |
+| `nq_open` | line break, `.` and `,` | **310 of 3,610 (8.6%)**, such as "R. H. Thomson" |
+| `norsummarize_instruct` | line break | 10 of 197 (5.1%), lists with several lines |
+| `norrewrite_instruct` | line break | 2 of 144 (1.4%) |
+| `triviaqa` | line break, `.` and `,` | 45 of 17,944 (0.3%) |
+
+The stops of `nq_open` come from the LLaMA paper, which ends an answer at "the first line break, final dot or
+comma". Just removing them is no repair. Qwen2.5-0.5B-Instruct answered 400 random questions with five examples: 20
+right with the stops, 16 without them, because it often writes on after the answer. Counting a reply if the whole
+line or its part before the first dot or comma is right gave 22, and no reply lost its point.
+
+```bash
+python graders/stops.py designs lm-evaluation-harness rows designs.json
+python graders/stops.py full lm-evaluation-harness rows full.json drop:answers nq_open triviaqa
+```
+
+This says nothing about reasoning that is cut before the answer, and another language or subject of the same design
+can differ from the one that was read. Results: [results/stops](../results/stops).
 
 ## What it cannot see
 

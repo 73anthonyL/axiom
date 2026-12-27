@@ -145,7 +145,12 @@ metabench: 100 questions, 1 complaint
 
 It reads lm-evaluation-harness, lighteval and inspect_evals. On 35 real bugs that maintainers had fixed, kept
 closed until the code was frozen, it clearly caught **6 of the 23 it could test** (26%, interval 13% to 46%). So
-it is a cheap first look, not proof that a benchmark is fine. It also finds a bug this project
+it is a cheap first look, not proof that a benchmark is fine.
+
+What it found by itself: **310 of the 3,610 questions of NQ-Open (8.6%) cannot be answered** in
+lm-evaluation-harness, because the harness stops reading at the first dot or comma and the right answer is
+"R. H. Thomson". A run over 252 different task designs found right answers cut off in three more tasks
+([table](docs/graders.md#right-answers-that-get-cut-off)). It also finds a bug this project
 reported, two lighteval tasks where answering "A" every time scores 100% and 98.6%
 ([#1636](https://github.com/huggingface/lighteval/issues/1636)), though an LLM reading the code found that first.
 

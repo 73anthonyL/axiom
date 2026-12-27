@@ -226,8 +226,8 @@ def boxed(job: dict, readable: list, timeout: float) -> list:
 
 def survey(patterns: list[str], source: str | None, cache: Path, most: int = 100,
            workers: int = 2, batch: int = 50, framework: str = "lm-eval",
-           say=lambda text: None) -> list[dict]:
-    """Test every task whose name matches one of the patterns."""
+           say=lambda text: None, check: bool = True) -> list[dict]:
+    """Test every task whose name matches one of the patterns, or only download their rows."""
     cache.mkdir(parents=True, exist_ok=True)
     cache, source = cache.resolve(), source and str(Path(source).resolve())
     readable = [cache, *([source] if source else [])]
@@ -268,6 +268,8 @@ def survey(patterns: list[str], source: str | None, cache: Path, most: int = 100
             failed.update(zip(todo, pool.map(
                 lambda s: rows.fetch(cache, *s, *sources[s], more), todo), strict=True))
     download(names)
+    if not check:
+        return list(plan.values())
     done = spread("check", names)
     for _ in range(3):  # the tasks that asked for another dataset after the first
         open_ = [line["name"] for line in done if rows.MISSING in line.get("skipped", "")]
