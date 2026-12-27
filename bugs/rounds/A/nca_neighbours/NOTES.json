@@ -1,0 +1,14 @@
+{
+  "bug_a": {
+    "name": "nearest_neighbour_dropped_for_test_queries",
+    "file": "bug_a/neighbours.py",
+    "line": 38,
+    "what": "At test time k+1 neighbours are fetched and the closest discarded as if it were the query itself, though test points are not in the reference set."
+  },
+  "bug_b": {
+    "name": "nca_gradient_missing_symmetric_term",
+    "file": "bug_b/metric.py",
+    "line": 40,
+    "what": "The pairwise weight matrix is not symmetrised, so the contribution of each point as another point's neighbour is missing from the gradient."
+  }
+}

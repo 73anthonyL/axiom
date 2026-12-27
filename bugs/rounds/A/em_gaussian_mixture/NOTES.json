@@ -1,0 +1,14 @@
+{
+  "bug_a": {
+    "name": "scaled_by_variance",
+    "file": "bug_a/prepare.py",
+    "line": 10,
+    "what": "Columns are divided by their variance rather than their standard deviation."
+  },
+  "bug_b": {
+    "name": "shared_prior_covariance_overwritten",
+    "file": "bug_b/mixture.py",
+    "line": 26,
+    "what": "cov aliases the shared prior matrix and the in-place operations overwrite it, so each component update changes the prior used by all later components, iterations and classes."
+  }
+}

@@ -1,0 +1,95 @@
+import json
+import subprocess
+import sys
+
+import numpy as np
+import pytest
+
+from axiom.pipeline import load_task
+from axiom.triage import agrees, decide, repair, run_folder, triage
+
+GOOD = "    return float((KNeighborsClassifier(5).fit(a, ytr).predict(b) == yte).mean())\n"
+BAD = "    return float((KNeighborsClassifier(5).fit(a[:60], ytr[:60]).predict(b) == yte).mean())\n"
+HEAD = """from sklearn.neighbors import KNeighborsClassifier
+
+from prep import scale
+
+
+def pipeline(Xtr, ytr, Xte, yte, seed):
+    a, b = scale(Xtr, Xte)
+"""
+PREP = """def scale(a, b):
+    s = a.std(0) + 1e-9
+    return (a - a.mean(0)) / s, (b - a.mean(0)) / s
+"""
+FIX = [{"file": "pipeline.py", "old": "a[:60], ytr[:60]", "new": "a, ytr"}]
+
+
+@pytest.fixture(scope="module")
+def made(tmp_path_factory):
+    root = tmp_path_factory.mktemp("code")
+    for name, last in (("good", GOOD), ("bad", BAD)):
+        (root / name).mkdir()
+        (root / name / "pipeline.py").write_text(HEAD + last)
+        (root / name / "prep.py").write_text(PREP)
+    Xtr, ytr, Xte, yte = load_task("satimage")
+    np.savez(root / "data.npz", Xtr=Xtr, ytr=ytr, Xte=Xte, yte=yte)
+    stale = np.where(np.arange(len(yte)) % 8 == 0, (yte + 1) % 6, yte)
+    np.savez(root / "stale.npz", Xtr=Xtr, ytr=ytr, Xte=Xte, yte=stale)
+    return root, run_folder(root / "good", root / "data.npz", [0])[0], (len(ytr), len(yte))
+
+
+def diagnose(made, code, findings=(), claim_shift=0.0, data="data.npz"):
+    root, honest, sizes = made
+    return triage(root / code, root / data, honest + claim_shift, 0.004, 5, sizes, list(findings),
+                  range(2))["verdict"]
+
+
+def test_the_four_verdicts(made):
+    assert diagnose(made, "good") == "LUCK"
+    assert diagnose(made, "bad", FIX) == "BUG"
+    assert diagnose(made, "good", claim_shift=0.05) == "CLAIM"
+    assert diagnose(made, "good", data="stale.npz") == "DATA"
+
+
+def test_a_repair_that_does_not_close_the_gap_is_no_excuse(made):
+    harmless = [{"file": "prep.py", "old": "1e-9", "new": "1e-8"}]
+    assert diagnose(made, "good", harmless, claim_shift=0.05) == "CLAIM"
+    assert diagnose(made, "bad", FIX, claim_shift=0.05) == "CLAIM"
+
+
+def test_repairs_that_do_not_fit_are_reported_not_guessed(made, tmp_path):
+    root = made[0]
+    wrong = [{"file": "pipeline.py", "old": "no such text", "new": "x"},
+             {"file": "../data.npz", "old": "a", "new": "b"},
+             {"file": "prep.py", "old": "", "new": "x"}]
+    assert repair(root / "good", wrong, tmp_path / "out") == wrong
+    assert (tmp_path / "out/pipeline.py").read_text() == (root / "good/pipeline.py").read_text()
+
+
+def test_broken_repair_does_not_crash_the_diagnosis(made):
+    broken = [{"file": "pipeline.py", "old": "return float", "new": "return flaot"}]
+    assert diagnose(made, "good", broken, claim_shift=0.05) == "CLAIM"
+
+
+def test_agreement_widens_with_noise_and_narrows_with_runs():
+    assert agrees([0.90], 0.91, 0.004, 5) and not agrees([0.90] * 8, 0.91, 0.004, 5)
+    assert agrees([0.90] * 8, 0.91, 0.01, 5)
+
+
+def test_decide_never_accuses_when_something_else_explains_the_miss():
+    for as_found in (True, False):
+        for repaired in (True, False, None):
+            for failed in ([], ["LABELS"]):
+                if as_found or repaired or failed:
+                    assert decide(as_found, repaired, failed) != "CLAIM"
+
+
+def test_command_line(made, tmp_path):
+    root, honest, _ = made
+    (tmp_path / "f.json").write_text(json.dumps(FIX))
+    args = ["--code", root / "bad", "--data", root / "data.npz", "--claim", honest,
+            "--findings", tmp_path / "f.json"]
+    out = subprocess.run([sys.executable, "-m", "axiom.triage", *map(str, args)],
+                         capture_output=True, text=True, check=True)
+    assert json.loads(out.stdout)["verdict"] == "BUG"

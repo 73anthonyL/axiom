@@ -17,6 +17,7 @@ packages = ["src/axiom"]
 
 [tool.ruff]
 line-length = 100
+extend-exclude = ["bugs/rounds"]  # delivered code, kept as written
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "W"]
