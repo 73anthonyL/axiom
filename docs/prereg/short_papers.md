@@ -101,9 +101,22 @@ more, so there the lead is +17.3 (10.1 to 24.9).
 
 ## What the checks add
 
-With full papers the reader's word alone scored the same as `triage`. With short papers `triage` is 12.9
-points better (6.5 to 19.3; this comparison was not registered). Readers name more open settings, and most
-of those do not explain the miss. Trying them out shows that.
+*Corrected on 2026-12-26, shortly after the first version. That version said that the checks add 12.9
+points to the main score. This holds only for the registered baseline, which counts any remark by the reader,
+even an unstated setting, as blaming the setup. That is a weak opponent. The fairer one counts only the
+mistakes the reader reports.*
+
+| Short papers | Main score | Both wrong | True claims accused |
+|---|---|---|---|
+| `triage` | 95.0% | **60 of 69** | 2 of 78 |
+| reader's word alone, any remark (registered) | 82.1% | 0 of 69 | 0 of 78 |
+| reader's word alone, reported mistakes only | 94.9% | 9 of 69 | 4 of 78 |
+
+So on the main score the checks add nothing measurable here (+0.1, -4.4 to +5.3). What a reader cannot do is
+tell a broken program with a true claim from a broken program with a false one: that takes running the
+repaired code. The other exams agree. With code and claim both wrong, reported mistakes alone get 0 of 72 in the
+first (a bug and a false claim), 0 of 76 in the second and 6 of 69 in the third, and `triage` gets 71 of 72,
+74 of 76 and 69 of 69. None of these comparisons was registered.
 
 ## My prediction against the result
 

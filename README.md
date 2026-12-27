@@ -61,9 +61,10 @@ mistakes, and what else this does not show:
 
 The papers above state nearly every step, and real ones do not. So the third test was repeated with each
 paper cut to 70 to 100 words and with new readers, also registered in advance. They found 20 of the 23
-mistakes. axiom scored **95.0% against 76.2%** (+18.9, interval 11.6 to 26.4; +17.3 on Linux). Here the checks earned their
-place: the reader's word alone fell to 82.1%. The cost is that axiom excuses more false claims, because a
-short paper leaves more settings open: [docs/prereg/short_papers.md](docs/prereg/short_papers.md).
+mistakes. axiom scored **95.0% against 76.2%** (+18.9, interval 11.6 to 26.4; +17.3 on Linux). On this
+score the reader's bug reports alone do as well (94.9%). They fail when the code is broken *and* the claim
+is false: 9 of 69 right, against 60 of 69 for axiom. The cost of a short paper is that axiom excuses more
+false claims, because more settings are open: [docs/prereg/short_papers.md](docs/prereg/short_papers.md).
 
 ## Try it
 
