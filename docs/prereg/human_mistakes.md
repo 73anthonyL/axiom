@@ -115,7 +115,8 @@ before judging, and no command was repeated.
 | `16 runs, trained` | 78.4% | 71.3 to 84.7 | 7 of 103 (6.8%) |
 | `8 reruns, rule` | 65.7% | 64.2 to 66.7 | 36 of 103 (35.0%) |
 
-`triage` minus `16 runs, trained`: **+19.1 points (12.6 to 26.0)**. False claims recognised: 75 of 76.
+`triage` minus `16 runs, trained`: **+19.1 points (12.6 to 26.0)**. On Linux the trained rival scores 0.5
+points more, so there it is +18.6 (12.1 to 25.8). False claims recognised: 75 of 76.
 
 | Secondary | Result |
 |---|---|

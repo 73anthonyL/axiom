@@ -37,7 +37,7 @@ axiom named the exact cause in 259 of all 285 cases (90.9%). Registration, every
 
 The same tool, unchanged, on 26 mistakes that people made by accident and later fixed in eight
 open-source projects such as imbalanced-learn and mlxtend. 255 cases, registered in advance, graded once:
-**97.4% against 78.4%** for the trained classifier (+19.1, interval 12.6 to 26.0). The readers found all 26
+**97.4% against 78.4%** for the trained classifier (+19.1, interval 12.6 to 26.0; +18.6 on Linux). The readers found all 26
 mistakes and raised no false alarm on the 26 fixed programs.
 
 **This probably flatters it.** The readers recognised every project they were asked about, and for 21 of
