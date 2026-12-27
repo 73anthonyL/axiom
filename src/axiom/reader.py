@@ -141,12 +141,12 @@ def ask_api(system: str, prompt: str, model: str, client=None) -> tuple[str, str
     return texts[-1], message.model  # after a fallback, the first text can be cut short
 
 
-def ask_claude_code(system: str, prompt: str, model: str) -> tuple[str, str]:
+def ask_claude_code(system: str, prompt: str, model: str, runner=subprocess) -> tuple[str, str]:
     """The same question through the `claude` program: no tools, no saved session, no settings, and
     an empty folder to start in."""
     with tempfile.TemporaryDirectory() as empty:
         try:
-            done = subprocess.run(
+            done = runner.run(
                 ["claude", "-p", "--model", model, "--effort", EFFORT, "--tools", "",
                  "--system-prompt", system, "--json-schema", json.dumps(SCHEMA),
                  "--output-format", "json", "--no-session-persistence", "--strict-mcp-config",
