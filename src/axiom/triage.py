@@ -4,7 +4,8 @@ BUG       a mistake in the code, proven by a repair that restores the claimed sc
 DATA      the data files are not two halves of a random split, or not the stated size
 UNSTATED  the paper leaves a setting open, and reasonable values of it reach the claimed score
 LUCK      reruns agree with the claim
-CLAIM     none of these: the reported number itself looks wrong
+CLAIM     nothing checked here explains the miss. That is not proof that the number is false:
+          docs/REAL_CASES.md has a true claim that every check in this file would have failed
 
 A reader (a person or an LLM, see reader_prompt.md) proposes exact repairs. A repair is not taken
 on trust: it explains the miss only if the repaired code then agrees with the paper. The claim is
