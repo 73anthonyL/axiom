@@ -67,3 +67,37 @@ models on the leaderboard that fit into 8 GB of memory, mostly as 4-bit copies. 
 24 uncut questions each are answered from the start: a 4-bit copy is not the leaderboard's model, and this shows how much that matters.
 
 Small models get few questions right, so their share says little about large ones. For those only the reruns by Abacus AI exist.
+
+## Results
+
+Run once on 2026-12-27 after the tag `leaderboard-frozen`, about 35 minutes on a laptop, without running a model. Every row: `results/leaderboard/models.csv`.
+
+| | Predicted | Found |
+|---|---|---|
+| Share of questions cut, median over models | 5% to 8% | **6.4%** (95% interval 6.2 to 6.5) |
+| Models cut on more than 10% of the questions | 18% to 30% | **27.5%** (1,772 of 6,447; interval 26.4 to 28.6) |
+| Models with a GSM8K run that could be sorted | at least 90% | 95.6% (6,447 of 6,747) |
+
+8,503,593 answers were sorted, and my copy of the grader gave the leaderboard's own verdict on every one. 784,446 answers
+were cut. Of the 6,955 models, 207 have no GSM8K run, 300 use a tokenizer I did not have, and the files of one are missing.
+
+- **Good models were hit as well.** Among the best tenth by score the median is 5.6%.
+- **Some well-known chat models were hit hard:** `Yi-34B-Chat` scored 31.9% and was cut on 46.3% of the questions,
+  `zephyr-7b-beta` scored 27.1% and was cut on 30.4%. `Meta-Llama-3-70B-Instruct` scored 85.4% and was cut on 5.8%.
+- **The answer key has the same problem.** 119 of the 1,319 reference solutions (9.0%) contain a ":" before `####`, so a
+  model that wrote them word for word would have been cut there too.
+
+### Right answers refused for the way they were written
+
+This part needs no guess: the model gave the right number after `####`, and the pattern did not accept it. It asks for
+exactly one space and digits, and it keeps a full stop at the end. 18,875 answers in 3,731 models. 246 models lost at least one point:
+
+| Model | Score | With these answers | What it wrote |
+|---|---|---|---|
+| `liuchanghf/phi2-mmlu-lora` | 1.0% | 53.3% | `####5` |
+| `wassemgtk/16b-experiment-llama-2` | 0.8% | 32.4% | `####5` |
+| `CalderaAI/30B-Epsilon` | 24.6% | 33.3% | `#### 90.` |
+| `152334H/miqu-1-70b-sf` | 67.7% | 72.2% | `#### $125` |
+
+I found this table after the main numbers. It was not registered as a main number, only the label was.
+

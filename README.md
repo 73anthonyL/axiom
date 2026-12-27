@@ -8,6 +8,7 @@ axiom answers in that order, and only accuses the paper when nothing else explai
 The benchmark's own grader can be wrong too. `axiom-graders`, a command and a
 [GitHub Action](docs/graders.md#as-a-check-of-pull-requests), tests graders without a language model. It found that
 [8.6% of the questions of NQ-Open](#is-the-benchmarks-grader-right) can never be marked right in lm-evaluation-harness.
+And [8.5 million saved answers](#how-much-damage-can-one-grading-bug-do) show what one such bug did to a public leaderboard.
 
 | Step | What happens | Verdict if it explains the miss |
 |---|---|---|
@@ -162,6 +163,23 @@ It is also a GitHub Action, which tests only the tasks that a pull request chang
 changed file: `uses: 73anthonyL/axiom@v0.5.1` ([setup](docs/graders.md#as-a-check-of-pull-requests)).
 
 How it works, what it misses and earlier work: [docs/graders.md](docs/graders.md).
+
+## How much damage can one grading bug do?
+
+Hugging Face's first Open LLM Leaderboard stopped a model at the first ":" in its maths test, GSM8K. "First we find
+the total:" ended the answer, with no point. Hugging Face named the problem and said that rerunning more than 6,000
+models was too expensive. I found no count of the damage, so I made one, without running a model: the leaderboard
+published the tokens of every answer, and the ":" is still in them.
+
+| 8.5 million answers of 6,447 models | |
+|---|---|
+| Answers cut off by the ":", typical model | **6.4%** |
+| Models cut on more than 10% of the questions | **27.5%** |
+| Answers where my copy of the grader gives the leaderboard's verdict | 100% |
+| Models that lost at least one point because a right answer was written as `####5` or `#### $5` | 246 |
+
+One of those went from 53.3% to 1.0% for a missing space. The rules and a prediction were committed before the main run.
+A cut answer is a lost chance, not always a lost point: [docs/prereg/leaderboard.md](docs/prereg/leaderboard.md).
 
 ## What it cannot do
 

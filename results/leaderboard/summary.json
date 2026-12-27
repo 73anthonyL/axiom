@@ -1,0 +1,127 @@
+{
+ "main part": {
+  "models": 6954,
+  "with a GSM8K run": 6747,
+  "sorted": 6447,
+  "not sorted": {
+   "no GSM8K run": 207,
+   "tokenizer": 300
+  },
+  "answers": 8503593,
+  "kinds": {
+   "long": 983054,
+   "wrong": 2426533,
+   "cut": 762100,
+   "right": 2960136,
+   "none": 1326566,
+   "refused": 18875,
+   "seen": 22346,
+   "unknown": 3983
+  },
+  "answers with the leaderboard's own verdict": 8503593,
+  "cut share": {
+   "median": 6.37,
+   "interval": [
+    6.22,
+    6.52
+   ],
+   "mean": 9.22,
+   "5%": 0.99,
+   "25%": 3.56,
+   "75%": 10.61,
+   "95%": 28.35,
+   "highest": 100.0
+  },
+  "models above": {
+   "1%": [
+    6108,
+    94.7
+   ],
+   "5%": [
+    4029,
+    62.5
+   ],
+   "10%": [
+    1772,
+    27.5
+   ],
+   "20%": [
+    573,
+    8.9
+   ],
+   "50%": [
+    84,
+    1.3
+   ]
+  },
+  "above 10%, interval": [
+   26.42,
+   28.6
+  ],
+  "best tenth by score, median cut share": 5.61,
+  "models with an answer refused for its format": 3731
+ },
+ "missing": 1,
+ "first 100": {
+  "models": 100,
+  "with a GSM8K run": 95,
+  "sorted": 93,
+  "not sorted": {
+   "no GSM8K run": 5,
+   "tokenizer": 2
+  },
+  "answers": 122667,
+  "kinds": {
+   "none": 20030,
+   "cut": 9901,
+   "long": 14565,
+   "right": 45051,
+   "seen": 521,
+   "wrong": 32169,
+   "refused": 278,
+   "unknown": 152
+  },
+  "answers with the leaderboard's own verdict": 122667,
+  "cut share": {
+   "median": 6.29,
+   "interval": [
+    5.31,
+    7.28
+   ],
+   "mean": 8.5,
+   "5%": 1.09,
+   "25%": 3.71,
+   "75%": 9.29,
+   "95%": 26.9,
+   "highest": 62.09
+  },
+  "models above": {
+   "1%": [
+    89,
+    95.7
+   ],
+   "5%": [
+    60,
+    64.5
+   ],
+   "10%": [
+    21,
+    22.6
+   ],
+   "20%": [
+    5,
+    5.4
+   ],
+   "50%": [
+    1,
+    1.1
+   ]
+  },
+  "above 10%, interval": [
+   13.98,
+   31.18
+  ],
+  "best tenth by score, median cut share": 5.08,
+  "models with an answer refused for its format": 58
+ }
+}
