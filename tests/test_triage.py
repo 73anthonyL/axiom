@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from axiom.pipeline import load_task
-from axiom.triage import agrees, decide, reaches, repair, run_folder, triage
+from axiom.triage import agrees, decide, matters, reaches, repair, run_folder, spread, triage
 
 GOOD = "    return float((KNeighborsClassifier(5).fit(a, ytr).predict(b) == yte).mean())\n"
 BAD = "    return float((KNeighborsClassifier(5).fit(a[:60], ytr[:60]).predict(b) == yte).mean())\n"
@@ -57,7 +57,7 @@ def test_an_unstated_setting_excuses_the_paper_only_if_it_can_reach_the_claim(ma
              "values": ["a[:200], ytr[:200]", "a, ytr"]}]
     assert diagnose(made, "bad", choices=rows) == "UNSTATED"
     assert diagnose(made, "bad", choices=rows, claim_shift=0.05) == "CLAIM"
-    assert reaches([0.8, 0.9], 0.85, 0.004, 5, 4) and not reaches([0.8, 0.9], 0.95, 0.004, 5, 4)
+    assert reaches([0.8, 0.9], 0.85, 0.01) and not reaches([0.8, 0.9], 0.95, 0.01)
 
 
 def test_a_repair_that_does_not_close_the_gap_is_no_excuse(made):
@@ -83,11 +83,32 @@ def test_broken_repair_does_not_crash_the_diagnosis(made):
 def test_agreement_widens_with_noise_and_narrows_with_runs():
     assert agrees([0.90], 0.91, 0.004, 5) and not agrees([0.90] * 8, 0.91, 0.004, 5)
     assert agrees([0.90] * 8, 0.91, 0.01, 5)
+    assert agrees([0.88, 0.92] * 4, 0.915, 0.004, 5)  # our own reruns show that seeds matter
+
+
+def test_a_paper_with_one_number_lends_no_spread():
+    runs = [0.88, 0.92] * 4
+    assert spread(runs, 0.5, 1) == pytest.approx(np.std(runs, ddof=1))
+    assert spread([0.9], 0.0, 1) == spread([0.9] * 8, 0.0, 5) == 0.004
+
+
+def test_a_repair_matters_only_if_it_moves_the_score_towards_the_claim():
+    before = [0.80, 0.82, 0.81, 0.83]
+    up = [x + 0.03 for x in before]
+    assert matters(before, up, 0.85)
+    assert not matters(up, before, 0.85)
+    assert not matters(before, [x + 0.001 for x in before], 0.85)
+
+
+def test_loose_agreement_does_not_clear_known_defects():
+    assert decide(True, True, [], False) == "BUG"
+    assert decide(True, False, ["LABELS"], False) == "DATA"
+    assert decide(True, False, [], False) == "LUCK"
 
 
 def test_decide_never_accuses_when_something_else_explains_the_miss():
     for as_found in (True, False):
-        for repaired in (True, False, None):
+        for repaired in (True, False):
             for failed in ([], ["LABELS"]):
                 for open_ in (True, False):
                     accused = decide(as_found, repaired, failed, open_) == "CLAIM"

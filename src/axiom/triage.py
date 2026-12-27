@@ -71,27 +71,48 @@ def repair(folder, findings: list[dict], out) -> list[dict]:
     return rejected
 
 
+def spread(runs, claim_sd: float, claim_seeds: int) -> float:
+    """How much one run varies by seed, pooling the paper's spread with our own. A paper that
+    reports a single number has no spread to offer, so ours carries all the weight."""
+    ours, theirs = len(runs) - 1, claim_seeds - 1
+    if ours + theirs == 0:
+        return SD_FLOOR
+    own = float(np.var(runs, ddof=1)) if ours else 0.0
+    return max(SD_FLOOR, float(np.sqrt((ours * own + theirs * claim_sd**2) / (ours + theirs))))
+
+
 def agrees(runs, claim: float, claim_sd: float, claim_seeds: int) -> bool:
     """Is the gap between the reruns and the claim within what seeds alone produce?"""
-    noise = max(claim_sd, SD_FLOOR) * np.sqrt(1 / len(runs) + 1 / claim_seeds)
+    noise = spread(runs, claim_sd, claim_seeds) * np.sqrt(1 / len(runs) + 1 / claim_seeds)
     return bool(abs(np.mean(runs) - claim) <= SDS * noise)
 
 
-def reaches(means: list[float], claim: float, claim_sd: float, claim_seeds: int, runs: int) -> bool:
+def matters(before, after, claim: float) -> bool:
+    """Did a repair really move the score, and towards the claim? Runs are paired by seed."""
+    change = np.subtract(after, before)
+    noise = max(float(np.std(change, ddof=1)) if len(change) > 1 else 0.0, SD_FLOOR)
+    real = abs(change.mean()) > SDS * noise / np.sqrt(len(change))
+    return bool(real and abs(np.mean(after) - claim) < abs(np.mean(before) - claim))
+
+
+def reaches(means: list[float], claim: float, margin: float) -> bool:
     """Does the claim lie in the range of scores that reasonable values of one setting produce?"""
-    margin = SDS * max(claim_sd, SD_FLOOR) * np.sqrt(1 / runs + 1 / claim_seeds)
     return bool(min(means) - margin <= claim <= max(means) + margin)
 
 
-def decide(as_found: bool, repaired: bool | None, data_failed: list[str], open_: bool) -> str:
-    """Arguments: do the reruns agree with the claim, as found and once repaired (None if there was
-    nothing to repair); which data tests failed; can an unstated setting reach the claim?"""
-    if as_found:
-        return "LUCK"
+def decide(as_found: bool, repaired: bool, data_failed: list[str], open_: bool) -> str:
+    """Known defects come before luck: a loose agreement does not clear code that has a proven
+    mistake or files that fail the audit.
+
+    as_found: the untouched reruns agree with the claim. repaired: a repair moved the score towards
+    the claim and the repaired code agrees with it. open_: an unstated setting can reach the claim.
+    """
     if repaired:
         return "BUG"
     if data_failed:
         return "DATA"
+    if as_found:
+        return "LUCK"
     return "UNSTATED" if open_ else "CLAIM"
 
 
@@ -107,7 +128,7 @@ def triage(folder, data_file, claim, claim_sd, claim_seeds, sizes, reading, seed
     runs = runs or run_folder(folder, data_file, seeds)
     out = dict(runs=runs, data_failed=data_failed, repaired_runs=None, not_applied=[], errors=[],
                open_choices=[], extra_runs=0)
-    ok, fixed, can_reach = agrees(runs, *noise), None, False
+    ok, fixed, can_reach = agrees(runs, *noise), False, False
     with tempfile.TemporaryDirectory() as tmp:
         base, base_runs = Path(folder), runs
 
@@ -120,18 +141,22 @@ def triage(folder, data_file, claim, claim_sd, claim_seeds, sizes, reading, seed
             except RuntimeError as e:
                 out["errors"].append(str(e))
 
-        if reading.get("mistakes") and not ok:
-            out["repaired_runs"] = attempt(base, reading["mistakes"], "repaired", seeds)
-            if out["repaired_runs"]:
-                base, base_runs = Path(tmp) / "repaired", out["repaired_runs"]
-                fixed = agrees(base_runs, *noise)
+        if reading.get("mistakes"):
+            after = attempt(base, reading["mistakes"], "repaired", seeds)
+            if after:
+                out["repaired_runs"] = after
+                fixed = agrees(after, *noise) and matters(runs, after, claim)
+                base, base_runs = Path(tmp) / "repaired", after
         if not (ok or fixed or data_failed):
+            few = seeds[:CHOICE_RUNS]
+            margin = SDS * spread(base_runs, claim_sd, claim_seeds) * np.sqrt(
+                1 / len(few) + 1 / claim_seeds)
             for i, c in enumerate(reading.get("open_choices", [])[:MAX_CHOICES]):
-                few, means = seeds[:CHOICE_RUNS], [float(np.mean(base_runs))]
+                means = [float(np.mean(base_runs))]
                 for j, new in enumerate(c["values"][:MAX_VALUES]):
                     got = attempt(base, [c | {"new": new}], f"choice{i}-{j}", few)
                     means += [float(np.mean(got))] if got else []
-                hit = reaches(means, *noise, runs=len(few))
+                hit = reaches(means, claim, margin)
                 out["open_choices"].append(dict(setting=c["setting"], means=means, reaches=hit))
                 can_reach |= hit
     return out | {"verdict": decide(ok, fixed, data_failed, can_reach)}

@@ -1,0 +1,110 @@
+{
+  "p01": {"mistakes": [], "open_choices": []},
+  "p02": {
+    "mistakes": [
+      {
+        "file": "stacking.py",
+        "old": "F = np.hstack([m.predict_proba(X) for m in self.members])",
+        "new": "F = np.hstack([to_features(m.predict_proba(X)) for m in self.members])",
+        "why": "PAPER.md says the learners' log-probabilities on a test row are passed to the fitted combiner, but the code passes raw probabilities to a combiner that was trained on clipped log-probabilities.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "neighbours.py",
+        "old": "        idx, dist = nearest(block, k + 1)\n        idx, dist = idx[:, 1:], dist[:, 1:]  # leave out the point itself\n",
+        "new": "        idx, dist = nearest(block, k)\n",
+        "why": "PAPER.md says a test point is assigned by a vote of its k nearest training points, but the code discards the nearest training point as if the test point were in the training set.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "trainer.py",
+        "old": "optimiser.step(schedule(len(history)))",
+        "new": "optimiser.step(schedule(step))",
+        "why": "PAPER.md sets the learning rate per update step (warm-up over the first 10% of all updates, then cosine decay to zero), but the code feeds the epoch index to a schedule measured in updates, so the rate never leaves the start of the warm-up.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p05": {"mistakes": [], "open_choices": []},
+  "p06": {"mistakes": [], "open_choices": []},
+  "p07": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "The learning rate of the momentum SGD, which also scales the proximal threshold",
+        "file": "pipeline.py",
+        "old": "\"lr\": 0.01,",
+        "values": ["\"lr\": 0.001,", "\"lr\": 0.003,", "\"lr\": 0.03,", "\"lr\": 0.1,"]
+      }
+    ]
+  },
+  "p08": {
+    "mistakes": [
+      {
+        "file": "layers.py",
+        "old": "        self.dW = self.X.T @ dS / len(dS)\n        self.db = dS.mean(axis=0)\n",
+        "new": "        self.dW = self.X.T @ dS\n        self.db = dS.sum(axis=0)\n",
+        "why": "PAPER.md minimises mean cross-entropy + (0.001 / 2) * sum of squared weights, but the logit gradient is already divided by the batch size in cross_entropy, so dividing again here shrinks the data gradient by the batch size and makes the weight penalty up to 64 times too strong.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p09": {
+    "mistakes": [
+      {
+        "file": "prepare.py",
+        "old": "std = X.var(axis=0)",
+        "new": "std = X.std(axis=0)",
+        "why": "PAPER.md scales the columns to unit standard deviation, but the code divides by the variance.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p10": {
+    "mistakes": [
+      {
+        "file": "kernel.py",
+        "old": "self.whiten = vecs[keep].T / np.sqrt(vals[keep])",
+        "new": "self.whiten = vecs[:, keep] / np.sqrt(vals[keep])",
+        "why": "PAPER.md maps x to S^(-1/2) U^T k(L, x) with the eigenvectors of small eigenvalues dropped; eigh returns eigenvectors as columns, but the code selects and transposes rows, so the features do not reproduce the Nystrom kernel.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p11": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "The number D of random Fourier features",
+        "file": "pipeline.py",
+        "old": "N_FEATURES = 100",
+        "values": ["N_FEATURES = 50", "N_FEATURES = 300", "N_FEATURES = 1000", "N_FEATURES = 2000"]
+      }
+    ]
+  },
+  "p12": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "The node size below which a node counts as small and becomes a leaf",
+        "file": "forest.py",
+        "old": "MIN_SPLIT = 20",
+        "values": ["MIN_SPLIT = 2", "MIN_SPLIT = 5", "MIN_SPLIT = 10", "MIN_SPLIT = 40"]
+      }
+    ]
+  }
+}

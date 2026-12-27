@@ -1,14 +1,20 @@
 {
-  "bug_a": {
-    "name": "dropout active at test",
-    "file": "model.py",
-    "line": 50,
-    "what": "predict calls forward without training=False and the default is True, so dropout stays on during evaluation."
-  },
-  "bug_b": {
-    "name": "weight gradient averaged twice",
-    "file": "layers.py",
-    "line": 25,
-    "what": "The loss gradient is already divided by the batch size; Linear.backward divides again, so weight decay and the gate penalty are out of proportion to the data gradient on the linear layers."
-  }
+ "bug_a": {
+  "name": "dropout active at test",
+  "file": "model.py",
+  "line": 50,
+  "what": "predict calls forward without training=False and the default is True, so dropout stays on during evaluation."
+ },
+ "bug_b": {
+  "name": "weight gradient averaged twice",
+  "file": "layers.py",
+  "line": 25,
+  "what": "The loss gradient is already divided by the batch size; Linear.backward divides again, so weight decay and the gate penalty are out of proportion to the data gradient on the linear layers."
+ },
+ "gap": {
+  "name": "number of epochs",
+  "file": "pipeline.py",
+  "line": 19,
+  "what": "Training lasts 40 epochs in PAPER.md and the length is not stated in PAPER_gap.md; gap/ uses 10."
+ }
 }

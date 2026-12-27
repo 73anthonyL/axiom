@@ -1,0 +1,123 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "solver.py",
+        "old": "return np.argmax(Z @ W, axis=1)",
+        "new": "return np.argmax(Z @ W + bias, axis=1)",
+        "why": "PAPER.md says the predicted class is the one with the largest fitted value, including the intercept, but decide() receives the bias and ignores it, both in the lambda search and in the final prediction.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "tree.py",
+        "old": "go_left = codes[rows, self.feature[node]] < self.bin[node]",
+        "new": "go_left = codes[rows, self.feature[node]] <= self.bin[node]",
+        "why": "PAPER.md says a split at bin b sends rows with code at most b to the left, as fit() does, but predict() sends rows with code equal to b to the right.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "forest.py",
+        "old": "rng = np.random.default_rng(self.seed)",
+        "new": "rng = np.random.default_rng([self.seed, len(self.trees)])",
+        "why": "PAPER.md says bootstrap samples, columns and cuts are drawn independently for every tree, but the generator is re-created with the same seed inside the loop, so all 64 trees are identical.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "train.py",
+        "old": "return blend(X, lam, rng), blend(Y, lam, rng)",
+        "new": "partner = rng.permutation(len(X))\n    return (lam * X + (1.0 - lam) * X[partner],\n            lam * Y + (1.0 - lam) * Y[partner])",
+        "why": "PAPER.md says the input and the one-hot target of a row are mixed with the same partner row, but each call of blend() draws its own permutation, so inputs and targets are mixed with different partners.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Maximum depth of the forest's trees; PAPER.md only calls them shallow",
+        "file": "members.py",
+        "old": "max_depth=2",
+        "values": ["max_depth=3", "max_depth=4", "max_depth=6", "max_depth=8"]
+      }
+    ]
+  },
+  "p06": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p07": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Strength (pseudo-count) of the conjugate prior that pulls each component covariance towards P; PAPER.md only says that the weight of P fades as n_j grows",
+        "file": "classifier.py",
+        "old": "strength=0.1",
+        "values": ["strength=1.0", "strength=5.0", "strength=20.0", "strength=50.0"]
+      }
+    ]
+  },
+  "p08": {
+    "mistakes": [
+      {
+        "file": "contrastive.py",
+        "old": "positive = rows ^ 1",
+        "new": "positive = (rows + n) % m",
+        "why": "PAPER.md says the target of an anchor is the other view of the same row; the views are stacked as [xb, xb], so that view is n positions away, while rows ^ 1 pairs each row with a neighbouring, different row.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p09": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "score = fit_path(net, parts[\"fit\"], parts[\"test\"], penalties,",
+        "new": "score = fit_path(net, parts[\"fit\"], parts[\"val\"], penalties,",
+        "why": "PAPER.md says epochs and paths are selected by validation accuracy and the test rows play no part in selection, but the test rows are passed as the monitoring set.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p10": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p11": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p12": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Which column rescaling is used; PAPER.md only says that columns are rescaled with statistics of the training split (min-max, z-score or robust scaling)",
+        "file": "scaling.py",
+        "old": "low = X.min(axis=0)\n    scale = X.max(axis=0) - low",
+        "values": [
+          "low = X.mean(axis=0)\n    scale = X.std(axis=0)",
+          "low = np.median(X, axis=0)\n    scale = np.percentile(X, 75, axis=0) - np.percentile(X, 25, axis=0)",
+          "low = 0.5 * (X.min(axis=0) + X.max(axis=0))\n    scale = 0.5 * (X.max(axis=0) - X.min(axis=0))"
+        ]
+      }
+    ]
+  }
+}

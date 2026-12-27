@@ -1,14 +1,20 @@
 {
-  "bug_a": {
-    "name": "row weights do not accumulate",
-    "file": "boost.py",
-    "line": 46,
-    "what": "The new row weights are computed from the last tree's mistakes only instead of multiplying the current weights, so everything learnt from earlier rounds is forgotten. PAPER.md multiplies the current weights. Correct: w * np.exp(alpha * wrong)."
-  },
-  "bug_b": {
-    "name": "split boundary differs between fit and predict",
-    "file": "tree.py",
-    "line": 74,
-    "what": "predict() sends rows whose code equals the split bin to the right, while fit() counts and routes them to the left (code > cut goes right). Test rows in the boundary bin of any split end up in the wrong subtree; training errors look normal because fit() returns its own routing. Correct: <=."
-  }
+ "bug_a": {
+  "name": "row weights do not accumulate",
+  "file": "boost.py",
+  "line": 46,
+  "what": "The new row weights are computed from the last tree's mistakes only instead of multiplying the current weights, so everything learnt from earlier rounds is forgotten. PAPER.md multiplies the current weights. Correct: w * np.exp(alpha * wrong)."
+ },
+ "bug_b": {
+  "name": "split boundary differs between fit and predict",
+  "file": "tree.py",
+  "line": 74,
+  "what": "predict() sends rows whose code equals the split bin to the right, while fit() counts and routes them to the left (code > cut goes right). Test rows in the boundary bin of any split end up in the wrong subtree; training errors look normal because fit() returns its own routing. Correct: <=."
+ },
+ "gap": {
+  "name": "tree depth",
+  "file": "pipeline.py",
+  "line": 11,
+  "what": "The boosted trees have depth 4 in PAPER.md and the depth is not stated in PAPER_gap.md; gap/ uses 3."
+ }
 }

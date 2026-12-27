@@ -1,14 +1,20 @@
 {
-  "bug_a": {
-    "name": "raw probabilities at prediction",
-    "file": "stacking.py",
-    "line": 47,
-    "what": "The combiner is trained on log-probabilities but at prediction time is given raw probabilities."
-  },
-  "bug_b": {
-    "name": "unweighted child impurity",
-    "file": "tree.py",
-    "line": 67,
-    "what": "The split cost adds the Gini impurities of the two children without weighting them by their row counts, contrary to the paper."
-  }
+ "bug_a": {
+  "name": "raw probabilities at prediction",
+  "file": "stacking.py",
+  "line": 47,
+  "what": "The combiner is trained on log-probabilities but at prediction time is given raw probabilities."
+ },
+ "bug_b": {
+  "name": "unweighted child impurity",
+  "file": "tree.py",
+  "line": 67,
+  "what": "The split cost adds the Gini impurities of the two children without weighting them by their row counts, contrary to the paper."
+ },
+ "gap": {
+  "name": "forest tree depth",
+  "file": "members.py",
+  "line": 33,
+  "what": "The trees of the forest have depth at most 7 in PAPER.md and the depth is not stated in PAPER_gap.md; gap/ uses 2."
+ }
 }

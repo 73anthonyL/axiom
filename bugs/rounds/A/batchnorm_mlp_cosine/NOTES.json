@@ -1,14 +1,20 @@
 {
-  "bug_a": {
-    "name": "weight_decay_not_scaled_by_lr",
-    "file": "bug_a/optim.py",
-    "line": 45,
-    "what": "Weights are shrunk by the full decay coefficient every step instead of by learning rate times coefficient."
-  },
-  "bug_b": {
-    "name": "schedule_driven_by_epoch_index",
-    "file": "bug_b/trainer.py",
-    "line": 33,
-    "what": "The schedule is sized in update steps but queried with the number of completed epochs, so the rate only creeps through warm-up and never decays."
-  }
+ "bug_a": {
+  "name": "weight_decay_not_scaled_by_lr",
+  "file": "bug_a/optim.py",
+  "line": 45,
+  "what": "Weights are shrunk by the full decay coefficient every step instead of by learning rate times coefficient."
+ },
+ "bug_b": {
+  "name": "schedule_driven_by_epoch_index",
+  "file": "bug_b/trainer.py",
+  "line": 33,
+  "what": "The schedule is sized in update steps but queried with the number of completed epochs, so the rate only creeps through warm-up and never decays."
+ },
+ "gap": {
+  "name": "peak learning rate",
+  "file": "pipeline.py",
+  "line": 12,
+  "what": "The peak learning rate of the warm-up and cosine schedule is 0.04 in PAPER.md and not stated in PAPER_gap.md; gap/ uses 0.001."
+ }
 }

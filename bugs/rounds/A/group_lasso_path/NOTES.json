@@ -1,14 +1,20 @@
 {
-  "bug_a": {
-    "name": "model selected on the test set",
-    "file": "pipeline.py",
-    "line": 45,
-    "what": "The test rows are passed as the monitoring set, so the epoch, the penalty and the restart are all chosen by test accuracy and the reported number is the best test accuracy seen. The validation split is made but not used. Correct: parts[\"val\"]."
-  },
-  "bug_b": {
-    "name": "best weights saved by reference",
-    "file": "path.py",
-    "line": 32,
-    "what": "dict() copies the mapping but not the arrays, and the optimiser and the proximal step update those arrays in place. The saved 'best' weights keep changing, so the model returned is the one from the last epoch at the largest penalty, not the epoch with the best validation accuracy. Correct: copy every array."
-  }
+ "bug_a": {
+  "name": "model selected on the test set",
+  "file": "pipeline.py",
+  "line": 45,
+  "what": "The test rows are passed as the monitoring set, so the epoch, the penalty and the restart are all chosen by test accuracy and the reported number is the best test accuracy seen. The validation split is made but not used. Correct: parts[\"val\"]."
+ },
+ "bug_b": {
+  "name": "best weights saved by reference",
+  "file": "path.py",
+  "line": 32,
+  "what": "dict() copies the mapping but not the arrays, and the optimiser and the proximal step update those arrays in place. The saved 'best' weights keep changing, so the model returned is the one from the last epoch at the largest penalty, not the epoch with the best validation accuracy. Correct: copy every array."
+ },
+ "gap": {
+  "name": "learning rate",
+  "file": "pipeline.py",
+  "line": 21,
+  "what": "The learning rate of SGD, which also scales the proximal step, is 0.05 in PAPER.md and not stated in PAPER_gap.md; gap/ uses 0.01."
+ }
 }

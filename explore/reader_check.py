@@ -31,6 +31,7 @@ for reader in sorted({k.split("/")[0] for k in key}):
         if not k.startswith(reader + "/"):
             continue
         found = said[k.split("/")[1]]
+        found = found["mistakes"] if isinstance(found, dict) else found
         truth = changed_lines(root / cb / "sound", root / cb / version)
         near = []
         for x in found:
@@ -43,9 +44,11 @@ for reader in sorted({k.split("/")[0] for k in key}):
         t[0] += 1
         t[1] += hit
         t[2] += extra > 0
+        if version == "gap":
+            hit = False  # nothing in a gap version is a mistake
         note = "" if version == "sound" else json.loads(
             (root / cb / "NOTES.json").read_text())[version]["name"]
-        if extra or (version != "sound" and not hit):
+        if extra or (version.startswith("bug") and not hit):
             print(f"{k} {cb}/{version} [{note}] hit={hit} other findings={extra}")
             for x, n in zip(found, near):
                 if not n:

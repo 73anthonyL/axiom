@@ -1,14 +1,20 @@
 {
-  "bug_a": {
-    "name": "corruption left on when encoding",
-    "file": "pipeline.py",
-    "line": 42,
-    "what": "The encoder is never switched out of training mode after pre-training (sound/ calls encoder.eval() just before this line), so both the training and the test rows are randomly corrupted when they are encoded for the linear probe. PAPER.md says rows are encoded uncorrupted."
-  },
-  "bug_b": {
-    "name": "wrong positive pairs",
-    "file": "contrastive.py",
-    "line": 19,
-    "what": "The positive index assumes the two views of a row are adjacent (0-1, 2-3, ...), but pretrain() stacks the batch as all first views followed by all second views. The loss therefore pulls unrelated rows together and treats the true partner as a negative. Correct: (rows + n) % m."
-  }
+ "bug_a": {
+  "name": "corruption left on when encoding",
+  "file": "pipeline.py",
+  "line": 42,
+  "what": "The encoder is never switched out of training mode after pre-training (sound/ calls encoder.eval() just before this line), so both the training and the test rows are randomly corrupted when they are encoded for the linear probe. PAPER.md says rows are encoded uncorrupted."
+ },
+ "bug_b": {
+  "name": "wrong positive pairs",
+  "file": "contrastive.py",
+  "line": 19,
+  "what": "The positive index assumes the two views of a row are adjacent (0-1, 2-3, ...), but pretrain() stacks the batch as all first views followed by all second views. The loss therefore pulls unrelated rows together and treats the true partner as a negative. Correct: (rows + n) % m."
+ },
+ "gap": {
+  "name": "contrastive temperature",
+  "file": "pipeline.py",
+  "line": 15,
+  "what": "The temperature of the contrastive loss is 0.1 in PAPER.md and not stated in PAPER_gap.md; gap/ uses 1.0."
+ }
 }

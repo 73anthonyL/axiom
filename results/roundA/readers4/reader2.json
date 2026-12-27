@@ -1,0 +1,132 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "objective.py",
+        "old": "grad = self.F.T @ P",
+        "new": "grad = self.F.T @ P / len(self.y)",
+        "why": "PAPER.md minimises the mean cross-entropy plus the penalty, and the value is a mean, but the data gradient is a sum over rows, so it is n times too large, inconsistent with the value and the penalty gradient, and breaks the Wolfe line search and the 1e-5 stopping rule.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "optim.py",
+        "old": "p.value *= 1.0 - self.weight_decay",
+        "new": "p.value *= 1.0 - lr * self.weight_decay",
+        "why": "PAPER.md says linear weights are multiplied by (1 - 0.02 lr) at each update, but the code multiplies them by (1 - 0.02) regardless of the learning rate, a far stronger decay.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Depth of the boosted trees (PAPER.md only says 'a shallow binary tree, grown level by level')",
+        "file": "pipeline.py",
+        "old": "\"depth\": 3,",
+        "values": [
+          "\"depth\": 2,",
+          "\"depth\": 4,",
+          "\"depth\": 5,",
+          "\"depth\": 6,"
+        ]
+      }
+    ]
+  },
+  "p05": {
+    "mistakes": [
+      {
+        "file": "path.py",
+        "old": "best_params = dict(net.params)",
+        "new": "best_params = {k: v.copy() for k, v in net.params.items()}",
+        "why": "PAPER.md keeps the weights of the epoch with the highest validation accuracy, but the shallow dict copy shares arrays that the optimiser and the proximal step update in place, so the kept weights are always those of the last, most penalised epoch.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p06": {
+    "mistakes": [
+      {
+        "file": "tree.py",
+        "old": "right = codes[moving, f] >= self.cut[here]",
+        "new": "right = codes[moving, f] > self.cut[here]",
+        "why": "PAPER.md sends rows whose code is at most the cut to the left child, as the tree is grown, but prediction sends rows whose code equals the cut to the right.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p07": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Standard deviation of the normal distribution that initialises the column vectors a_j (PAPER.md only says 'from a normal distribution')",
+        "file": "layers.py",
+        "old": "rng.normal(0.0, 0.02, size=(c, d))",
+        "values": [
+          "rng.normal(0.0, 0.1, size=(c, d))",
+          "rng.normal(0.0, 0.3, size=(c, d))",
+          "rng.normal(0.0, 1.0, size=(c, d))"
+        ]
+      }
+    ]
+  },
+  "p08": {
+    "mistakes": [
+      {
+        "file": "features.py",
+        "old": "rng.normal(0.0, 1.0 / sigma ** 2, size=(n_inputs, n_features))",
+        "new": "rng.normal(0.0, 1.0 / sigma, size=(n_inputs, n_features))",
+        "why": "PAPER.md draws the entries of W with standard deviation 1 / sigma, but the code passes the variance 1 / sigma^2 as the standard deviation, so the features approximate a kernel of the wrong bandwidth.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p09": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p10": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Temperature of the normalised, temperature-scaled cross-entropy loss",
+        "file": "pipeline.py",
+        "old": "\"temperature\": 1.0,",
+        "values": [
+          "\"temperature\": 0.1,",
+          "\"temperature\": 0.2,",
+          "\"temperature\": 0.5,"
+        ]
+      }
+    ]
+  },
+  "p11": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p12": {
+    "mistakes": [
+      {
+        "file": "model.py",
+        "old": "return np.argmax(self.forward(X), axis=1)",
+        "new": "return np.argmax(self.forward(X, training=False), axis=1)",
+        "why": "PAPER.md says dropout is a training-time regulariser only and predictions use the full network deterministically, but predict calls forward with its default training=True, so dropout stays active on the test rows.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  }
+}

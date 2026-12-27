@@ -1,14 +1,20 @@
 {
-  "bug_a": {
-    "name": "scaled_by_variance",
-    "file": "bug_a/prepare.py",
-    "line": 10,
-    "what": "Columns are divided by their variance rather than their standard deviation."
-  },
-  "bug_b": {
-    "name": "shared_prior_covariance_overwritten",
-    "file": "bug_b/mixture.py",
-    "line": 26,
-    "what": "cov aliases the shared prior matrix and the in-place operations overwrite it, so each component update changes the prior used by all later components, iterations and classes."
-  }
+ "bug_a": {
+  "name": "scaled_by_variance",
+  "file": "bug_a/prepare.py",
+  "line": 10,
+  "what": "Columns are divided by their variance rather than their standard deviation."
+ },
+ "bug_b": {
+  "name": "shared_prior_covariance_overwritten",
+  "file": "bug_b/mixture.py",
+  "line": 26,
+  "what": "cov aliases the shared prior matrix and the in-place operations overwrite it, so each component update changes the prior used by all later components, iterations and classes."
+ },
+ "gap": {
+  "name": "covariance prior strength",
+  "file": "classifier.py",
+  "line": 19,
+  "what": "The prior covariance P counts as 10 points in the M-step in PAPER.md; PAPER_gap.md does not state the count; gap/ uses 0.1."
+ }
 }

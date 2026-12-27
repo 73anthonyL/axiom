@@ -1,0 +1,119 @@
+{
+  "p01": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Number of training epochs (PAPER.md gives the batch size and a schedule over all steps, but never how many epochs)",
+        "file": "pipeline.py",
+        "old": "epochs=10",
+        "values": ["epochs=5", "epochs=20", "epochs=50", "epochs=100"]
+      }
+    ]
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "tree.py",
+        "old": "        cost = (1.0 - (left ** 2).sum(axis=2) / n_left ** 2\n                + 1.0 - (right ** 2).sum(axis=2) / n_right ** 2)",
+        "new": "        cost = (n_left - (left ** 2).sum(axis=2) / n_left\n                + n_right - (right ** 2).sum(axis=2) / n_right)",
+        "why": "PAPER.md says the split minimises the Gini impurity of the two children, each weighted by its number of rows, but the code adds the two impurities unweighted.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "metric.py",
+        "old": "    W = (P - Q) * has_mate[:, None]",
+        "new": "    W = (P - Q) * has_mate[:, None]\n    W = W + W.T",
+        "why": "PAPER.md asks for gradient ascent with the exact gradient; the Laplacian form X^T (diag(W 1) - W) X equals the sum over pairs only for the symmetrised W + W^T, and with the unsymmetrised W the row sums are zero and the diagonal term is lost.",
+        "confidence": 96
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "model.py",
+        "old": "        return self.forward(X).argmax(axis=1)",
+        "new": "        self.training = False\n        return self.forward(X).argmax(axis=1)",
+        "why": "PAPER.md says dropout is applied during training only, but the training flag is never switched off, so test predictions are made with tokens and hidden units dropped.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p06": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p07": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p08": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "    Htr, Hte = encoder.represent(Xtr), encoder.represent(Xte)",
+        "new": "    encoder.eval()\n    Htr, Hte = encoder.represent(Xtr), encoder.represent(Xte)",
+        "why": "PAPER.md says training and test rows are encoded uncorrupted, but the encoder is still in training mode after pre-training, so 30% of the entries are replaced before encoding.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p09": {
+    "mistakes": [
+      {
+        "file": "boost.py",
+        "old": "            w = np.exp(alpha * wrong)",
+        "new": "            w = w * np.exp(alpha * wrong)",
+        "why": "PAPER.md says the current weight of every misclassified row is multiplied by exp(alpha), but the code discards the current weights and keeps only the last round's factor.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p10": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Strength of the L2 penalty on the weights of the logistic regression",
+        "file": "pipeline.py",
+        "old": "PENALTY = 1e-3",
+        "values": ["PENALTY = 1e-5", "PENALTY = 1e-4", "PENALTY = 1e-2"]
+      }
+    ]
+  },
+  "p11": {
+    "mistakes": [],
+    "open_choices": [
+      {
+        "setting": "Peak learning rate reached at the end of the warm-up",
+        "file": "pipeline.py",
+        "old": "\"lr\": 0.001,",
+        "values": ["\"lr\": 0.0003,", "\"lr\": 0.003,", "\"lr\": 0.01,", "\"lr\": 0.03,"]
+      }
+    ]
+  },
+  "p12": {
+    "mistakes": [
+      {
+        "file": "mixture.py",
+        "old": "            cov = self.prior_cov\n",
+        "new": "            cov = self.prior_cov.copy()\n",
+        "why": "PAPER.md says P is computed once and is the same prior target for every component of every class, but the in-place updates of cov overwrite the shared P at every M-step.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  }
+}
