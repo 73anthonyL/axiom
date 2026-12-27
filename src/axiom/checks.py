@@ -1,24 +1,21 @@
 """Black-box checks a diagnoser can buy, and the scale each result is read on.
 
-Cost is in standard training runs. SCORER trains nothing, so it is free and every policy
-gets it. Results are expressed relative to the claim so they compare across datasets.
+Each costs one standard training run. Results are expressed relative to the claim so they
+compare across datasets. `pipe` is any callable (Xtr, ytr, Xte, yte, seed) -> score.
 """
 
 from __future__ import annotations
 
 import numpy as np
 
-from .pipeline import EPOCHS, Fault, run_pipeline, score
-
-COSTS = {"RERUN": 1, "SHUFFLE": 1, "CANARY": 1, "RESCALE": 1, "TRAINEVAL": 1, "LONG": 2}
+COSTS = {"RERUN": 1, "SHUFFLE": 1, "CANARY": 1, "RESCALE": 1, "TRAINEVAL": 1}
 ACTIONS = tuple(COSTS)
-MAX_REPS = {"RERUN": 8, "SHUFFLE": 3, "CANARY": 3, "RESCALE": 3, "TRAINEVAL": 3, "LONG": 3}
+MAX_REPS = {"RERUN": 8, "SHUFFLE": 2, "CANARY": 2, "RESCALE": 2, "TRAINEVAL": 2}
 
 
-def run_check(action: str, task, fault: Fault, seed: int) -> float:
+def run_check(action: str, task, pipe, seed: int) -> float:
     Xtr, ytr, Xte, yte = task
     rng = np.random.RandomState(seed)
-    epochs = EPOCHS
     if action == "SHUFFLE":  # nothing to learn, so anything above chance is leakage
         ytr = rng.permutation(ytr)
     elif action == "CANARY":  # the answer is a feature, so a sound pipeline scores near 1
@@ -29,23 +26,15 @@ def run_check(action: str, task, fault: Fault, seed: int) -> float:
         Xtr, Xte = Xtr * units, Xte * units
     elif action == "TRAINEVAL":  # score on the training rows
         Xte, yte = Xtr, ytr
-    elif action == "LONG":  # twice the epochs
-        epochs = 2 * EPOCHS
     elif action != "RERUN":
         raise ValueError(action)
-    return run_pipeline(Xtr, ytr, Xte, yte, seed, fault, epochs)
-
-
-def scorer_check(fault: Fault) -> bool:
-    """True if the scoring function is not accuracy. A hand-made case with a known answer."""
-    y = np.array([0] * 9 + [1])
-    return abs(score(y, np.zeros(10, int), fault) - 0.9) > 1e-9
+    return pipe(Xtr, ytr, Xte, yte, seed)
 
 
 def feature(action: str, value, claim: float, claim_sd: float, chance: float):
     """Put a raw score on a scale that transfers between datasets."""
     value = np.asarray(value, float)
-    if action in ("RERUN", "RESCALE", "LONG"):
+    if action in ("RERUN", "RESCALE"):
         return np.arcsinh((value - claim) / max(claim_sd, 0.004))
     if action == "SHUFFLE":
         return (value - chance) / max(claim - chance, 0.05)

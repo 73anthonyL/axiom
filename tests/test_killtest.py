@@ -1,14 +1,19 @@
 import json
+from functools import partial
 
 import numpy as np
 import pytest
 
 from axiom import cases, evaluate
-from axiom.checks import ACTIONS, COSTS, MAX_REPS, run_check, scorer_check
+from axiom.checks import ACTIONS, COSTS, MAX_REPS, run_check
 from axiom.diagnose import CAUSES, Model, Table, checklists, run_adaptive, run_checklists
-from axiom.pipeline import BUGS, Fault, load_task, run_pipeline
+from axiom.pipeline import Fault, load_task, run_pipeline
 
 A, C, R = len(ACTIONS), len(CAUSES), max(MAX_REPS.values())
+
+
+def broken(kind, severity):
+    return partial(run_pipeline, fault=Fault(kind, severity, seed=1))
 
 
 def toy_table(per_cell=6, sep=3.0, seed=0):
@@ -34,20 +39,16 @@ def test_bug_is_the_same_bug_on_every_rerun():
 
 def test_shuffle_check_exposes_leakage_only():
     task = load_task("digits")
-    assert run_check("SHUFFLE", task, Fault("leak", 0.9, 1), 0) > 0.5
-    assert run_check("SHUFFLE", task, Fault(), 0) < 0.25
+    assert run_check("SHUFFLE", task, broken("leak", 0.9), 0) > 0.5
+    assert run_check("SHUFFLE", task, run_pipeline, 0) < 0.25
 
 
 def test_rescale_leaves_a_normalising_pipeline_alone():
     task = load_task("segment")
-    clean = np.mean([run_check("RERUN", task, Fault(), s) for s in range(4)])
-    same = np.mean([run_check("RESCALE", task, Fault(), s) for s in range(4)])
-    broken = np.mean([run_check("RESCALE", task, Fault("no_norm", 1, 1), s) for s in range(4)])
-    assert abs(clean - same) < 0.02 and broken < clean - 0.05
-
-
-def test_scorer_check_flags_only_the_wrong_metric():
-    assert [k for k in ("none", *BUGS) if scorer_check(Fault(k, 0.2, 1))] == ["wrong_metric"]
+    clean = np.mean([run_check("RERUN", task, run_pipeline, s) for s in range(4)])
+    same = np.mean([run_check("RESCALE", task, run_pipeline, s) for s in range(4)])
+    raw = np.mean([run_check("RESCALE", task, broken("no_norm", 1), s) for s in range(4)])
+    assert abs(clean - same) < 0.02 and raw < clean - 0.05
 
 
 def test_posterior_finds_the_planted_cause_on_an_unseen_dataset():
@@ -100,12 +101,12 @@ def test_saturated_baseline_moves_the_primary_budget_down():
     assert evaluate.primary_budget(dict.fromkeys(evaluate.BUDGETS, 0.95)) is None
 
 
-def test_interrupted_generation_resumes_without_duplicates(tmp_path, monkeypatch):
-    monkeypatch.setattr(cases, "CAUSES", ("leak", "no_norm"))
+def test_interrupted_generation_resumes_without_duplicates(tmp_path):
+    causes = ("leak", "no_norm")
     out = tmp_path / "c.jsonl"
-    cases.generate(out, 3, ["phoneme"], 1, 2)
+    cases.generate(out, 3, ["phoneme"], 1, 2, causes)
     first = {json.loads(x)["id"]: x for x in out.read_text().splitlines()}
-    cases.generate(out, 3, ["phoneme"], 2, 2)
+    cases.generate(out, 3, ["phoneme"], 2, 2, causes)
     rows = [json.loads(x)["id"] for x in out.read_text().splitlines()]
     assert len(rows) == len(set(rows)) == 4
     assert all(line in out.read_text().splitlines() for line in first.values())
