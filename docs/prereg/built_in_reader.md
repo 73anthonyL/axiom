@@ -52,3 +52,37 @@ should be at most half, because nothing is read twice.
 - One run. The difference between two runs of the same setup is not known.
 - The API path sends the same text but was tested only against a simulated server. This grades the path through the
   `claude` program.
+
+## Results
+
+Judged and graded once, on 2026-12-27. The answers were committed before judging (`616cc21`).
+
+**AS GOOD: the built-in reader scores 0.932 with checks, the agents 0.930. The difference is +0.002, 95% interval
+-0.012 to +0.022.**
+
+| Short papers, 216 cases, Opus 5.6 | Built-in reader | Agent readers |
+|---|---|---|
+| Mistakes found | 20 of 23 | 20 of 23 |
+| Fixed versions flagged | 1 of 23 | 1 of 23 |
+| Four kinds, with checks | 0.932 | 0.930 |
+| Four kinds, at its word | 0.745 | 0.744 |
+| Main score, with checks | 0.963 | 0.950 |
+| Lead over `16 runs, trained` | +0.201 (0.130 to 0.276) | +0.189 (0.116 to 0.264) |
+| Code and claim both wrong | 58 of 69 | 60 of 69 |
+| True claims accused | 1 of 78 | 2 of 78 |
+| List price per program | $0.093 | $0.179 |
+
+It needed one request for each of the 46 folders, 17 seconds in the median and 41 at most. No answer failed, and
+no entry had to be dropped, so the correction round was never used and remains untested on real answers.
+
+**On the main score the checks add nothing here** (-0.002, interval -0.036 to +0.041), as in the earlier tests. They
+matter when code and claim are both wrong: 58 of 69 right, against 6 of 69 at its word.
+
+**What it got wrong.** The same rounding mistake as always, in `sfa_histogram_ridge` and `temporal_dictionary_knn`. In
+`instrumental_effect_learner` it missed the mistake and reported a false one instead: that scikit-learn's
+`LogisticRegression` has no `alpha`. It has one since version 1.10. Haiku made the same error three times. The reader
+is not told which library versions are installed. The one flagged fixed version is the same as with the
+agents (`empirical_tail_probabilities`).
+
+**My prediction:** 19 found, 2 flagged, 0.92, and 60% for AS GOOD. All slightly too low. The price is 52% of the
+agents' price, and I had said "at most half".

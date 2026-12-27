@@ -15,15 +15,15 @@ regrade() {  # folder under results, then the cases its rivals were trained on
         > /dev/null && uv run --no-sync python tests/same_grade.py "$new" "results/$name/grade.json"
 }
 
-against_opus() {  # the registered comparison of docs/prereg/small_readers.md
-    uv run --no-sync python bugs/human/small_readers.py "results/small/$1/judged.jsonl" \
-        results/shortN/judged.jsonl "$out/$1.json" > /dev/null &&
-        uv run --no-sync python -c '
+compare() {  # script, two folders under results, published result: the registered comparisons
+    local new; new=$(mktemp "$out/compareXXXXXX")
+    uv run --no-sync python "bugs/human/$1.py" "results/$2/judged.jsonl" "results/$3/judged.jsonl" \
+        "$new" > /dev/null && uv run --no-sync python -c '
 import json, sys
 new, old = (json.load(open(p), parse_float=lambda x: round(float(x), 9)) for p in sys.argv[1:])
 assert new == old, (new, old)
 print(new["result"], new["four"]["difference"], new["four"]["ci95"])
-' "$out/$1.json" "results/small/$1/against_opus.json"
+' "$new" "results/$2/$4.json"
 }
 
 same=0
@@ -49,7 +49,9 @@ regrade roundN "${N[@]}"
 regrade shortN "${N[@]}"'
 check 'regrade small/haiku "${N[@]}"
 regrade small/sonnet "${N[@]}"
-against_opus haiku
-against_opus sonnet'
-echo "$same of 8 the same"
-[ "$same" = 8 ]
+regrade builtin "${N[@]}"
+compare small_readers small/haiku shortN against_opus
+compare small_readers small/sonnet shortN against_opus
+compare two_readers builtin shortN against_agents'
+echo "$same of 10 the same"
+[ "$same" = 10 ]

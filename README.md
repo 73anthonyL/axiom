@@ -118,8 +118,11 @@ every repair is run, the data is checked, and the verdict is printed with the ev
   access to your home folder, and can write only to a temporary folder. This uses `sandbox-exec` on macOS and
   bubblewrap on Linux (`apt install bubblewrap`); without one of them axiom refuses to start. It does not limit
   memory or disk use, and it is not a virtual machine.
-- **Not the graded setup.** In the tests, the readers were agents that opened the files themselves. Here the
-  model gets everything in one message, and that version has not been graded.
+- **Same quality as the tests.** There the readers were agents that opened the files themselves. Here the
+  model gets everything in one message. On the 216 short-paper cases that works as well, 93.2% against 93.0% on
+  the four-kind score above, for half the price, $0.09 per program: [docs/prereg/built_in_reader.md](docs/prereg/built_in_reader.md).
+- **Not told your library versions.** So it can call a new argument a mistake. Running the repair usually
+  catches that.
 
 ## What it cannot do
 
@@ -143,7 +146,7 @@ comes first here: [docs/DAY1_RESULTS.md](docs/DAY1_RESULTS.md).
 
 ```bash
 uv run pytest
-bash tests/regrade.sh   # recompute all six published grades from the saved verdicts, about a minute
+bash tests/regrade.sh   # recompute all seven published grades from the saved verdicts, about a minute
 ```
 
 GitHub runs both on Linux and macOS for every change.
