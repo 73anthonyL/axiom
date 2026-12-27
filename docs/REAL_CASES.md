@@ -7,16 +7,16 @@ Nothing here was planted. All of it is exploratory. 2026-12-26.
 150 scikit-learn runs that 22 strangers uploaded to OpenML between 2016 and 2025, on small complete
 numeric datasets, at most one per model and dataset. OpenML stores the settings, the cross-validation
 folds, and in most cases every prediction, so a run can be redone without running anyone's code.
-Scripts: `explore/openml_redo.py`, `explore/openml_segment.py`.
+Scripts: `explore/openml_redo.py`, `explore/openml_count.py`, `explore/openml_segment.py`.
 
 | Outcome | Runs |
 |---|---|
 | My first run gives exactly the published score | 70 |
-| Differs, but within what the random seed produces | 57 |
-| Differs by more than that | 17 |
+| Differs, but within what the random seed produces | 58 |
+| Differs by more than that | 16 |
 | Could not be run: settings that scikit-learn 1.10 no longer accepts | 6 |
 
-16 of the 17 differ by 1 point or less. I have not explained them one by one. Several are a few rows
+15 of the 16 differ by 1 point or less. I have not explained them one by one. Several are a few rows
 on methods with no randomness, which fits changes in scikit-learn since then, but that is a guess.
 
 ## The one large miss: a decision tree on `segment`
