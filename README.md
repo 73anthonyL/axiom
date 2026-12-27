@@ -124,6 +124,33 @@ every repair is run, the data is checked, and the verdict is printed with the ev
 - **Not told your library versions.** So it can call a new argument a mistake. Running the repair usually
   catches that.
 
+## Is the benchmark's grader right?
+
+A score can also miss because the benchmark grades it wrongly. `axiom-graders` tests graders like an answer
+key: it hands in replies whose grade is already known, reads the prompts, and needs no language model.
+
+```bash
+axiom-graders --source lm-evaluation-harness copa gsm8k metabench
+```
+
+```
+copa: 100 questions, 2 complaints
+  ...
+  ! two spaces: two spaces stand between the question and every answer, 100 of 100
+      'The man turned on the faucet therefore' + '  the toilet filled with water.'
+gsm8k: 100 questions, fine
+metabench: 100 questions, 1 complaint
+  ! left out: members without the averaged mark do not count in the group's score, 1 of 6
+```
+
+It reads lm-evaluation-harness, lighteval and inspect_evals. On 35 real bugs that maintainers had fixed, kept
+closed until the code was frozen, it clearly caught **6 of the 23 it could test** (26%, interval 13% to 46%). So
+it is a cheap first look, not proof that a benchmark is fine. It also finds a bug this project
+reported, two lighteval tasks where answering "A" every time scores 100% and 98.6%
+([#1636](https://github.com/huggingface/lighteval/issues/1636)), though an LLM reading the code found that first.
+
+How it works, what it misses and earlier work: [docs/graders.md](docs/graders.md).
+
 ## What it cannot do
 
 - **See damage that both data files share.** That caused 8 of its 9 false accusations. It also caused

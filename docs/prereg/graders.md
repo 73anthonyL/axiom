@@ -102,3 +102,20 @@ sample: 60 tasks drawn with seed 1 from the same 2,912 setups without the first 
 that adds this paragraph, judged in the same way. Prediction: at most 15% of the tested tasks get a firm
 complaint that is not a bug. The held-out exam is not repeated, so 6 of 23 stays the result for the checks of
 commit 5a35c85.
+
+## Result of the second sample (27 December 2026, commit 29b3047, run once)
+
+33 of the 60 could not be tested: 24 need a login at Hugging Face, 6 have rows that the tool cannot get or
+use, 2 took too long, and in 1 (`nollysenti_eng_prompt_4`) the prompt asks for a column that the dataset does
+not have, a known bug ([#4276](https://github.com/EleutherAI/lm-evaluation-harness/issues/4276)). Of the 27 others, 7 got a
+firm complaint:
+
+| | Tasks | Which |
+|---|---|---|
+| **Real** | 3 | `masakhapos_twi_prompt_3` (every reply gets the mark 1.0, then the total crashes; known, [#4310](https://github.com/EleutherAI/lm-evaluation-harness/pull/4310)), `uhura-arc-easy_am_prompt_1` (two spaces before every answer; known, [#4361](https://github.com/EleutherAI/lm-evaluation-harness/issues/4361)), `AraDiCE_piqa_egy` (one question in 100 has two equal options and only one counts) |
+| **Intended** | 0 | |
+| **False** | 4 | `kmmlu_cot_hard_electrical_engineering`, `kmmlu_cot_hard_social_welfare`, `mmlu_prox_lite_fr_biology` (the grader wants a Korean or French phrase that the task teaches and the tool did not try), `bigbench_abstract_narrative_understanding_multiple_choice` (an example looked up in the wrong prompt) |
+
+**4 of 27 tested tasks (15%, 95% interval 6% to 32%) got a firm complaint that is not a bug.** The prediction was
+at most 15%, so it holds only just, and 3 of the 7 complaints were right. The causes of the four are
+fixed in the commit that adds this paragraph. That version has not been measured on fresh tasks.

@@ -271,3 +271,25 @@ def test_the_same_words_before_every_question_are_no_leak():
         for i in range(40)], grade=lambda i, k: {"acc": float(k == i % 2)},
         examples=[(words, "It is 50.")], shown=[f"{words} It is 50.\n\n{words}"])
     assert checks(b) == []
+
+
+@pytest.mark.parametrize("asks,examples,phrase", [
+    ("", [("Which size?", "It is small. 정답은 (C) 입니다."), ("Why?", "정답은 (A) 입니다.")],
+     r"정답은 \(([A-D])\) 입니다"),
+    ('End with "La réponse est (X)".', [], r"La réponse est \(([A-D])\)")])
+def test_the_phrase_that_the_task_teaches_is_tried(asks, examples, phrase):
+    more = {"examples": examples, "shown": ["\n\n".join(map(" ".join, examples))]}
+
+    def grade(i, reply):
+        return {"acc": float(re.findall(phrase, reply)[-1:] == [LETTERS[i]])}
+    questions = [Question(f"{asks} {i}. Which colour?\n{OPTIONS}\n", [a])
+                 for i, a in enumerate(LETTERS)]
+    report = inspect(bench(questions=questions, grade=grade, **more))
+    assert report.graded and not [c for c in report.complaints if c.sure]
+
+
+def test_examples_that_end_alike_are_looked_up_in_every_prompt():
+    end = "This narrative is a good illustration of the following proverb, which is well known:"
+    b = bench(examples=[(f"First. {end}", "Haste makes waste"), (f"Second. {end}", "All is well")],
+              shown=[f"First. {end} Haste makes waste\n\nX", f"Second. {end} All is well\n\nX"])
+    assert checks(b) == []

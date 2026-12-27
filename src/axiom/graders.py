@@ -156,6 +156,34 @@ def bigger_number(text: str) -> str | None:
     return f"{found[1]}7{found[2]}" if found else None
 
 
+def taught(bench: Bench, usable: list[int]) -> list[str]:
+    """Ways to give the answer that the examples show or that the prompt asks for, such as
+    "정답은 (B) 입니다." or "End with 'La réponse est (X)'"."""
+    rights = [bench.questions[i].right[0].strip() for i in usable]
+    kind = next((k for k in (r"\([A-Z]\)", r"\b[A-Z]\b", r"-?\d[\d.,]*\d|-?\d")
+                 if all(re.fullmatch(k.replace(r"\b", ""), r) for r in rights)), None)
+    if not kind:
+        return []
+    found: Counter = Counter()
+    for _, answer in bench.examples:
+        said = re.split(r"\n|(?<=[.!?。]) ", answer.strip())[-1]
+        places = list(re.finditer(kind, said))
+        if places and 3 < len(said) < 120:
+            before, after = said[:places[-1].start()], said[places[-1].end():]
+            found[escaped(before) + "{}" + escaped(after)] += 1
+    found = Counter({f: k for f, k in found.items() if k > 1})  # once can be chance
+    blank = r"(?:X|\[[A-Za-z][\w ]*\]|<[A-Za-z][\w ]*>|\(the[ _]\w+\))"
+    for before, after in re.findall(
+            r"[\"“«'‘]([^\"“”«»'‘’\n]{2,60}?\(?)" + blank + r"(\)?[^\"“”«»'‘’\n]{0,10})[\"”»'’]",
+            bench.questions[usable[0]].prompt):
+        found[escaped(before) + "{}" + escaped(after)] += 1
+    return [f for f, _ in found.most_common(3) if f not in FORMATS]
+
+
+def escaped(text: str) -> str:
+    return text.replace("{", "{{").replace("}", "}}")
+
+
 def written(bench: Bench) -> tuple[list[Complaint], bool]:
     """Graders that read what the model wrote."""
     qs, out = bench.questions, []
@@ -181,7 +209,8 @@ def written(bench: Bench) -> tuple[list[Complaint], bool]:
                 replies[i] = cut(text, bench.stops) if stop else text
         return Marks(bench, replies)
 
-    tried = {f: ask(right_answer, f) for f in FORMATS}
+    formats = [*FORMATS, *taught(bench, usable)]
+    tried = {f: ask(right_answer, f) for f in formats}
     as_shown = ask(lambda i: bench.between + qs[i].right[0])  # what the examples teach
     uncut = ask(right_answer, stop=False) if bench.stops else as_shown
     everything = [*tried.values(), as_shown, uncut]
@@ -193,7 +222,7 @@ def written(bench: Bench) -> tuple[list[Complaint], bool]:
         if best is None:
             continue
         won = {f: m.full(column, best) for f, m in tried.items()}
-        form = max(FORMATS, key=lambda f: len(won[f]))
+        form = max(formats, key=lambda f: len(won[f]))
         good, any_form = won[form], set().union(*won.values(), as_shown.full(column, best))
         whole = uncut.full(column, best) - any_form
         if len(any_form | whole) < len(usable) / 2:
@@ -368,7 +397,7 @@ def variants(bench: Bench, ask, good: list[int], won: dict[str, set[int]], form:
     said = "The answer is {}."
     spoken = sorted(won[said] & set(good))
     # A reply with reasoning needs a sentence around the answer. Any that counts alone will do.
-    around = sorted((f for f in FORMATS if f != "{}" and len(won[f]) > 0.9 * len(good)),
+    around = sorted((f for f in won if f != "{}" and len(won[f]) > 0.9 * len(good)),
                     key=lambda f: "boxed" not in f)[:4] or ["{}"]
     after = {f: ask(right, f"{before}{f}", good).full(column, best) for f in around
              } if before and asks else {}
@@ -377,8 +406,7 @@ def variants(bench: Bench, ask, good: list[int], won: dict[str, set[int]], form:
     go_on = next((q for q, a in bench.examples if q.strip() and a.strip()), None)
     tests = [
         ("goes on", "the right answer is lost when the model goes on with a new question, as base "
-         "models do", good, right, form + bench.apart.replace("{", "{{").replace("}", "}}")
-         + (go_on or "").replace("{", "{{").replace("}", "}}"), False, bool(go_on)),
+         "models do", good, right, form + escaped(bench.apart + (go_on or "")), False, bool(go_on)),
         ("reasoning", "the right answer is lost when the reply has reasoning before it",
          good if asks else spoken, right, f"{before}{kept}", asks, before is not None),
         ("reasoning", "the right answer is lost when the reply rules another one out before it",
@@ -643,11 +671,8 @@ def prompts(bench: Bench) -> list[Complaint]:
     def place(example: tuple[str, str]) -> int:
         """0: the example is there with its answer, 1: without its answer, 2: not there."""
         tail, answer = example[0].strip()[-60:], example[1].strip()[:60]
-        for p in bench.shown:
-            at = p.find(tail)
-            if at >= 0:
-                return 0 if answer in p[at + len(tail):] else 1
-        return 2
+        there = [p[p.find(tail) + len(tail):] for p in bench.shown if tail in p]
+        return 2 if not there else 0 if any(answer in rest for rest in there) else 1
     drawn = [e for e in bench.examples if e[0].strip() and e[1].strip()]
     where = [place(e) for e in drawn]
     for value, check, says in ((2, "hidden example", "an example question is not in the prompt"),
@@ -688,6 +713,9 @@ def prompts(bench: Bench) -> list[Complaint]:
     sizes = [sorted(map(len, texts))[len(texts) // 2] if texts else 0 for texts in (
         [a for _, a in drawn], [q.right[0] for q in qs if q.right])]
     concluded = [a for _, a in drawn if re.search(r"answer is|answer:|####|\\boxed", a, re.I)]
+    answered = [i for i, q in enumerate(qs) if q.right]
+    if answered and drawn and taught(bench, answered):
+        concluded = drawn
     if not (reasons or concluded) and sizes[1] and sizes[0] > 5 * sizes[1] + 20:
         out.append(Complaint(
             "other examples", "the answers of the examples look different from the right answers",
