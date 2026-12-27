@@ -2,7 +2,8 @@
 
     python -m axiom.grade JUDGED.jsonl --train CASES.jsonl ... --out JSON
 
-A call is right when it names who is to blame: OURS (a bug or a damaged file), LUCK or CLAIM.
+A call is right when it names what to blame: SETUP (a bug, a damaged file or a setting the paper
+left out), LUCK, or CLAIM. The score averages these three, so always blaming the setup earns 1/3.
 Intervals resample whole codebases, because cases from one codebase are not independent.
 """
 
@@ -19,7 +20,8 @@ from .exam import CLAIM_SEEDS, usable
 from .rivals import CALLS, call_of, rival_calls
 from .triage import agrees
 
-SINGLE = ("bug", "data", "luck", "claim")  # one cause each; "bug_and_claim" is reported apart
+SETUP = ("bug", "data", "gap")
+HONEST = (*SETUP, "luck")  # the claim is true, so calling it false is an accusation
 
 
 def load(path) -> list[dict]:
@@ -28,11 +30,10 @@ def load(path) -> list[dict]:
 
 
 def calls(rows: list[dict], train: list[dict]) -> dict[str, np.ndarray]:
-    ours = lambda v: v if v in CALLS else "OURS"  # noqa: E731
     luck = [agrees(r["results"]["RERUN"], r["claim"], r["claim_sd"], CLAIM_SEEDS) for r in rows]
     said = {
-        "triage": [ours(r["verdict"]) for r in rows],
-        "reader's word alone": ["LUCK" if ok else "OURS" if r["findings"] else "CLAIM"
+        "triage": [v if (v := r["verdict"]) in CALLS else "SETUP" for r in rows],
+        "reader's word alone": ["LUCK" if ok else "SETUP" if any(r["reading"].values()) else "CLAIM"
                                 for r, ok in zip(rows, luck)],
         "16 runs, trained": rival_calls(train, rows),
         "8 reruns, rule": ["LUCK" if ok else "CLAIM" for ok in luck],
@@ -40,11 +41,12 @@ def calls(rows: list[dict], train: list[dict]) -> dict[str, np.ndarray]:
     return {k: np.array(v) for k, v in said.items()}
 
 
-def by_kind(right: np.ndarray, kind: np.ndarray, weight: np.ndarray) -> float:
-    """Average over the four kinds of case, so that common kinds do not dominate."""
-    shares = [np.average(right[kind == k], weights=weight[kind == k]) for k in SINGLE
-              if weight[kind == k].sum() > 0]
-    return float(np.mean(shares))
+def balanced(right: np.ndarray, kind: np.ndarray, weight: np.ndarray) -> float:
+    """Average over SETUP, LUCK and CLAIM, with each kind of setup problem counting equally."""
+    share = {k: np.average(right[kind == k], weights=weight[kind == k])
+             for k in (*HONEST, "claim") if weight[kind == k].sum() > 0}
+    setup = [share[k] for k in SETUP if k in share]
+    return float(np.mean([np.mean(setup), *(share[k] for k in ("luck", "claim") if k in share)]))
 
 
 def cluster_ci(stat, codebase: np.ndarray, draws: int = 4000, seed: int = 0) -> list[float]:
@@ -59,11 +61,11 @@ def grade(rows: list[dict], train: list[dict]) -> dict:
     said = calls(rows, train)
     kind, truth = np.array([r["kind"] for r in rows]), np.array([call_of(r) for r in rows])
     cb = np.array([r["codebase"] for r in rows])
-    single, honest = np.isin(kind, SINGLE), np.isin(kind, ("bug", "data", "luck"))
+    honest = np.isin(kind, HONEST)
     out = {"cases": {k: int((kind == k).sum()) for k in np.unique(kind)},
            "codebases": len(set(cb)), "methods": {}}
     accuse = lambda v, w: np.average(v[honest] == "CLAIM", weights=w[honest])  # noqa: E731
-    score = lambda v, w: by_kind((v == truth)[single], kind[single], w[single])  # noqa: E731
+    score = lambda v, w: balanced(v == truth, kind, w)  # noqa: E731
     one = np.ones(len(rows))
     for m, v in said.items():
         out["methods"][m] = {

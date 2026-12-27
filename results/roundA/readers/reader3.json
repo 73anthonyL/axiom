@@ -1,0 +1,78 @@
+{
+  "p01": [
+    {
+      "file": "objective.py",
+      "old": "        grad = self.F.T @ P",
+      "new": "        grad = self.F.T @ P / len(self.y)",
+      "why": "PAPER.md minimises the mean cross-entropy over the training rows, but the gradient is that of the sum, so it does not match the returned value or the scale of the penalty and L-BFGS fails to reach the stated minimum.",
+      "confidence": 98
+    }
+  ],
+  "p02": [],
+  "p03": [
+    {
+      "file": "trainer.py",
+      "old": "            optimiser.step(schedule(len(history)))",
+      "new": "            optimiser.step(schedule(step))",
+      "why": "PAPER.md sets the learning rate per update step (warm-up over 10% of all updates, then cosine to zero), but the schedule is given the epoch index, so the rate stays in or near the warm-up and never decays.",
+      "confidence": 98
+    }
+  ],
+  "p04": [],
+  "p05": [
+    {
+      "file": "pipeline.py",
+      "old": "fit_path(net, parts[\"fit\"], parts[\"test\"], penalties,",
+      "new": "fit_path(net, parts[\"fit\"], parts[\"val\"], penalties,",
+      "why": "PAPER.md selects the epoch, penalty and path by validation accuracy and says the test rows play no part in selection, but the test rows are passed as the monitored set.",
+      "confidence": 99
+    }
+  ],
+  "p06": [],
+  "p07": [
+    {
+      "file": "train.py",
+      "old": "def blend(A, lam, rng):\n    \"\"\"Convex combination of every row of A with its partner row.\"\"\"\n    partner = rng.permutation(len(A))\n    return lam * A + (1.0 - lam) * A[partner]\n\n\ndef mixup(X, Y, rng):\n    \"\"\"Blend every row of the batch, and its target, with a random partner.\"\"\"\n    lam = rng.beta(MIXUP, MIXUP, size=(len(X), 1)).astype(np.float32)\n    return blend(X, lam, rng), blend(Y, lam, rng)",
+      "new": "def blend(A, lam, partner):\n    \"\"\"Convex combination of every row of A with its partner row.\"\"\"\n    return lam * A + (1.0 - lam) * A[partner]\n\n\ndef mixup(X, Y, rng):\n    \"\"\"Blend every row of the batch, and its target, with a random partner.\"\"\"\n    lam = rng.beta(MIXUP, MIXUP, size=(len(X), 1)).astype(np.float32)\n    partner = rng.permutation(len(X))\n    return blend(X, lam, partner), blend(Y, lam, partner)",
+      "why": "PAPER.md blends the input and the target of a row with those of the same partner row, but blend draws a new permutation on each call, so inputs and targets are mixed with different partners.",
+      "confidence": 98
+    }
+  ],
+  "p08": [
+    {
+      "file": "features.py",
+      "old": "        self.W = rng.normal(0.0, 1.0 / sigma ** 2, size=(n_inputs, n_features))",
+      "new": "        self.W = rng.normal(0.0, 1.0 / sigma, size=(n_inputs, n_features))",
+      "why": "PAPER.md draws the entries of W with standard deviation 1 / sigma, but the code passes the variance 1 / sigma^2 as the standard deviation, which gives a kernel of the wrong bandwidth.",
+      "confidence": 98
+    }
+  ],
+  "p09": [
+    {
+      "file": "mixture.py",
+      "old": "            cov = self.prior_cov\n",
+      "new": "            cov = self.prior_cov.copy()\n",
+      "why": "PAPER.md computes P once and uses the same prior target for every component of every class, but the in-place updates of cov overwrite the shared matrix, so each component's covariance leaks into all later ones.",
+      "confidence": 99
+    }
+  ],
+  "p10": [
+    {
+      "file": "pipeline.py",
+      "old": "    Htr, Hte = encoder.represent(Xtr), encoder.represent(Xte)",
+      "new": "    encoder.eval()\n    Htr, Hte = encoder.represent(Xtr), encoder.represent(Xte)",
+      "why": "PAPER.md encodes the training and test rows uncorrupted, but the encoder is still in training mode after pre-training, so represent randomly corrupts 30% of the entries.",
+      "confidence": 98
+    }
+  ],
+  "p11": [
+    {
+      "file": "stacking.py",
+      "old": "        F = np.hstack([m.predict_proba(X) for m in self.members])",
+      "new": "        F = np.hstack([to_features(m.predict_proba(X)) for m in self.members])",
+      "why": "PAPER.md passes the learners' log-probabilities (clipped at 1e-4) on a test row to the combiner, but predict passes raw probabilities to a combiner fitted on log-probabilities.",
+      "confidence": 99
+    }
+  ],
+  "p12": []
+}

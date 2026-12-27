@@ -1,9 +1,9 @@
 """Run a round: codebases written to bugs/kit/BRIEF.md, readers who never saw the notes, and cases
-of six kinds with known causes.
+of several kinds with known causes.
 
     pack ROUND OUT KEY.json              one folder of neutrally named codebases per reader
-    cases ROUND OUT.jsonl                build cases and buy every baseline's runs
-    judge ROUND CASES KEY ANSWERS OUT    apply readers' repairs, rerun, and give verdicts
+    cases ROUND OUT.jsonl                build cases and buy every rival's runs
+    judge ROUND CASES KEY ANSWERS OUT    diagnose every case with the readers' answers
 
 Each reader sees one version of each codebase, so versions can never be compared with each other.
 """
@@ -17,7 +17,7 @@ import random
 import shutil
 import sys
 import tempfile
-from concurrent.futures import ProcessPoolExecutor
+from concurrent.futures import ProcessPoolExecutor, ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
@@ -27,15 +27,17 @@ from .audit import audit
 from .cases import case_seed, extra_bugs, tolerance
 from .checks import ACTIONS, MAX_REPS, run_check
 from .pipeline import DATASETS, FINAL_DATASETS, load_task
-from .triage import RERUNS, agrees, decide, repair
+from .triage import RERUNS, triage
 
-VERSIONS = ("sound", "bug_a", "bug_b")
+VERSIONS = ("sound", "bug_a", "bug_b", "gap")  # gap: PAPER_gap.md leaves one setting out
 KINDS = {  # kind -> (versions of the code, is the claim false, is the data damaged, truth)
     "bug": (("bug_a", "bug_b"), False, False, "BUG"),
     "luck": (("sound",), False, False, "LUCK"),
     "claim": (("sound",), True, False, "CLAIM"),
     "bug_and_claim": (("bug_a", "bug_b"), True, False, "CLAIM"),
     "data": (("sound",), False, True, "DATA"),
+    "gap": (("gap",), False, False, "UNSTATED"),
+    "gap_and_claim": (("gap",), True, False, "CLAIM"),
 }
 CLAIM_SEEDS, POOL, WORKERS = 5, 40, 5
 EFFECT_SEEDS = range(500, 510)  # used only to decide whether a planted fault matters
@@ -54,7 +56,8 @@ def pack(root, out, key_file, seed: int) -> None:
         for i, cb in enumerate(order, 1):
             dest = Path(out) / f"reader{r + 1}" / f"p{i:02d}"
             dest.mkdir(parents=True)
-            shutil.copyfile(cb / "PAPER.md", dest / "PAPER.md")
+            paper = "PAPER_gap.md" if shown[cb] == "gap" else "PAPER.md"
+            shutil.copyfile(cb / paper, dest / "PAPER.md")
             for f in sorted((cb / shown[cb]).glob("*.py")):
                 shutil.copyfile(f, dest / f.name)
             key[f"reader{r + 1}/p{i:02d}"] = [cb.name, shown[cb]]
@@ -159,42 +162,28 @@ def build(root, out, datasets, per_codebase, faults_file, master) -> None:
     print(f"{len(usable(rows))} cases -> {out}; dropped: {lucky} never missed, {weak} weak faults")
 
 
-def repaired_runs(job) -> dict:
-    """Rerun one case with a reader's repairs applied, on the same files and seeds."""
-    root, row, findings, faults_file = job
-    files = damaged(row["dataset"], row["fault"], faults_file, row["fault_seed"])
-    with tempfile.TemporaryDirectory() as tmp:
-        rejected = repair(Path(root) / row["codebase"] / row["version"], findings, f"{tmp}/fixed")
-        try:
-            pipe = load_pipeline(f"{tmp}/fixed")
-            runs = [pipe(*files, s) for s in row["rerun_seeds"]]
-            return {"runs": runs, "rejected": len(rejected)}
-        except Exception as e:  # a reader's repair may break the code in any way
-            return {"runs": None, "rejected": len(rejected), "error": repr(e)[:200]}
-
-
 def judge(root, cases, key_file, answers, out, faults_file) -> None:
-    """`answers` is a folder with reader1.json ... mapping folder names to findings."""
-    key = json.loads(Path(key_file).read_text())
-    said = {}
+    """`answers` is a folder with reader1.json ... mapping folder names to readings."""
+    key, said = json.loads(Path(key_file).read_text()), {}
     for r in sorted({k.split("/")[0] for k in key}):
         given = json.loads((Path(answers) / f"{r}.json").read_text())
         for k, (cb, version) in key.items():
             if k.startswith(r + "/"):
                 said[cb, version] = given[k.split("/")[1]]
-    rows = [json.loads(x) for x in Path(cases).read_text().splitlines()]
-    rows = usable(rows)
-    need = [r for r in rows if said[r["codebase"], r["version"]]]
-    redone = in_fresh_processes(
-        repaired_runs, [(root, r, said[r["codebase"], r["version"]], faults_file) for r in need])
-    fixed = {r["id"]: x for r, x in zip(need, redone)}
-    for r in rows:
-        noise = (r["claim"], r["claim_sd"], CLAIM_SEEDS)
-        r["findings"] = len(said[r["codebase"], r["version"]])
-        r["repair"] = fixed.get(r["id"])
-        ran = r["repair"] and r["repair"]["runs"]
-        r["verdict"] = decide(agrees(r["results"]["RERUN"], *noise),
-                              agrees(ran, *noise) if ran else None, r["data_failed"])
+    rows = usable([json.loads(x) for x in Path(cases).read_text().splitlines()])
+
+    def one(row):
+        reading = said[row["codebase"], row["version"]]
+        with tempfile.TemporaryDirectory() as tmp:
+            files = damaged(row["dataset"], row["fault"], faults_file, row["fault_seed"])
+            np.savez(f"{tmp}/data.npz", **dict(zip(("Xtr", "ytr", "Xte", "yte"), files)))
+            found = triage(Path(root) / row["codebase"] / row["version"], f"{tmp}/data.npz",
+                           row["claim"], row["claim_sd"], CLAIM_SEEDS, None, reading,
+                           row["rerun_seeds"], row["results"]["RERUN"], row["data_failed"])
+        return row | {"reading": reading, "diagnosis": found, "verdict": found["verdict"]}
+
+    with ThreadPoolExecutor(WORKERS) as ex:  # each run is its own process
+        rows = list(ex.map(one, rows))
     Path(out).write_text("".join(json.dumps(r) + "\n" for r in rows))
     print(f"{len(rows)} verdicts -> {out}")
 

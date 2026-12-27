@@ -4,7 +4,7 @@ import numpy as np
 import pytest
 
 from axiom import exam
-from axiom.grade import by_kind, grade, load
+from axiom.grade import balanced, grade, load
 from axiom.triage import repair
 
 PIPE = """import numpy as np
@@ -22,7 +22,7 @@ PREP = """def scale(a, b):
     m, s = a.mean(0), a.std(0) + 1e-9
     return (a - m) / s, (b - m) / s
 """
-BUGS = {"bug_a": ("[:500]", "[:40]"), "bug_b": ("(5)", "(150)")}
+BUGS = {"bug_a": ("[:500]", "[:40]"), "bug_b": ("(5)", "(150)"), "gap": ("(5)", "(90)")}
 
 
 @pytest.fixture(scope="module")
@@ -34,7 +34,7 @@ def round_dir(tmp_path_factory):
         (root / "knn" / v / "pipeline.py").write_text(PIPE.replace(old, new) if old else PIPE)
         (root / "knn" / v / "prep.py").write_text(PREP)
     (root / "knn" / "PAPER.md").write_text("5 nearest neighbours on 500 rows.")
-    (root / "knn" / "NOTES.json").write_text("{}")
+    (root / "knn" / "PAPER_gap.md").write_text("Nearest neighbours on 500 rows.")
     return root
 
 
@@ -54,22 +54,28 @@ def test_a_perfect_reader_gets_every_kind_right(round_dir, tmp_path, monkeypatch
     exam.pack(round_dir, tmp_path / "pack", tmp_path / "key", 0)
     for folder, (_, v) in json.loads((tmp_path / "key").read_text()).items():
         reader, name = folder.split("/")
-        fix = [{"file": "pipeline.py", "old": BUGS[v][1], "new": BUGS[v][0]}] if v in BUGS else []
-        (tmp_path / f"{reader}.json").write_text(json.dumps({name: fix}))
+        at = {"file": "pipeline.py", "old": BUGS[v][1]} if v in BUGS else {}
+        says = {"mistakes": [], "open_choices": []}
+        if v == "gap":
+            says["open_choices"] = [at | {"setting": "neighbours", "values": ["(1)", "(5)", "(9)"]}]
+        elif at:
+            says["mistakes"] = [at | {"new": BUGS[v][0]}]
+        (tmp_path / f"{reader}.json").write_text(json.dumps({name: says}))
     exam.judge(round_dir, tmp_path / "cases", tmp_path / "key", tmp_path, tmp_path / "out", faults)
     rows = load(tmp_path / "out")
     assert {r["kind"] for r in rows} == set(exam.KINDS)
-    assert [r["verdict"] for r in rows] == [r["truth"] for r in rows]
+    said = {r["kind"]: (r["verdict"], r["truth"]) for r in rows if r["kind"] != "gap_and_claim"}
+    assert all(v == t for v, t in said.values()), said
     elsewhere = [r | {"codebase": "other", "dataset": "other"} for r in rows]
     result = grade(rows, elsewhere * 3)
     assert result["methods"]["triage"]["right"] == 1.0
     assert result["methods"]["triage"]["true_claims_accused"] == 0.0
 
 
-def test_score_gives_each_kind_equal_say():
-    kind = np.array(["bug"] * 9 + ["luck"])
-    right = np.array([True] * 9 + [False])
-    assert by_kind(right, kind, np.ones(10)) == 0.5
+def test_always_blaming_the_setup_earns_a_third():
+    kind = np.array(["bug"] * 9 + ["data", "gap", "luck", "claim"])
+    right = np.isin(kind, ("bug", "data", "gap"))
+    assert balanced(right, kind, np.ones(13)) == pytest.approx(1 / 3)
 
 
 def test_repair_leaves_the_original_alone(round_dir, tmp_path):

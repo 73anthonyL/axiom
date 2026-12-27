@@ -6,7 +6,7 @@ import numpy as np
 import pytest
 
 from axiom.pipeline import load_task
-from axiom.triage import agrees, decide, repair, run_folder, triage
+from axiom.triage import agrees, decide, reaches, repair, run_folder, triage
 
 GOOD = "    return float((KNeighborsClassifier(5).fit(a, ytr).predict(b) == yte).mean())\n"
 BAD = "    return float((KNeighborsClassifier(5).fit(a[:60], ytr[:60]).predict(b) == yte).mean())\n"
@@ -39,10 +39,10 @@ def made(tmp_path_factory):
     return root, run_folder(root / "good", root / "data.npz", [0])[0], (len(ytr), len(yte))
 
 
-def diagnose(made, code, findings=(), claim_shift=0.0, data="data.npz"):
+def diagnose(made, code, mistakes=(), claim_shift=0.0, data="data.npz", choices=()):
     root, honest, sizes = made
-    return triage(root / code, root / data, honest + claim_shift, 0.004, 5, sizes, list(findings),
-                  range(2))["verdict"]
+    return triage(root / code, root / data, honest + claim_shift, 0.004, 5, sizes,
+                  {"mistakes": list(mistakes), "open_choices": list(choices)}, range(2))["verdict"]
 
 
 def test_the_four_verdicts(made):
@@ -50,6 +50,14 @@ def test_the_four_verdicts(made):
     assert diagnose(made, "bad", FIX) == "BUG"
     assert diagnose(made, "good", claim_shift=0.05) == "CLAIM"
     assert diagnose(made, "good", data="stale.npz") == "DATA"
+
+
+def test_an_unstated_setting_excuses_the_paper_only_if_it_can_reach_the_claim(made):
+    rows = [{"file": "pipeline.py", "old": "a[:60], ytr[:60]", "setting": "rows used",
+             "values": ["a[:200], ytr[:200]", "a, ytr"]}]
+    assert diagnose(made, "bad", choices=rows) == "UNSTATED"
+    assert diagnose(made, "bad", choices=rows, claim_shift=0.05) == "CLAIM"
+    assert reaches([0.8, 0.9], 0.85, 0.004, 5, 4) and not reaches([0.8, 0.9], 0.95, 0.004, 5, 4)
 
 
 def test_a_repair_that_does_not_close_the_gap_is_no_excuse(made):
@@ -81,15 +89,16 @@ def test_decide_never_accuses_when_something_else_explains_the_miss():
     for as_found in (True, False):
         for repaired in (True, False, None):
             for failed in ([], ["LABELS"]):
-                if as_found or repaired or failed:
-                    assert decide(as_found, repaired, failed) != "CLAIM"
+                for open_ in (True, False):
+                    accused = decide(as_found, repaired, failed, open_) == "CLAIM"
+                    assert accused == (not (as_found or repaired or failed or open_))
 
 
 def test_command_line(made, tmp_path):
     root, honest, _ = made
-    (tmp_path / "f.json").write_text(json.dumps(FIX))
+    (tmp_path / "f.json").write_text(json.dumps({"mistakes": FIX}))
     args = ["--code", root / "bad", "--data", root / "data.npz", "--claim", honest,
-            "--findings", tmp_path / "f.json"]
+            "--reading", tmp_path / "f.json"]
     out = subprocess.run([sys.executable, "-m", "axiom.triage", *map(str, args)],
                          capture_output=True, text=True, check=True)
     assert json.loads(out.stdout)["verdict"] == "BUG"

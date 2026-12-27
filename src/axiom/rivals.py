@@ -11,14 +11,14 @@ from sklearn.ensemble import ExtraTreesClassifier
 
 from .checks import ACTIONS, feature
 
-CALLS = ("OURS", "LUCK", "CLAIM")  # OURS: a bug or a damaged file, so the paper is not to blame
+CALLS = ("SETUP", "LUCK", "CLAIM")  # SETUP: a bug, a damaged file or an unstated setting
 
 
 def call_of(row) -> str:
     """The true answer, for rows from either generation of cases."""
     if "truth" in row:
-        return row["truth"] if row["truth"] in CALLS else "OURS"
-    return {"seed_luck": "LUCK", "false_claim": "CLAIM"}.get(row["cause"], "OURS")
+        return row["truth"] if row["truth"] in CALLS else "SETUP"
+    return {"seed_luck": "LUCK", "false_claim": "CLAIM"}.get(row["cause"], "SETUP")
 
 
 def measurements(row) -> list[float]:

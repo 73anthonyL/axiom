@@ -18,8 +18,15 @@ input to returned score. Judge each folder on its own.
 Rules: read only inside the listed folders. Do not run any code, do not use the web, and do not start
 other agents.
 
-Answer with one JSON object that maps each folder name to a list of findings, empty when the code is
-right. Each finding is an object:
+Real papers also leave things out. Separately from mistakes, list settings that PAPER.md does not
+state, when the code had to pick a value and another reasonable value could move the score by a
+percentage point or more. At most three, most influential first. Leave out anything PAPER.md states or
+clearly implies, and anything that hardly matters. Many papers have none.
+
+Answer with one JSON object that maps each folder name to an object with two lists, `mistakes` and
+`open_choices`. Either may be empty.
+
+Each entry of `mistakes` has:
 
 - `file`: file name inside the folder
 - `old`: the exact text to replace, copied from the file, occurring exactly once in it
@@ -28,3 +35,13 @@ right. Each finding is an object:
 - `confidence`: 50 to 100
 
 Applying every `new` in place of its `old` must leave working code that follows PAPER.md.
+
+Each entry of `open_choices` has:
+
+- `setting`: what PAPER.md fails to state
+- `file` and `old`: the exact text where the code picks a value, occurring exactly once in the file
+- `values`: two to four replacement texts for `old`, each of which leaves working code. Together they
+  should span the values the paper's authors could reasonably have used, on both sides of the one in
+  the code when that makes sense.
+
+The two lists must not overlap: an `old` text used in one may not contain or touch one in the other.

@@ -1,4 +1,10 @@
-"""Why did this reproduction miss: BUG, DATA, LUCK or CLAIM? Read, repair, audit, and run last.
+"""Why did this reproduction miss? Read, repair, audit the data, and run last.
+
+BUG       a mistake in the code, proven by a repair that restores the claimed score
+DATA      the data files are not two halves of a random split, or not the stated size
+UNSTATED  the paper leaves a setting open, and reasonable values of it reach the claimed score
+LUCK      reruns agree with the claim
+CLAIM     none of these: the reported number itself looks wrong
 
 A reader (a person or an LLM, see reader_prompt.md) proposes exact repairs. A repair is not taken
 on trust: it explains the miss only if the repaired code then agrees with the paper. The claim is
@@ -26,7 +32,8 @@ from axiom.audit import audit
 RERUNS = 8
 SDS = 3.0
 SD_FLOOR = 0.004  # below this, a reported spread from a few seeds is not believable
-VERDICTS = ("BUG", "DATA", "LUCK", "CLAIM")
+VERDICTS = ("BUG", "DATA", "UNSTATED", "LUCK", "CLAIM")
+MAX_CHOICES, MAX_VALUES, CHOICE_RUNS = 3, 4, 4
 WORKER = """
 import json, sys
 import numpy as np
@@ -69,30 +76,64 @@ def agrees(runs, claim: float, claim_sd: float, claim_seeds: int) -> bool:
     return bool(abs(np.mean(runs) - claim) <= SDS * noise)
 
 
-def decide(as_found: bool, repaired: bool | None, data_failed: list[str]) -> str:
-    """`as_found` and `repaired`: do 8 reruns agree with the claim? `repaired` is None if no fix."""
+def reaches(means: list[float], claim: float, claim_sd: float, claim_seeds: int, runs: int) -> bool:
+    """Does the claim lie in the range of scores that reasonable values of one setting produce?"""
+    margin = SDS * max(claim_sd, SD_FLOOR) * np.sqrt(1 / runs + 1 / claim_seeds)
+    return bool(min(means) - margin <= claim <= max(means) + margin)
+
+
+def decide(as_found: bool, repaired: bool | None, data_failed: list[str], open_: bool) -> str:
+    """Arguments: do the reruns agree with the claim, as found and once repaired (None if there was
+    nothing to repair); which data tests failed; can an unstated setting reach the claim?"""
     if as_found:
         return "LUCK"
     if repaired:
         return "BUG"
-    return "DATA" if data_failed else "CLAIM"
+    if data_failed:
+        return "DATA"
+    return "UNSTATED" if open_ else "CLAIM"
 
 
-def triage(folder, data_file, claim, claim_sd, claim_seeds, sizes, findings, seeds) -> dict:
-    d = np.load(data_file)
-    checked = audit(*(d[k] for k in ("Xtr", "ytr", "Xte", "yte")), sizes)
-    runs = run_folder(folder, data_file, seeds)
-    out = dict(runs=runs, data_failed=checked["failed"], repaired_runs=None, rejected=[])
-    ok, fixed = agrees(runs, claim, claim_sd, claim_seeds), None
-    if findings and not ok:
-        with tempfile.TemporaryDirectory() as tmp:
-            out["rejected"] = repair(folder, findings, Path(tmp) / "fixed")
+def triage(folder, data_file, claim, claim_sd, claim_seeds, sizes, reading, seeds,
+           runs=None, data_failed=None) -> dict:
+    """`reading` is one entry of the reader's answer. `runs` and `data_failed` may be passed in when
+    they are already known."""
+    noise = (claim, claim_sd, claim_seeds)
+    seeds = list(seeds)
+    if data_failed is None:
+        d = np.load(data_file)
+        data_failed = audit(*(d[k] for k in ("Xtr", "ytr", "Xte", "yte")), sizes)["failed"]
+    runs = runs or run_folder(folder, data_file, seeds)
+    out = dict(runs=runs, data_failed=data_failed, repaired_runs=None, not_applied=[], errors=[],
+               open_choices=[], extra_runs=0)
+    ok, fixed, can_reach = agrees(runs, *noise), None, False
+    with tempfile.TemporaryDirectory() as tmp:
+        base, base_runs = Path(folder), runs
+
+        def attempt(source, changes, name, some):
+            out["not_applied"] += repair(source, changes, Path(tmp) / name)
             try:
-                out["repaired_runs"] = run_folder(Path(tmp) / "fixed", data_file, seeds)
-                fixed = agrees(out["repaired_runs"], claim, claim_sd, claim_seeds)
+                got = run_folder(Path(tmp) / name, data_file, some)
+                out["extra_runs"] += len(got)
+                return got
             except RuntimeError as e:
-                out["repair_error"] = str(e)
-    return out | {"verdict": decide(ok, fixed, checked["failed"])}
+                out["errors"].append(str(e))
+
+        if reading.get("mistakes") and not ok:
+            out["repaired_runs"] = attempt(base, reading["mistakes"], "repaired", seeds)
+            if out["repaired_runs"]:
+                base, base_runs = Path(tmp) / "repaired", out["repaired_runs"]
+                fixed = agrees(base_runs, *noise)
+        if not (ok or fixed or data_failed):
+            for i, c in enumerate(reading.get("open_choices", [])[:MAX_CHOICES]):
+                few, means = seeds[:CHOICE_RUNS], [float(np.mean(base_runs))]
+                for j, new in enumerate(c["values"][:MAX_VALUES]):
+                    got = attempt(base, [c | {"new": new}], f"choice{i}-{j}", few)
+                    means += [float(np.mean(got))] if got else []
+                hit = reaches(means, *noise, runs=len(few))
+                out["open_choices"].append(dict(setting=c["setting"], means=means, reaches=hit))
+                can_reach |= hit
+    return out | {"verdict": decide(ok, fixed, data_failed, can_reach)}
 
 
 def main() -> None:
@@ -103,10 +144,10 @@ def main() -> None:
     ap.add_argument("--claim-sd", type=float, default=0.0)
     ap.add_argument("--claim-seeds", type=int, default=1)
     ap.add_argument("--sizes", type=int, nargs=2, help="training and test rows, from the paper")
-    ap.add_argument("--findings", help="JSON list of repairs, as described in reader_prompt.md")
+    ap.add_argument("--reading", help="JSON with mistakes and open_choices, see reader_prompt.md")
     a = ap.parse_args()
-    findings = json.loads(Path(a.findings).read_text()) if a.findings else []
-    print(json.dumps(triage(a.code, a.data, a.claim, a.claim_sd, a.claim_seeds, a.sizes, findings,
+    reading = json.loads(Path(a.reading).read_text()) if a.reading else {}
+    print(json.dumps(triage(a.code, a.data, a.claim, a.claim_sd, a.claim_seeds, a.sizes, reading,
                             range(RERUNS)), indent=1))
 
 

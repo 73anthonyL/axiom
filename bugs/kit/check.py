@@ -35,7 +35,8 @@ def main():
     for cb in sorted(p.parent for p in root.glob("*/PAPER.md")):
         notes = json.loads((cb / "NOTES.json").read_text())
         res = {}
-        for v in ("sound", "bug_a", "bug_b"):
+        versions = [v for v in ("sound", "bug_a", "bug_b", "gap") if (cb / v).is_dir()]
+        for v in versions:
             with ProcessPoolExecutor(1) as ex:
                 res[v] = ex.submit(scores, cb / v).result()
             lines = sum(len(p.read_text().splitlines()) for p in (cb / v).glob("*.py"))
@@ -43,7 +44,7 @@ def main():
                   f"slowest {res[v][1]:.2f}s per run, repeatable {res[v][2]}")
         means = {d: round(float(np.mean(x)), 3) for d, x in res["sound"][0].items()}
         print("   sound accuracy", means)
-        for v in ("bug_a", "bug_b"):
+        for v in versions[1:]:
             moved, shown = 0, {}
             for d, clean in res["sound"][0].items():
                 gap = float(np.mean(res[v][0][d]) - np.mean(clean))

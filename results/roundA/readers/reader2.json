@@ -1,0 +1,78 @@
+{
+  "p01": [
+    {
+      "file": "solver.py",
+      "old": "    return np.argmax(Z @ W, axis=1)",
+      "new": "    return np.argmax(Z @ W + bias, axis=1)",
+      "why": "PAPER.md (Classifier) says the predicted class has the largest fitted value including the intercept, but decide() ignores the bias it is given.",
+      "confidence": 99
+    }
+  ],
+  "p02": [
+    {
+      "file": "tree.py",
+      "old": "            go_left = codes[rows, self.feature[node]] < self.bin[node]",
+      "new": "            go_left = codes[rows, self.feature[node]] <= self.bin[node]",
+      "why": "PAPER.md (Base learner) sends rows with code at most b to the left, as fit() does, but predict() sends rows with code equal to b to the right.",
+      "confidence": 99
+    }
+  ],
+  "p03": [
+    {
+      "file": "tree.py",
+      "old": "            right = codes[moving, f] >= self.cut[here]",
+      "new": "            right = codes[moving, f] > self.cut[here]",
+      "why": "PAPER.md (Trees, Prediction) sends rows whose code is at most the cut to the left child, as fit() does, but predict_share() sends rows equal to the cut to the right.",
+      "confidence": 99
+    }
+  ],
+  "p04": [
+    {
+      "file": "train.py",
+      "old": "        opt.step()",
+      "new": "        opt.step()\n    model.training = False",
+      "why": "PAPER.md (Regularisation) applies dropout during training only, but the training flag is never switched off, so test predictions are made with random dropout.",
+      "confidence": 98
+    }
+  ],
+  "p05": [],
+  "p06": [
+    {
+      "file": "optim.py",
+      "old": "                p.value *= 1.0 - self.weight_decay",
+      "new": "                p.value *= 1.0 - lr * self.weight_decay",
+      "why": "PAPER.md (Optimiser) multiplies the linear weights by (1 - 0.02 lr) at each update, but the code leaves out the learning rate and shrinks them by 2% every step.",
+      "confidence": 99
+    }
+  ],
+  "p07": [
+    {
+      "file": "prepare.py",
+      "old": "        std = X.var(axis=0)",
+      "new": "        std = X.std(axis=0)",
+      "why": "PAPER.md (Preprocessing) scales columns to unit standard deviation, but the code divides by the variance.",
+      "confidence": 99
+    }
+  ],
+  "p08": [],
+  "p09": [],
+  "p10": [],
+  "p11": [
+    {
+      "file": "layers.py",
+      "old": "        self.dW = self.X.T @ dS / len(dS)\n        self.db = dS.mean(axis=0)",
+      "new": "        self.dW = self.X.T @ dS\n        self.db = dS.sum(axis=0)",
+      "why": "PAPER.md (Objective) minimises mean cross-entropy + (0.001 / 2) * squared weights, but cross_entropy() already divides the gradient by the batch size and Linear.backward() divides by it again, so weight decay is up to 64 times too strong relative to the data term.",
+      "confidence": 96
+    }
+  ],
+  "p12": [
+    {
+      "file": "metric.py",
+      "old": "    W = (P - Q) * has_mate[:, None]",
+      "new": "    W = (P - Q) * has_mate[:, None]\n    W = W + W.T",
+      "why": "PAPER.md (Optimiser) requires the exact gradient, but X^T (diag(W 1) - W) X equals the sum over pairs only for the symmetrised W + W^T, and W = P - Q is not symmetric.",
+      "confidence": 96
+    }
+  ]
+}

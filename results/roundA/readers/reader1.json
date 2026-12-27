@@ -1,0 +1,78 @@
+{
+  "p01": [
+    {
+      "file": "contrastive.py",
+      "old": "positive = rows ^ 1",
+      "new": "positive = (rows + n) % m",
+      "why": "PAPER.md says the target is the other view of the same row; pretrain stacks the views as concatenate([xb, xb]), so the partner of row i is i + n (mod 2n), whereas rows ^ 1 pairs neighbouring, unrelated rows.",
+      "confidence": 99
+    }
+  ],
+  "p02": [
+    {
+      "file": "path.py",
+      "old": "best_params = dict(net.params)",
+      "new": "best_params = {k: v.copy() for k, v in net.params.items()}",
+      "why": "PAPER.md says the weights of the epoch with the highest validation accuracy are kept; dict() copies only references and the optimiser and proximal step update the arrays in place, so the weights from the end of the path are returned instead.",
+      "confidence": 99
+    }
+  ],
+  "p03": [],
+  "p04": [],
+  "p05": [
+    {
+      "file": "boost.py",
+      "old": "w = np.exp(alpha * wrong)",
+      "new": "w = w * np.exp(alpha * wrong)",
+      "why": "PAPER.md says the current weight of every misclassified row is multiplied by exp(alpha); the code discards the current weights and restarts from uniform ones each round, so weights never accumulate.",
+      "confidence": 99
+    }
+  ],
+  "p06": [
+    {
+      "file": "model.py",
+      "old": "return np.argmax(self.forward(X), axis=1)",
+      "new": "return np.argmax(self.forward(X, training=False), axis=1)",
+      "why": "PAPER.md says dropout is a training-time regulariser only and predictions use the full network deterministically; forward defaults to training=True, so test predictions are made with dropout active.",
+      "confidence": 99
+    }
+  ],
+  "p07": [
+    {
+      "file": "forest.py",
+      "old": "        for _ in range(N_TREES):\n            rng = np.random.default_rng(self.seed)\n",
+      "new": "        rng = np.random.default_rng(self.seed)\n        for _ in range(N_TREES):\n",
+      "why": "PAPER.md says bootstrap samples, columns and cuts are drawn independently for every tree; re-creating the generator from the same seed inside the loop makes all 64 trees identical.",
+      "confidence": 99
+    }
+  ],
+  "p08": [],
+  "p09": [],
+  "p10": [
+    {
+      "file": "tree.py",
+      "old": "        cost = (1.0 - (left ** 2).sum(axis=2) / n_left ** 2\n                + 1.0 - (right ** 2).sum(axis=2) / n_right ** 2)",
+      "new": "        cost = (n_left - (left ** 2).sum(axis=2) / n_left\n                + n_right - (right ** 2).sum(axis=2) / n_right)",
+      "why": "PAPER.md says the split minimises the Gini impurity of the two children, each weighted by its number of rows; the code adds the two impurities without the row weights.",
+      "confidence": 98
+    }
+  ],
+  "p11": [
+    {
+      "file": "kernel.py",
+      "old": "self.whiten = vecs[keep].T / np.sqrt(vals[keep])",
+      "new": "self.whiten = vecs[:, keep] / np.sqrt(vals[keep])",
+      "why": "PAPER.md defines phi(x) = S^(-1/2) U^T k(L, x) with the eigenvectors of small eigenvalues dropped; eigh returns eigenvectors in columns, but the code selects rows of U and transposes, so the features do not reproduce the Nystrom kernel.",
+      "confidence": 99
+    }
+  ],
+  "p12": [
+    {
+      "file": "neighbours.py",
+      "old": "        idx, dist = nearest(block, k + 1)\n        idx, dist = idx[:, 1:], dist[:, 1:]  # leave out the point itself\n",
+      "new": "        idx, dist = nearest(block, k)\n",
+      "why": "PAPER.md says a test point is assigned by a vote of its k nearest training points; test points are not in the reference set, so dropping the first neighbour discards the truly nearest training point.",
+      "confidence": 99
+    }
+  ]
+}
