@@ -41,7 +41,8 @@ def main():
             lines = sum(len(p.read_text().splitlines()) for p in (cb / v).glob("*.py"))
             print(f"{cb.name}/{v}: {lines} lines in {len(list((cb / v).glob('*.py')))} files, "
                   f"slowest {res[v][1]:.2f}s per run, repeatable {res[v][2]}")
-        print("   sound accuracy", {d: round(float(np.mean(x)), 3) for d, x in res["sound"][0].items()})
+        means = {d: round(float(np.mean(x)), 3) for d, x in res["sound"][0].items()}
+        print("   sound accuracy", means)
         for v in ("bug_a", "bug_b"):
             moved, shown = 0, {}
             for d, clean in res["sound"][0].items():
