@@ -728,6 +728,18 @@ def prompts(bench: Bench) -> list[Complaint]:
         out.append(Complaint(
             "tight limit", f"the prompt asks for reasoning, but the model may write only "
             f"{bench.limit} tokens", len(reasons), n, sure=False))
+    lost = [a for a in dict.fromkeys(a.strip() for _, a in drawn) if cut(a, bench.stops) != a]
+    if lost:
+        out.append(Complaint(
+            "stop", "a stop string cuts the answers of the examples off", len(lost),
+            len({a for _, a in drawn}),
+            example=f"{short(lost[0], 100)} ends after {short(cut(lost[0], bench.stops)[-60:])}"))
+    breaks = sorted((s for s in bench.stops if s in ("\n", "\n\n")), key=len)
+    if breaks and len(reasons) > n / 2 and not lost:
+        out.append(Complaint(
+            "stop", "the prompt asks for reasoning, but the reply ends at the first "
+            + ("line break" if breaks[0].count("\n") == 1 else "empty line"), len(reasons), n,
+            sure=False, example=f"stops {bench.stops}"))
     if bench.limit:
         for whose, texts, share, sure in (
                 ("right answers", [min(q.right, key=len) for q in qs if q.right], MANY, True),

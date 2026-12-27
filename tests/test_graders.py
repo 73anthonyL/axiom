@@ -94,6 +94,23 @@ def test_an_answer_lost_to_a_stop_string_is_fine_if_another_one_gets_through():
     assert [(c.check, c.hit) for c in found.complaints if c.sure] == [("stop", 1)]
 
 
+@pytest.mark.parametrize("stops,ends", [(["\n"], "line break"), (["Q:", "\n\n"], "empty line"),
+                                        (["Q:"], ""), ([], "")])
+def test_reasoning_must_not_end_at_a_line_break(stops, ends):
+    questions = [Question(f"Question {i}? Think step by step.", [a]) for i, a in enumerate(NUMBERS)]
+    found = [c.says for c in inspect(bench(questions=questions, stops=stops)).complaints
+             if c.check == "stop"]
+    assert [says.endswith(ends) for says in found] == [True] * bool(ends)
+
+
+def test_examples_must_not_contain_a_stop_string():
+    drawn = [("1 + 1?", "Quite easy, so 2"), ("2 + 2?", "It is 4")]
+    found = [c for c in inspect(bench(stops=["Q"], examples=drawn)).complaints
+             if c.check == "stop"]
+    assert [(c.check, c.hit, c.of) for c in found] == [("stop", 1, 2)]
+    assert "stop" not in checks(bench(stops=["\n"], examples=[("1 + 1?", " 2\n")]))
+
+
 def test_a_second_right_answer_must_count():
     questions = [Question(f"Number {i}?", [a], [a, "word " + a]) for i, a in enumerate(NUMBERS)]
     assert checks(bench(questions=questions, grade=exact(NUMBERS))) == ["also right"]
