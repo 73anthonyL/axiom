@@ -1,4 +1,4 @@
-"""The second exam program by program, and with whole projects resampled instead of programs.
+"""An exam program by program, and with whole projects resampled instead of programs.
 
     report.py JUDGED.jsonl OUT.json --train CASES.jsonl ... [--without PROGRAM ...]
 
@@ -11,7 +11,9 @@ from pathlib import Path
 
 from axiom.grade import grade, load
 
-SOURCES = json.loads(Path(__file__).with_name("cases.json").read_text())
+SOURCES = {k: v for name in ("cases.json", "fresh.json")
+           if (f := Path(__file__).with_name(name)).exists()
+           for k, v in json.loads(f.read_text()).items()}
 
 
 def program(rows: list[dict]) -> dict:
