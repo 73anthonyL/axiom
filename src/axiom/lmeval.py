@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import copy
 import importlib.util
 import json
 import re
@@ -25,6 +26,7 @@ class Harness:
     def __init__(self):
         without_models()
         from lm_eval.tasks import TaskManager
+        read_templates_once()
         self.manager = TaskManager()
 
     def names(self) -> list[str]:
@@ -59,6 +61,30 @@ class Harness:
 # Totals that say nothing about a single question, such as F1 of one "no". There it counts whether
 # the choice is right.
 OVER_ALL = ("f1_score", "matthews_corrcoef")
+
+
+def read_templates_once() -> None:
+    """The harness parses a template again for every task that includes it, which takes half of the
+    time that it needs to start."""
+    try:
+        from lm_eval.tasks import _index, _yaml_loader
+        real = _yaml_loader.load_yaml
+    except (ImportError, AttributeError):  # another version
+        return
+    kept = {}
+
+    def load_yaml(path, *, resolve_func=True, recursive=True, _seen=None, **k):
+        if resolve_func or not _seen or k:
+            return real(path, resolve_func=resolve_func, recursive=recursive, _seen=_seen, **k)
+        if path not in kept:
+            before = set(_seen)
+            kept[path] = real(path, resolve_func=False, recursive=recursive, _seen=_seen), (
+                _seen - before)
+        elif kept[path][1] & _seen:
+            raise ValueError(f"Include cycle at {path}")
+        _seen |= kept[path][1]
+        return copy.deepcopy(kept[path][0])
+    _yaml_loader.load_yaml = _index.load_yaml = load_yaml
 
 
 def without_models() -> None:

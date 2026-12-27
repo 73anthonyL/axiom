@@ -116,6 +116,36 @@ def test_groups_and_tags_lead_to_a_task(tmp_path):
     assert lmeval.first_member(SimpleNamespace(task_index=new), "g") == "one"
 
 
+def test_a_template_is_read_once_and_not_shared(monkeypatch):
+    texts = {"a": {"include": "base"}, "b": {"include": "base"}, "base": {"metrics": ["acc"]},
+             "x": {"include": "y"}, "y": {"include": "x"}}
+    read = []
+
+    def load_yaml(path, *, resolve_func=True, recursive=True, _seen=None):
+        _seen = set() if _seen is None else _seen
+        if path in _seen:
+            raise ValueError("Include cycle")
+        _seen.add(path)
+        read.append(path)
+        own = texts[path]
+        return loader.load_yaml(own["include"], resolve_func=resolve_func, _seen=_seen) | {
+            "of": path} if "include" in own else json.loads(json.dumps(own))
+    loader, index = SimpleNamespace(load_yaml=load_yaml), SimpleNamespace(load_yaml=load_yaml)
+    monkeypatch.setitem(sys.modules, "lm_eval", SimpleNamespace())
+    monkeypatch.setitem(sys.modules, "lm_eval.tasks",
+                        SimpleNamespace(_index=index, _yaml_loader=loader))
+    lmeval.read_templates_once()
+    a, b = (index.load_yaml(n, resolve_func=False) for n in "ab")
+    assert read == ["a", "base", "b"]
+    a["metrics"].append("f1")
+    assert b == {"metrics": ["acc"], "of": "b"}
+    for n in "xyx":
+        with pytest.raises(ValueError, match="cycle"):
+            index.load_yaml(n, resolve_func=False)
+    index.load_yaml("a")  # with functions, nothing is remembered
+    assert read[-2:] == ["a", "base"]
+
+
 def test_a_busy_server_is_not_saved_as_a_missing_dataset(hub, tmp_path):
     hub(fail=429)
     assert "429" in rows.fetch(tmp_path, "some/data", "main", {"test"}, {"test"})
