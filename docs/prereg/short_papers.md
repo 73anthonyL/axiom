@@ -81,7 +81,8 @@ Run once, on 2026-12-26 and on a Mac. `src/` is unchanged since the first exam. 
 | Broken code named exactly (`BUG`) | 36 of 42 | 40 of 42 |
 | Both wrong: false claim recognised | 60 of 69 | 69 of 69 |
 
-With whole projects resampled the lead is +18.9 (9.7 to 28.4).
+With whole projects resampled the lead is +18.9 (9.7 to 28.4). On Linux the trained rival scores 1.6 points
+more, so there the lead is +17.3 (10.1 to 24.9).
 
 ## What a short paper costs
 
