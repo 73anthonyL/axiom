@@ -42,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
-      - uses: 73anthonyL/axiom@v0.5.0
+      - uses: 73anthonyL/axiom@v0.5.1
         with: {framework: lm-eval}
 ```
 

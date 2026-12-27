@@ -146,6 +146,19 @@ def test_a_template_is_read_once_and_not_shared(monkeypatch):
     assert read[-2:] == ["a", "base"]
 
 
+def test_a_prompt_template_is_compiled_once(monkeypatch):
+    compiled = []
+    env = SimpleNamespace(from_string=lambda text: compiled.append(text) or text.upper())
+    utils = SimpleNamespace(env=env)
+    monkeypatch.setitem(sys.modules, "lm_eval", SimpleNamespace(utils=utils))
+    monkeypatch.setitem(sys.modules, "lm_eval.utils", utils)
+    lmeval.compile_prompts_once()
+    assert [env.from_string(t) for t in ("a", "b", "a")] == ["A", "B", "A"]
+    assert compiled == ["a", "b"]
+    del utils.env  # another version of the harness
+    lmeval.compile_prompts_once()
+
+
 def test_a_busy_server_is_not_saved_as_a_missing_dataset(hub, tmp_path):
     hub(fail=429)
     assert "429" in rows.fetch(tmp_path, "some/data", "main", {"test"}, {"test"})

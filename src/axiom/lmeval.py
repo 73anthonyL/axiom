@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import copy
+import functools
 import importlib.util
 import json
 import re
@@ -27,6 +28,7 @@ class Harness:
         without_models()
         from lm_eval.tasks import TaskManager
         read_templates_once()
+        compile_prompts_once()
         self.manager = TaskManager()
 
     def names(self) -> list[str]:
@@ -85,6 +87,13 @@ def read_templates_once() -> None:
         _seen |= kept[path][1]
         return copy.deepcopy(kept[path][0])
     _yaml_loader.load_yaml = _index.load_yaml = load_yaml
+
+
+def compile_prompts_once() -> None:
+    """The harness turns a prompt template into code again for every question and every reply."""
+    env = getattr(importlib.import_module("lm_eval.utils"), "env", None)
+    if hasattr(env, "from_string"):
+        env.from_string = functools.lru_cache(maxsize=1024)(env.from_string)
 
 
 def without_models() -> None:
