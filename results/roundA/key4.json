@@ -1,0 +1,194 @@
+{
+ "reader1/p01": [
+  "random_fourier_ridge",
+  "bug_a"
+ ],
+ "reader1/p02": [
+  "samme_trees",
+  "bug_b"
+ ],
+ "reader1/p03": [
+  "binned_random_cut_forest",
+  "bug_a"
+ ],
+ "reader1/p04": [
+  "latent_query_attention",
+  "bug_b"
+ ],
+ "reader1/p05": [
+  "stacked_small_learners",
+  "gap"
+ ],
+ "reader1/p06": [
+  "batchnorm_mlp_cosine",
+  "sound"
+ ],
+ "reader1/p07": [
+  "em_gaussian_mixture",
+  "gap"
+ ],
+ "reader1/p08": [
+  "corruption_contrast",
+  "bug_b"
+ ],
+ "reader1/p09": [
+  "group_lasso_path",
+  "bug_a"
+ ],
+ "reader1/p10": [
+  "nystrom_softmax_lbfgs",
+  "sound"
+ ],
+ "reader1/p11": [
+  "gated_feature_network",
+  "sound"
+ ],
+ "reader1/p12": [
+  "nca_neighbours",
+  "gap"
+ ],
+ "reader2/p01": [
+  "nystrom_softmax_lbfgs",
+  "bug_a"
+ ],
+ "reader2/p02": [
+  "nca_neighbours",
+  "sound"
+ ],
+ "reader2/p03": [
+  "batchnorm_mlp_cosine",
+  "bug_a"
+ ],
+ "reader2/p04": [
+  "samme_trees",
+  "gap"
+ ],
+ "reader2/p05": [
+  "group_lasso_path",
+  "bug_b"
+ ],
+ "reader2/p06": [
+  "binned_random_cut_forest",
+  "bug_b"
+ ],
+ "reader2/p07": [
+  "latent_query_attention",
+  "gap"
+ ],
+ "reader2/p08": [
+  "random_fourier_ridge",
+  "bug_b"
+ ],
+ "reader2/p09": [
+  "em_gaussian_mixture",
+  "sound"
+ ],
+ "reader2/p10": [
+  "corruption_contrast",
+  "gap"
+ ],
+ "reader2/p11": [
+  "stacked_small_learners",
+  "sound"
+ ],
+ "reader2/p12": [
+  "gated_feature_network",
+  "bug_a"
+ ],
+ "reader3/p01": [
+  "samme_trees",
+  "sound"
+ ],
+ "reader3/p02": [
+  "stacked_small_learners",
+  "bug_a"
+ ],
+ "reader3/p03": [
+  "nca_neighbours",
+  "bug_a"
+ ],
+ "reader3/p04": [
+  "batchnorm_mlp_cosine",
+  "bug_b"
+ ],
+ "reader3/p05": [
+  "latent_query_attention",
+  "sound"
+ ],
+ "reader3/p06": [
+  "corruption_contrast",
+  "sound"
+ ],
+ "reader3/p07": [
+  "group_lasso_path",
+  "gap"
+ ],
+ "reader3/p08": [
+  "gated_feature_network",
+  "bug_b"
+ ],
+ "reader3/p09": [
+  "em_gaussian_mixture",
+  "bug_a"
+ ],
+ "reader3/p10": [
+  "nystrom_softmax_lbfgs",
+  "bug_b"
+ ],
+ "reader3/p11": [
+  "random_fourier_ridge",
+  "gap"
+ ],
+ "reader3/p12": [
+  "binned_random_cut_forest",
+  "gap"
+ ],
+ "reader4/p01": [
+  "gated_feature_network",
+  "gap"
+ ],
+ "reader4/p02": [
+  "stacked_small_learners",
+  "bug_b"
+ ],
+ "reader4/p03": [
+  "nca_neighbours",
+  "bug_b"
+ ],
+ "reader4/p04": [
+  "latent_query_attention",
+  "bug_a"
+ ],
+ "reader4/p05": [
+  "group_lasso_path",
+  "sound"
+ ],
+ "reader4/p06": [
+  "random_fourier_ridge",
+  "sound"
+ ],
+ "reader4/p07": [
+  "binned_random_cut_forest",
+  "sound"
+ ],
+ "reader4/p08": [
+  "corruption_contrast",
+  "bug_a"
+ ],
+ "reader4/p09": [
+  "samme_trees",
+  "bug_a"
+ ],
+ "reader4/p10": [
+  "nystrom_softmax_lbfgs",
+  "gap"
+ ],
+ "reader4/p11": [
+  "batchnorm_mlp_cosine",
+  "gap"
+ ],
+ "reader4/p12": [
+  "em_gaussian_mixture",
+  "bug_b"
+ ]
+}

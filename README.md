@@ -1,16 +1,82 @@
 # axiom
 
-When a machine-learning reproduction misses its target, was it a bug, an unlucky seed, or a claim
-that was never true? This project plants known causes, then measures how often they can be
-identified and how few extra runs it takes.
+You rerun a paper's experiment and get a lower number. Is it your code, your data, something the
+paper forgot to say, bad luck, or is the paper wrong?
 
-Status: early, and the main idea did not hold up. The registered first test
-(`docs/prereg/day1_kill_test.md`) was inconclusive, and in later exploratory tests an LLM reading the
-code found more bugs than any method that runs it. Results and limits: `docs/DAY1_RESULTS.md`.
+axiom answers in that order, and only accuses the paper when nothing else explains the gap.
+
+| Step | What happens | Verdict if it explains the miss |
+|---|---|---|
+| Read | An LLM compares the code with the paper and proposes exact repairs | none yet |
+| Repair | Each repair is run. It counts only if it restores the claimed score | `BUG` |
+| Audit | The two data files are compared without running the pipeline | `DATA` |
+| Rerun | Eight seeds: does the claim fit the spread? | `LUCK` |
+| Try | Reasonable values of any setting the paper left out | `UNSTATED` |
+| | Nothing checked explains the miss. That is not proof that the number is false | `CLAIM` |
+
+## Result
+
+The rules, a prediction and fingerprints of the sealed test material were committed before the test
+was opened. Five LLM agents wrote it (12 codebases, 24 mistakes, eight kinds of data damage), and
+four others read the code. 285 cases, graded once.
+
+| Method | Right cause named | True claims called false |
+|---|---|---|
+| **axiom** | **93.6%** | **6.4%** |
+| Believe the reader, test nothing | 84.5% | 22.7% |
+| Trained classifier on 16 runs | 77.6% | 14.2% |
+| Rerun 8 times and compare | 65.7% | 68.1% |
+
+axiom beats the trained classifier by 15.9 points (95% interval 6.9 to 25.5). Always blaming the setup
+would score 33.3%. Registration, every number and the failures: [docs/prereg/final_exam.md](docs/prereg/final_exam.md).
+
+## Try it
 
 ```bash
 uv sync
-uv run python -m axiom.cases --out data/day1.jsonl --master 20261226 --per-cell 10
-uv run python -m axiom.evaluate --cases data/day1.jsonl --out results/day1
-uv run pytest
+uv run python examples/demo.py                   # broken code, honest paper
+uv run python examples/demo.py --inflate 0.08    # broken code, inflated paper
 ```
+
+```
+paper says         0.700
+code as found      0.519  (8 runs)
+reader's finding   training.py: ... the schedule is built in epochs and called with a step count ...
+code repaired      0.703  (8 runs)
+data audit         nothing wrong
+verdict            BUG
+```
+
+On your own code: give an LLM `src/axiom/reader_prompt.md`, the paper's method section and the code,
+save its answer, then run `python -m axiom.triage --help`. The code must expose
+`pipeline(Xtr, ytr, Xte, yte, seed) -> score`. **This runs the code you give it and is not a sandbox.**
+
+## What it cannot do
+
+- **See damage that both data files share.** That caused 8 of its 9 false accusations. It also caused
+  the one large miss I found in 150 real published scores: scikit-learn's loader kept a column that
+  the dataset's own record says to drop, and the published score was right
+  ([docs/REAL_CASES.md](docs/REAL_CASES.md)). Before believing `CLAIM`, compare your files with the source.
+- **Tell a false claim from a vague paper.** If a setting is missing and some value of it reaches the
+  number, the paper gets the benefit of the doubt.
+- **Show that it works on human mistakes or large models.** The test used LLM-written mistakes in 300
+  to 450 line programs on small tables, and LLMs may be good at finding what LLMs write.
+
+## What failed first
+
+The original idea was to pick the most informative rerun at each step. Its registered test was
+inconclusive (+2.4 points, interval -1.6 to +6.3), and reading the code beat it. That is why reading
+comes first here: [docs/DAY1_RESULTS.md](docs/DAY1_RESULTS.md).
+
+## Check the grading
+
+```bash
+uv run pytest
+uv run python -m axiom.grade results/roundF/judged.jsonl --out regrade.json --train \
+    results/cases/{day1,dev2,dev3,blind_dev,blind_round2,data_faults,roundA,roundA_first}.jsonl
+cmp regrade.json results/roundF/grade.json
+```
+
+`src/axiom/triage.py` is the method, `audit.py` the data check, `exam.py`, `rivals.py` and `grade.py`
+the test. `bugs/rounds/F` is the opened test material, `bugs/kit` the briefs its authors were given.
+Prior work: [docs/PRIOR_ART.md](docs/PRIOR_ART.md).

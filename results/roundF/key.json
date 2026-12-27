@@ -1,0 +1,194 @@
+{
+ "reader1/p01": [
+  "bayes_probit",
+  "bug_b"
+ ],
+ "reader1/p02": [
+  "evidence_tuned_gp_classifier",
+  "sound"
+ ],
+ "reader1/p03": [
+  "resnet_weight_average",
+  "sound"
+ ],
+ "reader1/p04": [
+  "soft_tree",
+  "bug_b"
+ ],
+ "reader1/p05": [
+  "snapshot_ensemble",
+  "bug_a"
+ ],
+ "reader1/p06": [
+  "ecoc_margin_ensemble",
+  "gap"
+ ],
+ "reader1/p07": [
+  "newton_histogram_boosting",
+  "bug_b"
+ ],
+ "reader1/p08": [
+  "matrix_lvq",
+  "bug_a"
+ ],
+ "reader1/p09": [
+  "additive_step_backfit",
+  "sound"
+ ],
+ "reader1/p10": [
+  "topk_mixture_of_experts",
+  "gap"
+ ],
+ "reader1/p11": [
+  "quantile_token_net",
+  "gap"
+ ],
+ "reader1/p12": [
+  "bagged_rda",
+  "bug_a"
+ ],
+ "reader2/p01": [
+  "evidence_tuned_gp_classifier",
+  "bug_a"
+ ],
+ "reader2/p02": [
+  "newton_histogram_boosting",
+  "gap"
+ ],
+ "reader2/p03": [
+  "ecoc_margin_ensemble",
+  "sound"
+ ],
+ "reader2/p04": [
+  "quantile_token_net",
+  "sound"
+ ],
+ "reader2/p05": [
+  "snapshot_ensemble",
+  "bug_b"
+ ],
+ "reader2/p06": [
+  "bagged_rda",
+  "bug_b"
+ ],
+ "reader2/p07": [
+  "soft_tree",
+  "gap"
+ ],
+ "reader2/p08": [
+  "resnet_weight_average",
+  "bug_a"
+ ],
+ "reader2/p09": [
+  "topk_mixture_of_experts",
+  "sound"
+ ],
+ "reader2/p10": [
+  "additive_step_backfit",
+  "bug_a"
+ ],
+ "reader2/p11": [
+  "bayes_probit",
+  "gap"
+ ],
+ "reader2/p12": [
+  "matrix_lvq",
+  "bug_b"
+ ],
+ "reader3/p01": [
+  "additive_step_backfit",
+  "bug_b"
+ ],
+ "reader3/p02": [
+  "snapshot_ensemble",
+  "gap"
+ ],
+ "reader3/p03": [
+  "newton_histogram_boosting",
+  "sound"
+ ],
+ "reader3/p04": [
+  "bagged_rda",
+  "gap"
+ ],
+ "reader3/p05": [
+  "evidence_tuned_gp_classifier",
+  "bug_b"
+ ],
+ "reader3/p06": [
+  "ecoc_margin_ensemble",
+  "bug_a"
+ ],
+ "reader3/p07": [
+  "matrix_lvq",
+  "gap"
+ ],
+ "reader3/p08": [
+  "resnet_weight_average",
+  "bug_b"
+ ],
+ "reader3/p09": [
+  "bayes_probit",
+  "sound"
+ ],
+ "reader3/p10": [
+  "soft_tree",
+  "sound"
+ ],
+ "reader3/p11": [
+  "quantile_token_net",
+  "bug_a"
+ ],
+ "reader3/p12": [
+  "topk_mixture_of_experts",
+  "bug_a"
+ ],
+ "reader4/p01": [
+  "bayes_probit",
+  "bug_a"
+ ],
+ "reader4/p02": [
+  "quantile_token_net",
+  "bug_b"
+ ],
+ "reader4/p03": [
+  "bagged_rda",
+  "sound"
+ ],
+ "reader4/p04": [
+  "topk_mixture_of_experts",
+  "bug_b"
+ ],
+ "reader4/p05": [
+  "soft_tree",
+  "bug_a"
+ ],
+ "reader4/p06": [
+  "snapshot_ensemble",
+  "sound"
+ ],
+ "reader4/p07": [
+  "ecoc_margin_ensemble",
+  "bug_b"
+ ],
+ "reader4/p08": [
+  "additive_step_backfit",
+  "gap"
+ ],
+ "reader4/p09": [
+  "resnet_weight_average",
+  "gap"
+ ],
+ "reader4/p10": [
+  "matrix_lvq",
+  "sound"
+ ],
+ "reader4/p11": [
+  "newton_histogram_boosting",
+  "bug_a"
+ ],
+ "reader4/p12": [
+  "evidence_tuned_gp_classifier",
+  "gap"
+ ]
+}

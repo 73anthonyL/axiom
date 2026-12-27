@@ -112,3 +112,77 @@ again unchanged and the failure is noted under "Results".
 ---
 
 # Results
+
+Run once, on 2026-12-26. `src/` is unchanged since the tag. The fingerprints matched when the sealed
+material was opened, and the readers' answers were committed before grading. No command was repeated.
+
+## Primary outcome: SUPPORTED
+
+285 cases, 12 codebases, 7 datasets.
+
+| Method | Score | 95% interval | True claims accused |
+|---|---|---|---|
+| `triage` | **93.6%** | 91.3 to 95.6 | **9 of 141 (6.4%)** |
+| `reader's word alone` | 84.5% | 82.5 to 86.4 | 32 of 141 (22.7%) |
+| `16 runs, trained` | 77.6% | 67.9 to 86.3 | 20 of 141 (14.2%) |
+| `8 reruns, rule` | 65.7% | 63.5 to 66.7 | 96 of 141 (68.1%) |
+
+`triage` minus `16 runs, trained`: **+15.9 points, 95% interval 6.9 to 25.5**. `triage` recognised 36 of
+36 false claims, where the rule asked for 80%. Accusations: -7.8 points, interval -15.6 to -0.7.
+
+Dropped for every method: 37 faults too weak to matter, 2 unlucky cases that never missed, no crashes.
+
+## Secondary outcomes
+
+Share of cases where the right one of SETUP, LUCK and CLAIM was named:
+
+| Kind of case | Cases | `triage` | `16 runs, trained` |
+|---|---|---|---|
+| Mistake in the code | 55 | 90.9% | 81.8% |
+| Omitted setting | 21 | 85.7% | 76.2% |
+| Damaged data | 31 | 74.2% | 77.4% |
+| Unlucky first run | 34 | 97.1% | 79.4% |
+| False claim | 36 | 100% | 75.0% |
+| Mistake and false claim (not in the score) | 72 | 98.6% | 27.8% |
+| Omitted setting and false claim (not in the score) | 36 | 77.8% | 47.2% |
+
+Whenever `triage` blamed the setup in a scored case, it named the exact cause too: BUG in 50 of 55,
+DATA in 23 of 31, UNSTATED in 18 of 21.
+
+The readers found all 24 mistakes, reported nothing on the 12 sound versions, and named the omitted
+setting in all 12 codebases. Their logs show that they stayed in their folders and ran no code.
+
+## Where it fails
+
+- **Damage done to both files alike.** 8 of the 9 accusations are two kinds of damage:
+  `tables_pasted_out_of_step` (0 of 4 caught) and `labels_before_adjudication` (0 of 4). The audit
+  compares the files with each other, so it cannot see this. The other six kinds were caught 23
+  times out of 23, with no false alarm on the 7 sound datasets. The one large real miss in
+  `docs/REAL_CASES.md` was of the invisible kind as well: one extra column, in both files.
+- **An omitted setting can excuse a false claim.** In 8 of 36 such cases some reasonable value of the
+  setting reached the inflated number, and the verdict was UNSTATED.
+- **Small effects pass as luck.** In 5 cases the mistake was found and repaired, but the broken code
+  was already close enough to the claim, or the change too small, to prove it was the cause.
+
+## Predictions against results
+
+| Predicted | Happened |
+|---|---|
+| `triage` 87% | 93.6% |
+| `16 runs, trained` 70% | 77.6% |
+| Difference +17 points | +15.9 |
+| True claims accused 6% and 25% | 6.4% and 14.2% |
+| 21 of 24 mistakes repaired | all 24 found; of the 23 with a scored case, all 23 proven at least once |
+| At most 1 sound version flagged | 0 |
+| Damaged data is the weakest kind | yes, 74.2% |
+
+## Exploratory, decided after seeing the result
+
+- Leaving out any one codebase moves the difference to between +13.7 and +18.3 points. By codebase it
+  ranges from -5.6 to +40.7, and in two it is zero.
+- `triage` minus `reader's word alone`: +9.1 points, interval 7.6 to 10.6. All of that comes from the
+  data audit and the test of each repair. The reader alone already beats the trained rival.
+- **Runs used by `triage`: 14.1 on average, 24 at most, more than 16 in 17% of cases.** Among the cases
+  with at most 16 runs the difference is +8.2 points. That subset has few omitted settings, so it
+  is a different mix, but part of the advantage does depend on extra runs in some cases.
+- Reading cost about 11,000 tokens per codebase.
