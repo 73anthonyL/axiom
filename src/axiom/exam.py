@@ -154,6 +154,8 @@ def build(root, out, datasets, per_codebase, faults_file, master) -> None:
     for i, ((cb, d), pool) in enumerate(zip(pairs, pools)):
         for kind, (versions, _, damage, _) in KINDS.items():
             for v in versions:
+                if not (Path(root) / cb / v).is_dir():
+                    continue
                 fault = faults[i % len(faults)] if damage else ""
                 jobs.append((root, cb, d, kind, v, fault, faults_file, master, pool))
     rows = in_fresh_processes(build_case, jobs)
@@ -189,6 +191,7 @@ def judge(root, cases, key_file, answers, out, faults_file) -> None:
 
 
 def main() -> None:
+    global WORKERS
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawTextHelpFormatter)
     ap.add_argument("step", choices=("pack", "cases", "judge"))
     ap.add_argument("paths", nargs="+")
@@ -196,7 +199,9 @@ def main() -> None:
     ap.add_argument("--final", action="store_true", help="use the reserved datasets")
     ap.add_argument("--per-codebase", type=int, default=2, help="datasets per codebase")
     ap.add_argument("--master", type=int, default=1)
+    ap.add_argument("--workers", type=int, default=WORKERS)
     a = ap.parse_args()
+    WORKERS = a.workers
     if a.step == "pack":
         pack(*a.paths, a.master)
     elif a.step == "cases":
