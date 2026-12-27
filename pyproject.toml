@@ -1,6 +1,6 @@
 [project]
 name = "axiom"
-version = "0.4.0"
+version = "0.5.0"
 description = "Find out why a machine-learning result does not reproduce"
 readme = "README.md"
 requires-python = ">=3.12"

@@ -1,0 +1,24 @@
+{
+ "dataset_parts": 30,
+ "splits": 47,
+ "rows": 3688,
+ "rows_server_only": {
+  "seconds": 209.7,
+  "requests": 81,
+  "seconds_at_least": 81
+ },
+ "parquet_first": {
+  "seconds": [
+   11.4,
+   10.8,
+   11.1
+  ],
+  "rows_server_requests": 6
+ },
+ "same_rows": {
+  "splits_saved_from_the_rows_server": 815,
+  "identical": 768,
+  "different": 0,
+  "left_to_the_rows_server": 47
+ }
+}

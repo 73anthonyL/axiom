@@ -154,6 +154,9 @@ lm-evaluation-harness, because the harness stops reading at the first dot or com
 reported, two lighteval tasks where answering "A" every time scores 100% and 98.6%
 ([#1636](https://github.com/huggingface/lighteval/issues/1636)), though an LLM reading the code found that first.
 
+It is also a GitHub Action, which tests only the tasks that a pull request changes and marks the complaint on the
+changed file: `uses: 73anthonyL/axiom@v0.5.0` ([setup](docs/graders.md#as-a-check-of-pull-requests)).
+
 How it works, what it misses and earlier work: [docs/graders.md](docs/graders.md).
 
 ## What it cannot do

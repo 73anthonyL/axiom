@@ -26,6 +26,29 @@ metabench: 100 questions, 1 complaint
 on purpose, and the tool can be wrong (see "How good is it").
 `--framework` picks `lm-eval` (default), `lighteval` or `inspect`.
 
+## As a check of pull requests
+
+A repository with benchmark tasks can test every task that a pull request changes. A firm complaint fails the
+check and is shown next to the changed file. It needs no key and no model.
+
+```yaml
+name: graders
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  graders:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: {fetch-depth: 0}
+      - uses: 73anthonyL/axiom@v0.5.0
+        with: {framework: lm-eval}
+```
+
+On your own machine: `axiom-graders --source . --changed origin/main --strict`. A changed `utils.py` or template counts
+for all tasks in its folder. If more than 20 tasks changed, 20 of them are tested, evenly spread (`--most`).
+
 ## What it hands in
 
 | Reply | A sound grader |
@@ -46,8 +69,17 @@ the members have.
 ## How it runs the benchmark's code
 
 The harness's own code builds the prompts and grades the replies, so what is tested is what runs. That
-code is downloaded, so it runs in axiom's sandbox without network. The rows come from the
-Hugging Face rows server, outside the sandbox, one request per second.
+code is downloaded, so it runs in axiom's sandbox without network.
+
+The rows are downloaded outside the sandbox, as data. They come from the Parquet copy that Hugging Face keeps of
+most public datasets: the end of such a file says where each block of rows lies, so the first and last 50 rows of
+a file of any size cost a few range requests. The hub states its limits in every answer, and the tool waits when
+few requests are left. Datasets without a Parquet copy, with pictures or with dates come from the slower rows
+server, one request per second.
+
+For 30 random dataset parts (47 splits) this takes 11 seconds. The rows server alone needs 81 requests, so at least
+81 seconds, and took 210. On all 768 splits that I could compare, both ways gave the same rows. Another 47 had to come from
+the rows server ([results/rows](../results/rows/speed.json)).
 
 ## How good is it
 
