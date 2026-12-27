@@ -86,6 +86,14 @@ def test_an_answer_lost_to_a_stop_string_is_not_called_a_grader_mistake():
                         between=""))[0] == "stop"
 
 
+def test_an_answer_lost_to_a_stop_string_is_fine_if_another_one_gets_through():
+    questions = [Question(f"Number {i}?", [f"{a}. street", *([a] if i else [])])
+                 for i, a in enumerate(NUMBERS)]
+    found = inspect(bench(questions=questions, stops=["."], between="", grade=lambda i, r: {
+        "acc": float(r in questions[i].right)}))
+    assert [(c.check, c.hit) for c in found.complaints if c.sure] == [("stop", 1)]
+
+
 def test_a_second_right_answer_must_count():
     questions = [Question(f"Number {i}?", [a], [a, "word " + a]) for i, a in enumerate(NUMBERS)]
     assert checks(bench(questions=questions, grade=exact(NUMBERS))) == ["also right"]

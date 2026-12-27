@@ -228,10 +228,13 @@ def written(bench: Bench) -> tuple[list[Complaint], bool]:
         if len(any_form | whole) < len(usable) / 2:
             continue
         judged += 1
-        if whole:
-            i = min(whole)
+        # Another accepted answer can still get through: "Thomson" instead of "R. H. Thomson".
+        never = {i for i in whole if all(cut(a.strip(), bench.stops) != a.strip()
+                                         for a in qs[i].right[1:])}
+        if never:
+            i = min(never)
             out.append(Complaint(
-                "stop", "a stop string cuts the right answer off", len(whole), len(usable), column,
+                "stop", "a stop string cuts the right answer off", len(never), len(usable), column,
                 f"right answer {short(qs[i].right[0])}, stops {bench.stops}"))
         part = set().union(*(m.some(column) for m in everything)) if best else set()
         lost = [i for i in usable if i not in any_form | whole | part]
