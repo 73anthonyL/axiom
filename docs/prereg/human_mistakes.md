@@ -101,6 +101,46 @@ again unchanged and the failure is noted under "Results". The readers' answers a
 
 # Results
 
+Run once, on 2026-12-26 and on a Mac. `src/` is unchanged since the first exam, the fingerprints matched
+before judging, and no command was repeated.
+
+## Primary outcome: SUPPORTED, but read the next section
+
+255 cases, 26 programs, 7 datasets.
+
+| Method | Score | 95% interval | True claims accused |
+|---|---|---|---|
+| `triage` | **97.4%** | 94.8 to 99.6 | **1 of 103 (1.0%)** |
+| reader's word alone | 93.5% | 89.6 to 97.2 | 1 of 103 (1.0%) |
+| `16 runs, trained` | 78.4% | 71.3 to 84.7 | 7 of 103 (6.8%) |
+| `8 reruns, rule` | 65.7% | 64.2 to 66.7 | 36 of 103 (35.0%) |
+
+`triage` minus `16 runs, trained`: **+19.1 points (12.6 to 26.0)**. False claims recognised: 75 of 76.
+
+| Secondary | Result |
+|---|---|
+| Mistakes found by reading, checked by hand against the project's fix | 26 of 26 |
+| Findings in the 26 fixed versions | 0 |
+| Mistake named as the cause (`BUG`) | 40 of 42 |
+| Both wrong: code broken and claim false | 74 of 76 (`16 runs, trained`: 37 of 76) |
+| Whole projects resampled | +19.1 (14.9 to 22.8) |
+| Without the 9 programs whose bug or fix was remembered and the 4 unknown | +15.4 (6.7 to 25.5) |
+
+**Dropped, by the rules set beforehand:** 34 mistakes too weak to matter on that dataset, 15 first runs that
+never missed, and 8 cases where the fixed program itself crashes (`decision_tree` on eeg_eye, `lmnn` on
+wine_red). Six programs have no case where the mistake alone is the cause.
+
+**Wrong verdicts, all six:** `rusboost` on mfeat_zernike and `single_best` on qsar_biodeg (a mistake called
+luck: the broken code agreed with the claim within its noise), `l1_logistic_regression` on wall_robot (a
+true claim called false), `recurrent_network` on wall_robot (a false claim called luck), and
+`balanced_random_forest` on gesture and `logistic_regression_gd` on mfeat_zernike (both wrong, called
+luck).
+
+## My prediction against the result
+
+I expected 0.90 against 0.78, 22 of 26 mistakes found, and 6 fixed programs flagged. The rival did as I
+expected. The readers did better: they missed nothing and flagged nothing that was right.
+
 ## Written after the readers answered and before anything was judged
 
 - Each reader opened only its own folder and the instructions (checked in the ten logs).

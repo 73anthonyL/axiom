@@ -1,0 +1,210 @@
+{
+ "reader1/p01": [
+  "recurrent_network",
+  "bug_a"
+ ],
+ "reader1/p02": [
+  "l1_logistic_regression",
+  "bug_a"
+ ],
+ "reader1/p03": [
+  "balanced_random_forest",
+  "bug_a"
+ ],
+ "reader1/p04": [
+  "svm_smo",
+  "sound"
+ ],
+ "reader1/p05": [
+  "knora_union",
+  "sound"
+ ],
+ "reader1/p06": [
+  "pca",
+  "sound"
+ ],
+ "reader2/p01": [
+  "pca",
+  "bug_a"
+ ],
+ "reader2/p02": [
+  "l1_logistic_regression",
+  "sound"
+ ],
+ "reader2/p03": [
+  "recurrent_network",
+  "sound"
+ ],
+ "reader2/p04": [
+  "balanced_random_forest",
+  "sound"
+ ],
+ "reader2/p05": [
+  "svm_smo",
+  "bug_a"
+ ],
+ "reader2/p06": [
+  "knora_union",
+  "bug_a"
+ ],
+ "reader3/p01": [
+  "linear_regression_gd",
+  "bug_a"
+ ],
+ "reader3/p02": [
+  "borderline_smote2",
+  "sound"
+ ],
+ "reader3/p03": [
+  "single_best",
+  "bug_a"
+ ],
+ "reader3/p04": [
+  "rmsprop_network",
+  "sound"
+ ],
+ "reader3/p05": [
+  "softmax_regression",
+  "bug_a"
+ ],
+ "reader4/p01": [
+  "single_best",
+  "sound"
+ ],
+ "reader4/p02": [
+  "linear_regression_gd",
+  "sound"
+ ],
+ "reader4/p03": [
+  "borderline_smote2",
+  "bug_a"
+ ],
+ "reader4/p04": [
+  "rmsprop_network",
+  "bug_a"
+ ],
+ "reader4/p05": [
+  "softmax_regression",
+  "sound"
+ ],
+ "reader5/p01": [
+  "rusboost",
+  "bug_a"
+ ],
+ "reader5/p02": [
+  "adadelta_classifier",
+  "sound"
+ ],
+ "reader5/p03": [
+  "logistic_regression_cg",
+  "sound"
+ ],
+ "reader5/p04": [
+  "logistic_regression_gd",
+  "bug_a"
+ ],
+ "reader5/p05": [
+  "stacking_cv",
+  "sound"
+ ],
+ "reader6/p01": [
+  "logistic_regression_cg",
+  "bug_a"
+ ],
+ "reader6/p02": [
+  "logistic_regression_gd",
+  "sound"
+ ],
+ "reader6/p03": [
+  "adadelta_classifier",
+  "bug_a"
+ ],
+ "reader6/p04": [
+  "stacking_cv",
+  "bug_a"
+ ],
+ "reader6/p05": [
+  "rusboost",
+  "sound"
+ ],
+ "reader7/p01": [
+  "sinusoid_logistic_regression_1",
+  "bug_a"
+ ],
+ "reader7/p02": [
+  "batch_norm_network",
+  "bug_a"
+ ],
+ "reader7/p03": [
+  "lmnn",
+  "sound"
+ ],
+ "reader7/p04": [
+  "decision_tree",
+  "bug_a"
+ ],
+ "reader7/p05": [
+  "pca_knn",
+  "sound"
+ ],
+ "reader8/p01": [
+  "lmnn",
+  "bug_a"
+ ],
+ "reader8/p02": [
+  "sinusoid_logistic_regression_1",
+  "sound"
+ ],
+ "reader8/p03": [
+  "pca_knn",
+  "bug_a"
+ ],
+ "reader8/p04": [
+  "decision_tree",
+  "sound"
+ ],
+ "reader8/p05": [
+  "batch_norm_network",
+  "sound"
+ ],
+ "reader9/p01": [
+  "random_forest",
+  "bug_a"
+ ],
+ "reader9/p02": [
+  "sinusoid_logistic_regression_2",
+  "sound"
+ ],
+ "reader9/p03": [
+  "sdml",
+  "bug_a"
+ ],
+ "reader9/p04": [
+  "hard_sigmoid_network",
+  "sound"
+ ],
+ "reader9/p05": [
+  "multilayer_perceptron",
+  "sound"
+ ],
+ "reader10/p01": [
+  "sinusoid_logistic_regression_2",
+  "bug_a"
+ ],
+ "reader10/p02": [
+  "random_forest",
+  "sound"
+ ],
+ "reader10/p03": [
+  "hard_sigmoid_network",
+  "bug_a"
+ ],
+ "reader10/p04": [
+  "multilayer_perceptron",
+  "bug_a"
+ ],
+ "reader10/p05": [
+  "sdml",
+  "sound"
+ ]
+}

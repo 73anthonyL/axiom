@@ -1,0 +1,746 @@
+{
+ "without": [],
+ "programs": {
+  "cases": {
+   "bug": 42,
+   "bug_and_claim": 76,
+   "claim": 76,
+   "luck": 61
+  },
+  "codebases": 26,
+  "methods": {
+   "triage": {
+    "right": 0.9743,
+    "right_ci95": [
+     0.9476,
+     0.9956
+    ],
+    "true_claims_accused": 0.0097,
+    "true_claims_accused_ci95": [
+     0.0,
+     0.0306
+    ],
+    "right_by_kind": {
+     "bug": 0.952,
+     "bug_and_claim": 0.974,
+     "claim": 0.987,
+     "luck": 0.984
+    }
+   },
+   "reader's word alone": {
+    "right": 0.9346,
+    "right_ci95": [
+     0.8956,
+     0.9716
+    ],
+    "true_claims_accused": 0.0097,
+    "true_claims_accused_ci95": [
+     0.0,
+     0.0306
+    ],
+    "right_by_kind": {
+     "bug": 0.833,
+     "bug_and_claim": 0.0,
+     "claim": 0.987,
+     "luck": 0.984
+    }
+   },
+   "16 runs, trained": {
+    "right": 0.7837,
+    "right_ci95": [
+     0.7126,
+     0.8466
+    ],
+    "true_claims_accused": 0.068,
+    "true_claims_accused_ci95": [
+     0.02,
+     0.125
+    ],
+    "right_by_kind": {
+     "bug": 0.762,
+     "bug_and_claim": 0.487,
+     "claim": 0.737,
+     "luck": 0.852
+    }
+   },
+   "8 reruns, rule": {
+    "right": 0.6568,
+    "right_ci95": [
+     0.6419,
+     0.6667
+    ],
+    "true_claims_accused": 0.3495,
+    "true_claims_accused_ci95": [
+     0.2621,
+     0.4423
+    ],
+    "right_by_kind": {
+     "bug": 0.0,
+     "bug_and_claim": 0.974,
+     "claim": 0.987,
+     "luck": 0.984
+    }
+   }
+  },
+  "triage_minus_trained_runs": {
+   "right": 0.1905,
+   "right_ci95": [
+    0.1264,
+    0.2599
+   ],
+   "accused": -0.0583,
+   "accused_ci95": [
+    -0.1158,
+    -0.0168
+   ]
+  }
+ },
+ "by_program": {
+  "adadelta_classifier": {
+   "project": "ML-From-Scratch",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "balanced_random_forest": {
+   "project": "imbalanced-learn",
+   "verdicts": {
+    "bug": [],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "LUCK",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "batch_norm_network": {
+   "project": "ML-From-Scratch",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "borderline_smote2": {
+   "project": "imbalanced-learn",
+   "verdicts": {
+    "bug": [],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "decision_tree": {
+   "project": "numpy-ml",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "hard_sigmoid_network": {
+   "project": "numpy-ml",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "knora_union": {
+   "project": "DESlib",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "l1_logistic_regression": {
+   "project": "numpy-ml",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "CLAIM"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 2,
+   "findings_in_fixed": 0
+  },
+  "linear_regression_gd": {
+   "project": "homemade-machine-learning",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "lmnn": {
+   "project": "metric-learn",
+   "verdicts": {
+    "bug": [],
+    "luck": [
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "logistic_regression_cg": {
+   "project": "homemade-machine-learning",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG",
+     "BUG"
+    ],
+    "luck": [],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "logistic_regression_gd": {
+   "project": "MLAlgorithms",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "LUCK",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "multilayer_perceptron": {
+   "project": "ML-From-Scratch",
+   "verdicts": {
+    "bug": [],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "pca": {
+   "project": "mlxtend",
+   "verdicts": {
+    "bug": [
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "pca_knn": {
+   "project": "MLAlgorithms",
+   "verdicts": {
+    "bug": [],
+    "luck": [],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "random_forest": {
+   "project": "MLAlgorithms",
+   "verdicts": {
+    "bug": [
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "recurrent_network": {
+   "project": "ML-From-Scratch",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "LUCK",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "rmsprop_network": {
+   "project": "ML-From-Scratch",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "rusboost": {
+   "project": "imbalanced-learn",
+   "verdicts": {
+    "bug": [
+     "LUCK"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "sdml": {
+   "project": "metric-learn",
+   "verdicts": {
+    "bug": [
+     "BUG"
+    ],
+    "luck": [],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "single_best": {
+   "project": "DESlib",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "LUCK",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "sinusoid_logistic_regression_1": {
+   "project": "homemade-machine-learning",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG",
+     "BUG"
+    ],
+    "luck": [],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "sinusoid_logistic_regression_2": {
+   "project": "homemade-machine-learning",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG"
+    ],
+    "luck": [],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "softmax_regression": {
+   "project": "mlxtend",
+   "verdicts": {
+    "bug": [
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "stacking_cv": {
+   "project": "mlxtend",
+   "verdicts": {
+    "bug": [
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "svm_smo": {
+   "project": "MLAlgorithms",
+   "verdicts": {
+    "bug": [],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  }
+ },
+ "projects": {
+  "right": 0.1905,
+  "right_ci95": [
+   0.1486,
+   0.2277
+  ],
+  "accused": -0.0583,
+  "accused_ci95": [
+   -0.0917,
+   -0.0206
+  ]
+ }
+}

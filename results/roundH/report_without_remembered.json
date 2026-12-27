@@ -1,0 +1,452 @@
+{
+ "without": [
+  "balanced_random_forest",
+  "decision_tree",
+  "knora_union",
+  "l1_logistic_regression",
+  "logistic_regression_gd",
+  "pca",
+  "sdml",
+  "stacking_cv",
+  "svm_smo",
+  "borderline_smote2",
+  "lmnn",
+  "pca_knn",
+  "rmsprop_network"
+ ],
+ "programs": {
+  "cases": {
+   "bug": 27,
+   "bug_and_claim": 39,
+   "claim": 39,
+   "luck": 30
+  },
+  "codebases": 13,
+  "methods": {
+   "triage": {
+    "right": 0.9668,
+    "right_ci95": [
+     0.9274,
+     1.0
+    ],
+    "true_claims_accused": 0.0,
+    "true_claims_accused_ci95": [
+     0.0,
+     0.0
+    ],
+    "right_by_kind": {
+     "bug": 0.926,
+     "bug_and_claim": 1.0,
+     "claim": 0.974,
+     "luck": 1.0
+    }
+   },
+   "reader's word alone": {
+    "right": 0.9297,
+    "right_ci95": [
+     0.8718,
+     0.9785
+    ],
+    "true_claims_accused": 0.0,
+    "true_claims_accused_ci95": [
+     0.0,
+     0.0
+    ],
+    "right_by_kind": {
+     "bug": 0.815,
+     "bug_and_claim": 0.0,
+     "claim": 0.974,
+     "luck": 1.0
+    }
+   },
+   "16 runs, trained": {
+    "right": 0.8131,
+    "right_ci95": [
+     0.7035,
+     0.9086
+    ],
+    "true_claims_accused": 0.0702,
+    "true_claims_accused_ci95": [
+     0.0,
+     0.1579
+    ],
+    "right_by_kind": {
+     "bug": 0.778,
+     "bug_and_claim": 0.462,
+     "claim": 0.795,
+     "luck": 0.867
+    }
+   },
+   "8 reruns, rule": {
+    "right": 0.6581,
+    "right_ci95": [
+     0.641,
+     0.6667
+    ],
+    "true_claims_accused": 0.386,
+    "true_claims_accused_ci95": [
+     0.2632,
+     0.5273
+    ],
+    "right_by_kind": {
+     "bug": 0.0,
+     "bug_and_claim": 1.0,
+     "claim": 0.974,
+     "luck": 1.0
+    }
+   }
+  },
+  "triage_minus_trained_runs": {
+   "right": 0.1537,
+   "right_ci95": [
+    0.0674,
+    0.2554
+   ],
+   "accused": -0.0702,
+   "accused_ci95": [
+    -0.1579,
+    0.0
+   ]
+  }
+ },
+ "by_program": {
+  "adadelta_classifier": {
+   "project": "ML-From-Scratch",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "batch_norm_network": {
+   "project": "ML-From-Scratch",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "hard_sigmoid_network": {
+   "project": "numpy-ml",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "linear_regression_gd": {
+   "project": "homemade-machine-learning",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "logistic_regression_cg": {
+   "project": "homemade-machine-learning",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG",
+     "BUG"
+    ],
+    "luck": [],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "multilayer_perceptron": {
+   "project": "ML-From-Scratch",
+   "verdicts": {
+    "bug": [],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "random_forest": {
+   "project": "MLAlgorithms",
+   "verdicts": {
+    "bug": [
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "recurrent_network": {
+   "project": "ML-From-Scratch",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "LUCK",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "rusboost": {
+   "project": "imbalanced-learn",
+   "verdicts": {
+    "bug": [
+     "LUCK"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "single_best": {
+   "project": "DESlib",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "LUCK",
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "sinusoid_logistic_regression_1": {
+   "project": "homemade-machine-learning",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG",
+     "BUG"
+    ],
+    "luck": [],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "sinusoid_logistic_regression_2": {
+   "project": "homemade-machine-learning",
+   "verdicts": {
+    "bug": [
+     "BUG",
+     "BUG"
+    ],
+    "luck": [],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  },
+  "softmax_regression": {
+   "project": "mlxtend",
+   "verdicts": {
+    "bug": [
+     "BUG"
+    ],
+    "luck": [
+     "LUCK",
+     "LUCK",
+     "LUCK"
+    ],
+    "claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ],
+    "bug_and_claim": [
+     "CLAIM",
+     "CLAIM",
+     "CLAIM"
+    ]
+   },
+   "findings_in_broken": 1,
+   "findings_in_fixed": 0
+  }
+ },
+ "projects": {
+  "right": 0.1537,
+  "right_ci95": [
+   0.0432,
+   0.2212
+  ],
+  "accused": -0.0702,
+  "accused_ci95": [
+   -0.1075,
+   0.0
+  ]
+ }
+}

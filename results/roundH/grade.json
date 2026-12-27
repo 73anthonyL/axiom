@@ -1,0 +1,95 @@
+{
+ "cases": {
+  "bug": 42,
+  "bug_and_claim": 76,
+  "claim": 76,
+  "luck": 61
+ },
+ "codebases": 26,
+ "methods": {
+  "triage": {
+   "right": 0.9743,
+   "right_ci95": [
+    0.9476,
+    0.9956
+   ],
+   "true_claims_accused": 0.0097,
+   "true_claims_accused_ci95": [
+    0.0,
+    0.0306
+   ],
+   "right_by_kind": {
+    "bug": 0.952,
+    "bug_and_claim": 0.974,
+    "claim": 0.987,
+    "luck": 0.984
+   }
+  },
+  "reader's word alone": {
+   "right": 0.9346,
+   "right_ci95": [
+    0.8956,
+    0.9716
+   ],
+   "true_claims_accused": 0.0097,
+   "true_claims_accused_ci95": [
+    0.0,
+    0.0306
+   ],
+   "right_by_kind": {
+    "bug": 0.833,
+    "bug_and_claim": 0.0,
+    "claim": 0.987,
+    "luck": 0.984
+   }
+  },
+  "16 runs, trained": {
+   "right": 0.7837,
+   "right_ci95": [
+    0.7126,
+    0.8466
+   ],
+   "true_claims_accused": 0.068,
+   "true_claims_accused_ci95": [
+    0.02,
+    0.125
+   ],
+   "right_by_kind": {
+    "bug": 0.762,
+    "bug_and_claim": 0.487,
+    "claim": 0.737,
+    "luck": 0.852
+   }
+  },
+  "8 reruns, rule": {
+   "right": 0.6568,
+   "right_ci95": [
+    0.6419,
+    0.6667
+   ],
+   "true_claims_accused": 0.3495,
+   "true_claims_accused_ci95": [
+    0.2621,
+    0.4423
+   ],
+   "right_by_kind": {
+    "bug": 0.0,
+    "bug_and_claim": 0.974,
+    "claim": 0.987,
+    "luck": 0.984
+   }
+  }
+ },
+ "triage_minus_trained_runs": {
+  "right": 0.1905,
+  "right_ci95": [
+   0.1264,
+   0.2599
+  ],
+  "accused": -0.0583,
+  "accused_ci95": [
+   -0.1158,
+   -0.0168
+  ]
+ }
+}

@@ -28,9 +28,21 @@ four others read the code. 285 cases, graded once.
 | Rerun 8 times and compare | 65.7% | 68.1% |
 
 Balanced accuracy counts setup problems, luck and false claims equally, so always blaming the setup
-would score 33.3%. axiom beats the trained classifier by 15.9 points (95% interval 6.9 to 25.5). On Linux the
-classifier comes out 1.1 points stronger, so there the lead is 14.8 (6.1 to 24.2).
-Counted plainly, it named the exact cause in 259 of all 285 cases (90.9%). Registration, every number and the failures: [docs/prereg/final_exam.md](docs/prereg/final_exam.md).
+would score 33.3%. axiom beats the trained classifier by 15.9 points (95% interval 6.9 to 25.5). On Linux
+the classifier comes out 1.1 points stronger, so there the lead is 14.8 (6.1 to 24.2). Counted plainly,
+axiom named the exact cause in 259 of all 285 cases (90.9%). Registration, every number and the failures:
+[docs/prereg/final_exam.md](docs/prereg/final_exam.md).
+
+### Second test: mistakes that people made
+
+The same tool, unchanged, on 26 mistakes that people made by accident and later fixed in eight
+open-source projects such as imbalanced-learn and mlxtend. 255 cases, registered in advance, graded once:
+**97.4% against 78.4%** for the trained classifier (+19.1, interval 12.6 to 26.0). The readers found all 26
+mistakes and raised no false alarm on the 26 fixed programs.
+
+**This probably flatters it.** The readers recognised every project they were asked about, and for 21 of
+the 26 mistakes they said they remembered the bug, its fix or the right code. So the test cannot separate
+finding a mistake from remembering it: [docs/prereg/human_mistakes.md](docs/prereg/human_mistakes.md).
 
 ## Try it
 
@@ -67,8 +79,9 @@ axiom --code FOLDER --data split.npz --claim 0.90 --claim-sd 0.004 --claim-seeds
   ([docs/REAL_CASES.md](docs/REAL_CASES.md)). Before believing `CLAIM`, compare your files with the source.
 - **Tell a false claim from a vague paper.** If a setting is missing and some value of it reaches the
   number, the paper gets the benefit of the doubt.
-- **Show that it works on human mistakes or large models.** The test used LLM-written mistakes in 300
-  to 450 line programs on small tables, and LLMs may be good at finding what LLMs write.
+- **Show that it works on code no model has seen, or on large models.** The first test used mistakes
+  written by LLMs, the second used projects that the readers knew. All programs are short and run on
+  small tables, and the papers state nearly every setting.
 
 ## What failed first
 
@@ -85,6 +98,10 @@ uv run python -m axiom.grade results/roundF/judged.jsonl --out regrade.json --tr
 uv run python tests/same_grade.py regrade.json results/roundF/grade.json
 ```
 
+For the second test, use `results/roundH` and train on `results/cases/*.jsonl results/roundF/cases.jsonl`.
+
 `src/axiom/triage.py` is the method, `audit.py` the data check, `exam.py`, `rivals.py` and `grade.py`
 the test. `bugs/rounds/F` is the opened test material, `bugs/kit` the briefs its authors were given.
+`bugs/human` and `bugs/rounds/H` are the same for the second test, with the source of every mistake and
+the licences of the projects.
 Prior work: [docs/PRIOR_ART.md](docs/PRIOR_ART.md).
