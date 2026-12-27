@@ -1,0 +1,191 @@
+{
+ "n_cases": 800,
+ "accuracy": {
+  "free_only": {
+   "1": 0.51375,
+   "2": 0.51375,
+   "3": 0.51375,
+   "4": 0.51375,
+   "6": 0.51375,
+   "8": 0.51375
+  },
+  "reseed": {
+   "1": 0.53875,
+   "2": 0.55625,
+   "3": 0.5525,
+   "4": 0.55,
+   "6": 0.55125,
+   "8": 0.55375
+  },
+  "random": {
+   "1": 0.53875,
+   "2": 0.566,
+   "3": 0.583,
+   "4": 0.60275,
+   "6": 0.62525,
+   "8": 0.643
+  },
+  "checklist": {
+   "1": 0.595,
+   "2": 0.6025,
+   "3": 0.6275,
+   "4": 0.64375,
+   "6": 0.70125,
+   "8": 0.69625
+  },
+  "adaptive": {
+   "1": 0.59,
+   "2": 0.6275,
+   "3": 0.64375,
+   "4": 0.6675,
+   "6": 0.6675,
+   "8": 0.67125
+  }
+ },
+ "primary_budget": 4,
+ "verdict": "INCONCLUSIVE",
+ "difference": 0.02375,
+ "ci95": [
+  -0.01625,
+  0.0625
+ ],
+ "detail": {
+  "reseed": {
+   "false_accusation_rate": 0.25142857142857145,
+   "calibration_error": 0.08905466623180097,
+   "recall": {
+    "label_noise": 0.02,
+    "leak": 0.94,
+    "undertrain": 0.0,
+    "no_norm": 0.04,
+    "misalign": 0.63,
+    "wrong_metric": 1.0,
+    "seed_luck": 0.81,
+    "false_claim": 0.96
+   }
+  },
+  "checklist": {
+   "false_accusation_rate": 0.10714285714285714,
+   "calibration_error": 0.03797076814012304,
+   "recall": {
+    "label_noise": 0.37,
+    "leak": 0.95,
+    "undertrain": 0.16,
+    "no_norm": 0.38,
+    "misalign": 0.61,
+    "wrong_metric": 1.0,
+    "seed_luck": 0.8,
+    "false_claim": 0.88
+   }
+  },
+  "adaptive": {
+   "false_accusation_rate": 0.08428571428571428,
+   "calibration_error": 0.07686855146295149,
+   "recall": {
+    "label_noise": 0.44,
+    "leak": 0.99,
+    "undertrain": 0.17,
+    "no_norm": 0.37,
+    "misalign": 0.52,
+    "wrong_metric": 1.0,
+    "seed_luck": 0.91,
+    "false_claim": 0.94
+   }
+  }
+ },
+ "by_dataset": {
+  "digits": 0.0,
+  "mfeat_morph": 0.0875,
+  "pendigits": 0.0375,
+  "phoneme": 0.0375,
+  "satimage": 0.025,
+  "segment": -0.0125,
+  "spambase": -0.0875,
+  "vehicle": 0.1,
+  "waveform": 0.0625,
+  "yeast": -0.0125
+ },
+ "checklists": {
+  "digits": {
+   "RERUN": 0,
+   "SHUFFLE": 1,
+   "CANARY": 1,
+   "RESCALE": 1,
+   "TRAINEVAL": 1,
+   "LONG": 0
+  },
+  "mfeat_morph": {
+   "RERUN": 0,
+   "SHUFFLE": 0,
+   "CANARY": 1,
+   "RESCALE": 2,
+   "TRAINEVAL": 1,
+   "LONG": 0
+  },
+  "pendigits": {
+   "RERUN": 1,
+   "SHUFFLE": 0,
+   "CANARY": 1,
+   "RESCALE": 1,
+   "TRAINEVAL": 1,
+   "LONG": 0
+  },
+  "phoneme": {
+   "RERUN": 0,
+   "SHUFFLE": 1,
+   "CANARY": 1,
+   "RESCALE": 1,
+   "TRAINEVAL": 1,
+   "LONG": 0
+  },
+  "satimage": {
+   "RERUN": 1,
+   "SHUFFLE": 0,
+   "CANARY": 1,
+   "RESCALE": 1,
+   "TRAINEVAL": 1,
+   "LONG": 0
+  },
+  "segment": {
+   "RERUN": 0,
+   "SHUFFLE": 1,
+   "CANARY": 1,
+   "RESCALE": 1,
+   "TRAINEVAL": 1,
+   "LONG": 0
+  },
+  "spambase": {
+   "RERUN": 0,
+   "SHUFFLE": 1,
+   "CANARY": 1,
+   "RESCALE": 1,
+   "TRAINEVAL": 1,
+   "LONG": 0
+  },
+  "vehicle": {
+   "RERUN": 0,
+   "SHUFFLE": 0,
+   "CANARY": 0,
+   "RESCALE": 1,
+   "TRAINEVAL": 1,
+   "LONG": 1
+  },
+  "waveform": {
+   "RERUN": 0,
+   "SHUFFLE": 1,
+   "CANARY": 1,
+   "RESCALE": 1,
+   "TRAINEVAL": 1,
+   "LONG": 0
+  },
+  "yeast": {
+   "RERUN": 0,
+   "SHUFFLE": 1,
+   "CANARY": 1,
+   "RESCALE": 1,
+   "TRAINEVAL": 1,
+   "LONG": 0
+  }
+ },
+ "excluded_no_miss": []
+}

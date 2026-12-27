@@ -5,3 +5,4 @@ __pycache__/
 data/
 docs/planning/
 .DS_Store
+results/*/per_case.jsonl
