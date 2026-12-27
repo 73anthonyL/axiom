@@ -22,7 +22,8 @@ def test_each_catalogue_bug_fails_its_probe(name, kind, severity):
 
 
 def test_verdict_blames_the_claim_only_when_every_probe_passes():
-    good = {"MEMORISE": 1.0, "FEW": 1.0, "UNITS": 1.0, "SCORER": 0.75, "LEAK": 0.1}
+    good = {"MEMORISE": 1.0, "FEW": 1.0, "UNITS": 1.0, "SCORER": 0.75, "LEAK": 0.1,
+            "SHAPE": 1.0, "OVERLAP": 0.82}
     assert verdict(good, [0.80, 0.81], claim=0.90, tolerance=0.01) == "CLAIM"
     assert verdict(good, [0.895, 0.905], claim=0.90, tolerance=0.01) == "LUCK"
     assert verdict(good | {"MEMORISE": 0.9}, [0.80], claim=0.90, tolerance=0.01) == "BUG"

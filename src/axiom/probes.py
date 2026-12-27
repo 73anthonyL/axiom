@@ -51,6 +51,27 @@ def leak(rng):
     return X, y, rng.normal(size=(600, 50)), rng.integers(K, size=600)
 
 
+def shape(rng):
+    """XOR of a row's level and its left-right contrast. Needs a nonlinearity and raw levels."""
+    side = np.repeat([1, -1], 5)
+
+    def draw(n):
+        a, b = rng.choice([-1, 1], n), rng.choice([-1, 1], n)
+        return a[:, None] + b[:, None] * side + 0.3 * rng.normal(size=(n, 10)), (a * b > 0) * 1
+
+    return *draw(600), *draw(600)
+
+
+def overlap(_):
+    """Overlapping classes on fixed data. The sound range is measured, not derived: it needs a
+    trusted implementation of the same model, which the other probes do not."""
+    fixed = np.random.default_rng(12345)
+    centres = 0.7 * fixed.normal(size=(K, 20))
+    y, z = fixed.integers(K, size=700), fixed.integers(K, size=600)
+    return (centres[y] + fixed.normal(size=(700, 20)), y,
+            centres[z] + fixed.normal(size=(600, 20)), z)
+
+
 # Probe, and the interval of scores a sound pipeline may produce.
 PROBES = {
     "MEMORISE": (memorise, 0.99, 1.0),
@@ -58,6 +79,8 @@ PROBES = {
     "UNITS": (units, 0.99, 1.0),
     "SCORER": (scorer, 0.745, 0.755),
     "LEAK": (leak, 0.05, 0.16),
+    "SHAPE": (shape, 0.95, 1.0),
+    "OVERLAP": (overlap, 0.78, 0.86),
 }
 
 
@@ -68,6 +91,11 @@ def run_probe(name: str, pipe, seed: int) -> float:
 def passed(name: str, value: float) -> bool:
     _, lo, hi = PROBES[name]
     return lo - 1e-9 <= value <= hi + 1e-9
+
+
+def relative_cost(name: str, train_rows: int = 700) -> float:
+    """Training work compared with one run of the experiment, at the same number of epochs."""
+    return len(PROBES[name][0](np.random.default_rng(0))[1]) / train_rows
 
 
 def verdict(probe_values: dict, reruns, claim: float, tolerance: float) -> str:
