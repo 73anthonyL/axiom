@@ -158,7 +158,8 @@ def written(bench: Bench) -> tuple[list[Complaint], bool]:
 
     tried = {f: ask(right_answer, f) for f in FORMATS}
     as_shown = ask(lambda i: bench.between + qs[i].right[0])  # what the examples teach
-    everything = [*tried.values(), as_shown]
+    uncut = ask(right_answer, stop=False) if bench.stops else as_shown
+    everything = [*tried.values(), as_shown, uncut]
     columns = sorted({c for m in everything for c in m.columns})
     judged = 0
     for column in columns:
@@ -169,22 +170,17 @@ def written(bench: Bench) -> tuple[list[Complaint], bool]:
         won = {f: m.full(column, best) for f, m in tried.items()}
         form = max(FORMATS, key=lambda f: len(won[f]))
         good, any_form = won[form], set().union(*won.values(), as_shown.full(column, best))
-        if len(any_form) < len(usable) / 2:
+        whole = uncut.full(column, best) - any_form
+        if len(any_form | whole) < len(usable) / 2:
             continue
         judged += 1
-
-        lost = [i for i in usable if i not in any_form]
-        whole = set()
-        if lost and bench.stops:
-            whole = set().union(*(ask(right_answer, f, lost, stop=False).full(column, best)
-                                  for f in dict.fromkeys(["{}", form])))
         if whole:
             i = min(whole)
             out.append(Complaint(
                 "stop", "a stop string cuts the right answer off", len(whole), len(usable), column,
                 f"right answer {short(qs[i].right[0])}, stops {bench.stops}"))
         part = set().union(*(m.some(column) for m in everything)) if best else set()
-        lost = [i for i in lost if i not in whole | part]
+        lost = [i for i in usable if i not in any_form | whole | part]
         if lost:
             i = lost[0]
             out.append(Complaint(
@@ -322,7 +318,8 @@ def picked(bench: Bench) -> tuple[list[Complaint], bool]:
                              len(right.crashed), n,
                              example=next(iter(right.crashed.values()))[:200]))
     for column in sorted(right.columns):
-        best = full_marks(bench, column, list(right.columns[column].values()))
+        best = full_marks(bench, column, [*right.columns[column].values(),
+                                          *wrong.columns.get(column, {}).values()])
         if best is None:
             continue
         for check, says, hits in (
@@ -366,7 +363,7 @@ def picked(bench: Bench) -> tuple[list[Complaint], bool]:
             ("two spaces", "two spaces stand between the question and every answer",
              lambda c, a: c.endswith(" ") and a.startswith(" ") or a.startswith("  ")),
             ("no space", "nothing stands between the question and the answer",
-             lambda c, a: bool(re.search(r"[A-Za-z0-9:.?!,]$", c) and re.match(r"[A-Za-z0-9]", a)))):
+             lambda c, a: re.search(r"[\w:.?!,]$", c, re.A) and re.match(r"\w", a, re.A))):
         odd = [i for i, q in enumerate(qs) if q.pieces and all(test(c, a) for c, a in q.pieces)]
         if len(odd) > MANY * n:
             c, a = qs[odd[0]].pieces[0]

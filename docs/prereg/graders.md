@@ -1,0 +1,35 @@
+# Exam for `axiom-graders`, written before any result
+
+**Question.** How many real scoring bugs of lm-evaluation-harness does `axiom-graders` find by itself,
+without a language model, and how often does it complain about nothing?
+
+**Cases.** Bugs that the maintainers fixed themselves. All merged pull requests from number 2900 on
+whose title or text matches `fix|bug|wrong|incorrect|broken|invert|mismatch` and which change a task,
+a filter, a metric or the task classes. A separate reader, who was not told what the tool checks,
+labels each one from its diff: *score* (answers were graded wrongly), *prompt* (the model saw a wrong
+prompt, choices, stop string or length limit), *load* (could not run) or *other*. Only *score* and
+*prompt* cases are in the exam.
+
+**Split.** Even pull request numbers are for building the tool. Odd numbers are held out: nobody
+looks at them, and the tool does not run on them, until its code is frozen in a commit. After that
+the held-out half runs once. Changes made later do not count.
+
+What I had seen before the split: a list of about 38 titles of recent scoring fixes, and the bugs of
+our own hunt on the current code. None of the hunt's bugs is an exam case.
+
+**Run.** For each case, every named task (up to five) runs on the code just before the fix and just
+after it, with the same downloaded rows, at most 100 questions.
+
+**Counts.**
+- *Caught*: a named task gets a complaint before the fix that is gone after it (same check and same
+  metric). *Caught clearly*: the same, counting only complaints marked `!`.
+- *Missed*: at least one named task could be tested in both versions, and nothing is caught.
+- *Not testable*: no named task could be tested in both versions (no public rows, missing package,
+  not a kind of task the tool reads). Reported next to the others and never left out.
+- *Still complaining*: complaints that remain after the fix. They are not errors by themselves,
+  because a fixed task can have another bug. For false alarms, a random sample of 40 tasks of the
+  current code (seed 0, one per different configuration) is run, and every `!` complaint is judged by
+  hand from the code and the data: *real*, *intended* or *false*.
+
+**Main number.** Caught clearly, out of the testable held-out cases, with a 95% Wilson interval. If
+fewer than 10 held-out cases are testable, the result is called a pilot.
