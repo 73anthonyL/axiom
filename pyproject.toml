@@ -4,7 +4,7 @@ version = "0.2.0"
 description = "Find out why a machine-learning result does not reproduce"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = ["numpy", "scipy", "scikit-learn", "pandas"]
+dependencies = ["numpy", "scipy", "scikit-learn", "pandas", "certifi"]
 
 [project.optional-dependencies]
 api = ["anthropic>=1"]

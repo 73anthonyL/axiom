@@ -247,6 +247,8 @@ def survey(patterns: list[str], source: str | None, cache: Path, most: int = 100
     say(f"{len(names)} tasks")
     plan = {line["name"]: line for line in spread("plan", names)}
 
+    failed = {}
+
     def download(tasks, more=False):
         sources: dict[tuple, tuple[set, set]] = {}
         for task in tasks:
@@ -256,8 +258,9 @@ def survey(patterns: list[str], source: str | None, cache: Path, most: int = 100
                 wanted.update(splits)
         say(f"{len(sources)} datasets")
         with ThreadPoolExecutor(6) as pool:
-            list(pool.map(lambda s: rows.fetch(cache, *s, *sources[s], more),
-                          sorted(sources, key=str)))
+            todo = sorted(sources, key=str)
+            failed.update(zip(todo, pool.map(
+                lambda s: rows.fetch(cache, *s, *sources[s], more), todo), strict=True))
     download(names)
     done = spread("check", names)
     for _ in range(3):  # the tasks that asked for another dataset after the first
@@ -273,6 +276,12 @@ def survey(patterns: list[str], source: str | None, cache: Path, most: int = 100
         download(none, more=True)
         again = {line["name"]: line for line in spread("check", sorted(none))}
         done = [again.get(line["name"], line) for line in done]
+    for line in done:
+        why = next((failed[p, n] for p, n, _ in plan[line["name"]]["wants"] if failed.get((p, n))),
+                   None)
+        for key in ("skipped", "untested"):
+            if why and rows.MISSING in line.get(key, ""):
+                line[key] = f"{rows.MISSING}: {why}"[:300]
     return done
 
 

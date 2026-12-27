@@ -5,6 +5,7 @@ The last test runs the real harness on saved rows. It needs `lm_eval`, so CI has
 import importlib.util
 import json
 import os
+import ssl
 import sys
 import time
 import urllib.error
@@ -101,11 +102,26 @@ def test_groups_and_tags_lead_to_a_task(tmp_path):
 
 def test_a_busy_server_is_not_saved_as_a_missing_dataset(hub, tmp_path):
     hub(fail=429)
-    rows.fetch(tmp_path, "some/data", "main", {"test"}, {"test"})
+    assert "429" in rows.fetch(tmp_path, "some/data", "main", {"test"}, {"test"})
     assert not list(tmp_path.iterdir())
     hub(fail=404)
     rows.fetch(tmp_path, "some/data", "main", {"test"}, {"test"})
     assert "404" in saved(tmp_path)["error"]
+
+
+def test_a_failed_download_says_why(monkeypatch, tmp_path):
+    def boxed(job, readable, timeout):
+        wants = {"wants": [["some/data", "main", ["test"]]]}
+        return [{"name": n} | (wants if job["step"] == "plan" else
+                               {"skipped": f"ValueError: {rows.MISSING}"}) for n in job["tasks"]]
+
+    def no_certificate(url, timeout):
+        raise urllib.error.URLError(ssl.SSLCertVerificationError("no certificate"))
+    monkeypatch.setattr(survey, "boxed", boxed)
+    monkeypatch.setattr(rows, "opened", no_certificate)
+    monkeypatch.setattr(rows, "PACE", 0)
+    found = survey.survey(["a"], None, tmp_path)
+    assert "no certificate" in found[0]["skipped"]
 
 
 def test_other_right_answers_are_found_in_the_data():

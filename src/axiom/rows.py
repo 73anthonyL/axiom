@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import ssl
 import tempfile
 import threading
 import time
@@ -12,6 +13,8 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
+
+import certifi
 
 MISSING = "no rows downloaded"
 HUB = "https://datasets-server.huggingface.co"
@@ -23,6 +26,13 @@ PACE = 1.0            # seconds between two requests to Hugging Face
 class NoRows(ValueError):
     def __str__(self):
         return "none of the downloaded rows belongs to this task"
+
+
+def opened(url: str, timeout: float):
+    """Some Pythons for macOS come without certificates, so those of certifi are added."""
+    safe = ssl.create_default_context()
+    safe.load_verify_locations(certifi.where())
+    return urllib.request.urlopen(url, timeout=timeout, context=safe)
 
 
 class Hub:
@@ -43,7 +53,7 @@ class Hub:
         for n in range(tries):
             self.wait()
             try:
-                with urllib.request.urlopen(url, timeout=60) as r:
+                with opened(url, 60) as r:
                     return json.load(r)
             except urllib.error.HTTPError as e:
                 if e.code not in (429, 500, 502, 503, 504) or n == tries - 1 or (
@@ -51,8 +61,8 @@ class Hub:
                     raise
                 if e.code == 429:
                     self.wait(60)
-            except (urllib.error.URLError, TimeoutError):
-                if n == tries - 1:
+            except (urllib.error.URLError, TimeoutError) as e:
+                if n == tries - 1 or isinstance(getattr(e, "reason", 0), ssl.SSLError):
                     raise
         raise AssertionError
 
@@ -63,8 +73,7 @@ ask_hub = Hub()
 def today(path: str) -> str:
     """The present name of a dataset. The hub follows a renaming, its server for rows does not."""
     try:
-        with urllib.request.urlopen("https://huggingface.co/api/datasets/"
-                                    + urllib.parse.quote(path), timeout=30) as r:
+        with opened("https://huggingface.co/api/datasets/" + urllib.parse.quote(path), 30) as r:
             return json.load(r)["id"]
     except (urllib.error.URLError, TimeoutError, KeyError, ValueError):
         return path
@@ -76,10 +85,11 @@ def where(cache: Path, path: str, name: str | None) -> Path:
 
 
 def fetch(cache: Path, path: str, name: str | None, asked: set[str], wanted: set[str],
-          more: bool = False) -> None:
-    """Save rows of every wanted split, or the reason why that was not possible. A split that some
-    task takes its questions from (`asked`) gives its end too, because many files are sorted, and
-    with `more` it gives rows from all over."""
+          more: bool = False) -> str | None:
+    """Save rows of every wanted split, or the reason why the dataset has none. Returns the reason
+    if the download itself failed, which is not saved. A split that some task takes its questions
+    from (`asked`) gives its end too, because many files are sorted, and with `more` it gives rows
+    from all over."""
     file = where(cache, path, name)
     got = json.loads(file.read_text()) if file.exists() else {"path": path, "name": name}
     have = got.setdefault("splits", {})
@@ -125,10 +135,10 @@ def fetch(cache: Path, path: str, name: str | None, asked: set[str], wanted: set
             have.update({s: None for s in wanted - set(have)})  # so that nobody asks again
     except (urllib.error.HTTPError, KeyError, IndexError) as e:
         if getattr(e, "code", 404) in (429, 500, 502, 503, 504) or have:
-            return  # a busy server is no fact about the dataset, so it is not saved
+            return str(e)  # a busy server is no fact about the dataset, so it is not saved
         got["error"] = f"no rows from Hugging Face: {e}"
-    except (urllib.error.URLError, TimeoutError, ValueError):
-        return
+    except (urllib.error.URLError, TimeoutError, ValueError) as e:
+        return str(e)
     file.write_text(json.dumps(got))
 
 
