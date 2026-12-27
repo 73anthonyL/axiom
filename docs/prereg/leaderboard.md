@@ -59,3 +59,11 @@ For small models that run on a laptop: give the model the same prompt and its ow
 that stop, and grade the finished answer with the leaderboard's own pattern. The models are chosen before looking at
 their share of right answers. A second check needs no run: Abacus AI reran two large models without the ":" and reported
 85.8% to 90.9% and 67.8% to 88.9% (#770). Their cut shares from part 1 should be at least as large as those gains.
+
+### The five models of part 2 (added 2026-12-27, while part 1 was running and before any of its results were read)
+
+`Phi-3-mini-4k-instruct`, `Qwen1.5-1.8B-Chat`, `stablelm-2-zephyr-1_6b`, `h2o-danube2-1.8b-chat` and `gemma-2b-it`: known chat
+models on the leaderboard that fit into 8 GB of memory, mostly as 4-bit copies. Up to 48 cut answers each, drawn with seed 0. As a control,
+24 uncut questions each are answered from the start: a 4-bit copy is not the leaderboard's model, and this shows how much that matters.
+
+Small models get few questions right, so their share says little about large ones. For those only the reruns by Abacus AI exist.
