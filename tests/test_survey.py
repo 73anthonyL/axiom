@@ -129,6 +129,8 @@ def test_other_right_answers_are_found_in_the_data():
     row = {"answer": {"aliases": ["David Seville", "Ross Bagdasarian"], "type": "Wikipedia"}}
     assert lmeval.also_right(row, ["David Seville"]) == ["David Seville", "Ross Bagdasarian"]
     assert lmeval.also_right({"question": ["a", "b"]}, ["a"]) == []
+    talk = {"questions": ["Who?", "When?"], "answers": {"input_text": ["Ann.", "In 1987."]}}
+    assert lmeval.also_right(talk, ["In 1987."]) == []
     row = {"mc2": {"labels": [1, 1, 0]}}
     assert lmeval.also_right_choices(row, ["x", "y", "z"], [0]) == ["x", "y"]
     assert lmeval.also_right_choices(row, ["x", "y", "z"], [2]) == []

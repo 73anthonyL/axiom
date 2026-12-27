@@ -13,6 +13,7 @@ from axiom.graders import SHOWN, Bench, Question, Unlikely
 from axiom.rows import NoRows
 
 DEFAULT_LIMIT = 256   # new tokens, when a task sets no limit (HF, vLLM and API backends)
+QUESTION_FIELD = re.compile(r"(^|_)questions?$", re.I)
 ANSWER_FIELD = re.compile(r"(^|_)(answers?|targets?|alias(es)?|golds?|references?)$", re.I)
 FLAG_FIELD = re.compile(r"(scores?|labels?|correct)$", re.I)
 SOLUTION_FIELD = re.compile(r"^(solution|rationale|cot|reasoning|worked_solution)$", re.I)
@@ -132,9 +133,13 @@ def lists(value) -> list[list[str]]:
 
 def also_right(doc: dict, right: list[str]) -> list[str]:
     """A list in a field for answers that holds the task's own right answer and more."""
+    # In a conversation, the list has one answer for each of its questions.
+    turns = {len(found) for key, value in doc.items() if QUESTION_FIELD.search(key)
+             for found in lists(value)}
     for key, value in doc.items():
         for found in lists(value) if ANSWER_FIELD.search(key) else []:
-            if len(found) > 1 and right and right[0].strip() in {f.strip() for f in found}:
+            if (len(found) > 1 and len(found) not in turns
+                    and right and right[0].strip() in {f.strip() for f in found}):
                 return found
     return []
 
