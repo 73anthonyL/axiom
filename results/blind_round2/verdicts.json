@@ -1,0 +1,110 @@
+{
+ "cases": {
+  "BUG": 240,
+  "LUCK": 0,
+  "CLAIM": 0
+ },
+ "bug_types": 12,
+ "methods": {
+  "reruns": {
+   "BUG_named_correctly": 0.8083333333333333,
+   "accused_given_bug": 0.125,
+   "accused_given_bug_ci95": [
+    0.008333333333333333,
+    0.2875
+   ]
+  },
+  "checks": {
+   "BUG_named_correctly": 0.7916666666666666,
+   "accused_given_bug": 0.05416666666666667,
+   "accused_given_bug_ci95": [
+    0.0,
+    0.15416666666666667
+   ]
+  },
+  "probes": {
+   "BUG_named_correctly": 0.8333333333333334,
+   "accused_given_bug": 0.11666666666666667,
+   "accused_given_bug_ci95": [
+    0.0,
+    0.2916666666666667
+   ]
+  }
+ },
+ "accused_by_cause": {
+  "confident_rows_only": {
+   "reruns": 0.0,
+   "checks": 0.0,
+   "probes": 0.0
+  },
+  "constant_init": {
+   "reruns": 0.0,
+   "checks": 0.0,
+   "probes": 0.0
+  },
+  "first_batch_only": {
+   "reruns": 0.0,
+   "checks": 0.0,
+   "probes": 0.0
+  },
+  "full_batch_denominator": {
+   "reruns": 0.0,
+   "checks": 0.0,
+   "probes": 0.0
+  },
+  "label_zero_dropped": {
+   "reruns": 0.0,
+   "checks": 0.0,
+   "probes": 0.0
+  },
+  "lr_decay_per_step": {
+   "reruns": 0.2,
+   "checks": 0.05,
+   "probes": 0.0
+  },
+  "pca_fit_separately": {
+   "reruns": 0.0,
+   "checks": 0.0,
+   "probes": 0.0
+  },
+  "relu_on_logits": {
+   "reruns": 0.0,
+   "checks": 0.0,
+   "probes": 0.0
+  },
+  "target_in_features": {
+   "reruns": 0.0,
+   "checks": 0.0,
+   "probes": 0.0
+  },
+  "val_fraction_inverted": {
+   "reruns": 0.75,
+   "checks": 0.15,
+   "probes": 0.0
+  },
+  "variance_scaling": {
+   "reruns": 0.45,
+   "checks": 0.45,
+   "probes": 0.8
+  },
+  "zeros_as_missing": {
+   "reruns": 0.1,
+   "checks": 0.0,
+   "probes": 0.6
+  }
+ },
+ "reruns_minus_probes": {
+  "difference": 0.008333333333333333,
+  "ci95": [
+   -0.1625,
+   0.19583333333333333
+  ]
+ },
+ "checks_minus_probes": {
+  "difference": -0.0625,
+  "ci95": [
+   -0.20833333333333334,
+   0.0375
+  ]
+ }
+}

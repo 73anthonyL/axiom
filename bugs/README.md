@@ -6,6 +6,7 @@ diagnostic tool. Once a file has been used to improve the tool it is development
 | File | Author | Used for |
 |---|---|---|
 | `blind_dev.py` | LLM agent, shown only `pipeline.py` and `mlp.py` | Blind round 1, then development |
+| `blind_round2.py` | A second LLM agent, same rules | Blind round 2 |
 
 ## Writing a new set
 
