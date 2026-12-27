@@ -1,0 +1,29 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "rusboost.py",
+        "old": "            self.base_estimator_ = DecisionTreeClassifier()",
+        "new": "            self.base_estimator_ = DecisionTreeClassifier(max_depth=1)",
+        "why": "PAPER.md step 2 says a decision stump (a tree of depth 1, Gini criterion) is fitted in each round, but the default base estimator is a fully grown tree and pipeline.py passes no other.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {"mistakes": [], "open_choices": []},
+  "p03": {"mistakes": [], "open_choices": []},
+  "p04": {
+    "mistakes": [
+      {
+        "file": "linear_models.py",
+        "old": "        return 0.5 * (np.tanh(x) + 1)",
+        "new": "        return 0.5 * (np.tanh(0.5 * x) + 1)",
+        "why": "PAPER.md specifies logistic regression with sigmoid probabilities 1/(1+exp(-s)), but 0.5*(tanh(s)+1) equals sigmoid(2s), which doubles the slope and so changes the gradient, the effective step size and the effective penalty.",
+        "confidence": 88
+      }
+    ],
+    "open_choices": []
+  },
+  "p05": {"mistakes": [], "open_choices": []}
+}

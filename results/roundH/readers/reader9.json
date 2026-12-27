@@ -1,0 +1,38 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "tree.py",
+        "old": "np.unique(targets[\"y\"], return_counts=True)[1] / float(targets[\"y\"].shape[0])",
+        "new": "np.bincount(targets[\"y\"], minlength=2) / float(targets[\"y\"].shape[0])",
+        "why": "PAPER.md says a leaf stores the proportions of the two classes, but a pure leaf here stores the length-1 array [1.0], which broadcasts to both classes, so a leaf holding only 'rest' examples gives the class a score of 1 instead of 0.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "sdml.py",
+        "old": "    P = M + self.balance_param * loss_matrix\n    emp_cov = pinvh(P)\n    # hack: ensure positive semidefinite\n    emp_cov = emp_cov.T.dot(emp_cov)\n",
+        "new": "    emp_cov = M + self.balance_param * loss_matrix\n",
+        "why": "PAPER.md gives the graphical lasso S = I + eta * sum y (xi - xj)(xi - xj)^T itself as the covariance, but the code inverts S and squares the inverse first, so the learned metric approximates S squared instead of a sparse inverse of S.",
+        "confidence": 95
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [],
+    "open_choices": []
+  }
+}

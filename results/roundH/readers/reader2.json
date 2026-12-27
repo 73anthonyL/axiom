@@ -1,0 +1,50 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "principal_component_analysis.py",
+        "old": "np.linalg.svd(mat.T)",
+        "new": "np.linalg.svd((mat - mat.mean(axis=0)).T)",
+        "why": "PAPER.md finds the principal directions from an SVD of the mean-centred training matrix, but the code decomposes the uncentred matrix, so the leading direction mostly follows the mean of the [0, 1]-scaled features.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [
+      {
+        "file": "svm.py",
+        "old": "self.y[i] * (self.alpha[i] - alpha_jo) * self.K[i, i]",
+        "new": "self.y[i] * (self.alpha[i] - alpha_io) * self.K[i, i]",
+        "why": "PAPER.md recomputes the bias from example i after the usual analytic SMO update, which needs the change in example i's own multiplier (alpha_i minus its old value alpha_io), but the code subtracts the old multiplier of j.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p06": {
+    "mistakes": [
+      {
+        "file": "base.py",
+        "old": "            self.pool_classifiers_ = BaggingClassifier(\n                random_state=self.random_state_)\n            self.pool_classifiers_.fit(X, y)\n        else:\n            self._check_base_classifier_fitted()\n            self.pool_classifiers_ = self.pool_classifiers\n\n        self.n_classifiers_ = len(self.pool_classifiers_)\n\n        # check if the input parameters are correct. Raise an error if the\n        # generated_pool is not fitted or k < 1\n        self._validate_parameters()\n\n        # Check if base classifiers are not using LabelEncoder (the case for\n        # scikit-learn's ensembles):\n        if isinstance(self.pool_classifiers_, BaseEnsemble):\n            self.base_already_encoded_ = True\n        else:\n            self.base_already_encoded_ = False\n\n        self._setup_label_encoder(y)\n        y_ind = self.enc_.transform(y)\n",
+        "new": "            # Split the data into one part for the pool and one (DSEL) for\n            # the estimation of competence\n            from sklearn.model_selection import train_test_split\n            X_pool, X_dsel, y_pool, y_dsel = train_test_split(\n                X, y, test_size=self.DSEL_perc,\n                random_state=self.random_state_)\n            self.pool_classifiers_ = BaggingClassifier(\n                random_state=self.random_state_)\n            self.pool_classifiers_.fit(X_pool, y_pool)\n            # The trees number the classes of the pool's half; use the numbers\n            # of the full label set, in case a rare class is missing there\n            numbers = np.searchsorted(np.unique(y),\n                                      self.pool_classifiers_.classes_)\n            for tree in self.pool_classifiers_:\n                tree.classes_ = numbers[tree.classes_.astype(int)]\n        else:\n            self._check_base_classifier_fitted()\n            self.pool_classifiers_ = self.pool_classifiers\n            X_dsel, y_dsel = X, y\n\n        self.n_classifiers_ = len(self.pool_classifiers_)\n\n        # check if the input parameters are correct. Raise an error if the\n        # generated_pool is not fitted or k < 1\n        self._validate_parameters()\n\n        # Check if base classifiers are not using LabelEncoder (the case for\n        # scikit-learn's ensembles):\n        if isinstance(self.pool_classifiers_, BaseEnsemble):\n            self.base_already_encoded_ = True\n        else:\n            self.base_already_encoded_ = False\n\n        self._setup_label_encoder(y)\n        X, y_ind = X_dsel, self.enc_.transform(y_dsel)\n",
+        "why": "PAPER.md divides the training set at random into two halves, one for the pool and one held out to estimate competence, but the code ignores DSEL_perc and uses all training rows for both, so competence is measured on rows the trees were trained on.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  }
+}

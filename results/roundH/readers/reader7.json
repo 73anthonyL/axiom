@@ -1,0 +1,46 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "prepare_for_training.py",
+        "old": "        data_processed = generate_sinusoids(data_normalized, sinusoid_degree)",
+        "new": "        sinusoids = generate_sinusoids(data_normalized, sinusoid_degree)\n        data_processed = np.concatenate((data_processed, sinusoids), axis=1)",
+        "why": "PAPER.md (Feature expansion) says the model receives z together with sin(z) and sin(2z), 3d features in all, but the code overwrites z with the sines and keeps only 2d features.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "layers.py",
+        "old": "        self.running_mean = 0\n        self.running_var = 0\n\n    def initialize(self, optimizer):\n        # Initialize the parameters\n        self.gamma  = np.ones(self.input_shape)\n        self.beta = np.zeros(self.input_shape)\n        # parameter optimizers\n        self.gamma_opt  = copy.copy(optimizer)\n        self.beta_opt = copy.copy(optimizer)\n\n    def forward_pass(self, X, training=True):\n        if training:\n            mean = np.mean(X, axis=0)\n            var = np.var(X, axis=0)\n",
+        "new": "        self.running_mean = None\n        self.running_var = None\n\n    def initialize(self, optimizer):\n        # Initialize the parameters\n        self.gamma  = np.ones(self.input_shape)\n        self.beta = np.zeros(self.input_shape)\n        # parameter optimizers\n        self.gamma_opt  = copy.copy(optimizer)\n        self.beta_opt = copy.copy(optimizer)\n\n    def forward_pass(self, X, training=True):\n        if training:\n            mean = np.mean(X, axis=0)\n            var = np.var(X, axis=0)\n            # The running estimates start from the statistics of the first mini-batch\n            if self.running_mean is None:\n                self.running_mean = mean\n                self.running_var = var\n",
+        "why": "PAPER.md (Batch normalisation) says the running mean and variance are initialised with the statistics of the first mini-batch, but the code starts both at zero, so with momentum 0.99 the test-time statistics are biased towards zero.",
+        "confidence": 95
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "dt.py",
+        "old": "        self.depth += 1\n        feat_idxs = np.random.choice(M, self.n_feats, replace=False)\n\n        # greedily select the best split according to `criterion`\n        feat, thresh = self._segment(X, Y, feat_idxs)\n        l = np.argwhere(X[:, feat] <= thresh).flatten()\n        r = np.argwhere(X[:, feat] > thresh).flatten()\n\n        # grow the children that result from the split\n        left = self._grow(X[l, :], Y[l])\n        right = self._grow(X[r, :], Y[r])\n",
+        "new": "        feat_idxs = np.random.choice(M, self.n_feats, replace=False)\n\n        # a feature that is constant in this node offers no threshold; if none varies, stop here\n        feat_idxs = [i for i in feat_idxs if X[:, i].min() < X[:, i].max()]\n        if len(feat_idxs) == 0:\n            if self.classifier:\n                return Leaf(np.bincount(Y, minlength=self.n_classes) / len(Y))\n            return Leaf(np.mean(Y, axis=0))\n\n        # greedily select the best split according to `criterion`\n        feat, thresh = self._segment(X, Y, feat_idxs)\n        l = np.argwhere(X[:, feat] <= thresh).flatten()\n        r = np.argwhere(X[:, feat] > thresh).flatten()\n\n        # grow the children that result from the split, one level below this node\n        self.depth += 1\n        left = self._grow(X[l, :], Y[l])\n        right = self._grow(X[r, :], Y[r])\n        self.depth -= 1\n",
+        "why": "PAPER.md (Stopping) makes a node a leaf when it lies at depth six with the root at depth zero, but self.depth is a shared counter that is never lowered again, so it counts all splits made so far and the whole tree stops after six splits.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [],
+    "open_choices": []
+  }
+}

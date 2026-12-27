@@ -1,0 +1,57 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "layers.py",
+        "old": "grad_v = grad_t.T.dot(self.states[:, t])",
+        "new": "grad_v += grad_t.T.dot(self.states[:, t])",
+        "why": "PAPER.md says the label is the target at all five time steps with gradients summed over time steps, but the output-weight gradient is overwritten at each step, so only the first time step's gradient (the last one visited) updates V.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "lm.py",
+        "old": "gamma * l1norm(beta) * np.sign(beta)",
+        "new": "gamma * np.sign(beta)",
+        "why": "PAPER.md gives the update as (eta/N)[X^T(y - p) + gamma sign(beta)], but the code multiplies the sign term by the L1 norm of beta.",
+        "confidence": 95
+      },
+      {
+        "file": "lm.py",
+        "old": "penalty = 0.5 * self.gamma * np.linalg.norm(self.beta, ord=order) ** 2",
+        "new": "norm = np.linalg.norm(self.beta, ord=order)\n        penalty = 0.5 * self.gamma * norm ** 2 if order == 2 else self.gamma * norm",
+        "why": "PAPER.md monitors L(beta) with the penalty gamma*||beta||_1 to decide when to stop, but the code uses half the squared L1 norm, which changes the stopping iteration.",
+        "confidence": 88
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "balanced_forest.py",
+        "old": "X_resampled, y_resampled = sampler.fit_resample(X, y)",
+        "new": "X_resampled, y_resampled = sampler.fit_resample(X, y)\n    n_samples_bootstrap = _get_n_samples_bootstrap(\n        n_samples=X_resampled.shape[0], max_samples=forest.max_samples\n    )",
+        "why": "PAPER.md says the bootstrap has as many draws as the balanced set has observations, but the number of draws is taken from the size of the full unbalanced training set.",
+        "confidence": 95
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p06": {
+    "mistakes": [],
+    "open_choices": []
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "generate_sinusoids.py",
+        "old": "    for degree in range(1, sinusoid_degree):",
+        "new": "    for degree in range(1, sinusoid_degree + 1):",
+        "why": "PAPER.md says both sin(z) and sin(2z) are added for every standardised feature (3d values in total), but with sinusoid_degree=2 the loop stops after sin(z), leaving 2d values.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "activations.py",
+        "old": "        return np.ones_like(x) * 0.2",
+        "new": "        return np.where((x >= -2.5) & (x <= 2.5), 0.2, 0.0)",
+        "why": "PAPER.md says the derivative of the hard sigmoid is 0.2 for -2.5 <= z <= 2.5 and zero elsewhere, but the code returns 0.2 everywhere, so saturated units still pass gradient.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "layers.py",
+        "old": "            # Update the layer weights\n            self.W = self.W_opt.update(self.W, grad_w)\n            self.wb = self.wb_opt.update(self.wb, grad_wb)\n\n        # Return accumulated gradient for next layer\n        acc_grad = acc_grad.dot(self.W.T)\n        return acc_grad",
+        "new": "            # Accumulated gradient for next layer, with the weights of the forward pass\n            acc_grad = acc_grad.dot(self.W.T)\n\n            # Update the layer weights\n            self.W = self.W_opt.update(self.W, grad_w)\n            self.wb = self.wb_opt.update(self.wb, grad_wb)\n            return acc_grad\n\n        return acc_grad.dot(self.W.T)",
+        "why": "PAPER.md trains by backpropagation with stochastic gradient descent on the cross-entropy, but the gradient sent to the layer below is computed with the already updated weights instead of those used in the forward pass, so it is not the gradient of the loss.",
+        "confidence": 92
+      }
+    ],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [],
+    "open_choices": []
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "lmnn.py",
+        "old": "        L_next = L - 2 * learn_rate * G",
+        "new": "        L_next = L - 2 * learn_rate * L.dot(G)",
+        "why": "PAPER.md asks for full-batch gradient descent on L, and the objective is tr(G L^T L) plus a constant, whose gradient with respect to L is 2 L G; the code steps along 2 G (the gradient with respect to M = L^T L), which is wrong as soon as L leaves the identity.",
+        "confidence": 93
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "pca.py",
+        "old": "            Vh = Vh.T",
+        "new": "            Vh = Vh.T[np.argsort(-np.real(s))]",
+        "why": "PAPER.md keeps the eigenvectors that belong to the largest eigenvalues, but np.linalg.eig returns eigenvalues in no particular order and the code keeps the first n_components without sorting.",
+        "confidence": 96
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [],
+    "open_choices": []
+  }
+}

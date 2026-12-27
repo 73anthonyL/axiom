@@ -1,0 +1,46 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "linear_regression.py",
+        "old": "features_mean = np.mean(training_set)\n\n        # Calculate the standard deviation for each feature.\n        features_deviation = np.std(training_set)",
+        "new": "features_mean = np.mean(training_set, axis=0)\n\n        # Calculate the standard deviation for each feature.\n        features_deviation = np.std(training_set, axis=0)",
+        "why": "PAPER.md standardises each feature with its own mean and population standard deviation over the drawn examples, but the code uses one scalar mean and deviation taken over the whole matrix.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "single_best.py",
+        "old": "np.argmax(idx)",
+        "new": "np.argmax(performances)",
+        "why": "PAPER.md selects the tree with the highest accuracy on the selection half, but argmax of the scalar loop index is always 0, so the first tree is always chosen.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [
+      {
+        "file": "softmax_regression.py",
+        "old": "self.w_ += (self.eta * -grad_loss_wrt_w +",
+        "new": "self.w_ += (self.eta * -grad_loss_wrt_w -",
+        "why": "PAPER.md updates W by W - eta[X^T(P - Y) + lambda W], but the code adds eta*lambda*W, so the penalty grows the weights instead of shrinking them.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  }
+}

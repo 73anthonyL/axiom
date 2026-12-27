@@ -1,0 +1,46 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "logistic_regression.py",
+        "old": "optimized_theta = minification_result.jac.reshape((num_features, 1))",
+        "new": "optimized_theta = minification_result.x.reshape((num_features, 1))",
+        "why": "PAPER.md predicts with the parameters that minimise J(θ), but the code stores the final gradient (.jac) as θ instead of the solution (.x).",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "optimizers.py",
+        "old": "adaptive_lr = RMS_delta_w * np.linalg.pinv(RMS_grad).T",
+        "new": "adaptive_lr = RMS_delta_w / RMS_grad",
+        "why": "PAPER.md updates parameters by Adadelta, whose step is the elementwise ratio RMS(Δw)/RMS(g); the transposed matrix pseudo-inverse of RMS(g) is not its elementwise reciprocal.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "stacking_cv_classification.py",
+        "old": "            self.meta_clf_.fit(meta_features, reordered_labels,\n                               sample_weight=sample_weight)",
+        "new": "            self.meta_clf_.fit(meta_features, reordered_labels,\n                               sample_weight=np.concatenate(\n                                   [_safe_indexing(sample_weight, test_indices)\n                                    for _, test_indices in folds]))",
+        "why": "PAPER.md trains the meta-classifier with the same per-row class-balancing weights, but the meta-features and labels are in fold order while the weights stay in the original row order, so rows get the weights of other rows.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [],
+    "open_choices": []
+  }
+}

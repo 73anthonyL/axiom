@@ -1,0 +1,38 @@
+{
+  "p01": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "borderline_smote.py",
+        "old": "            X_new, y_new = self._make_samples(\n                X_danger,\n                y.dtype,\n                class_sample,\n                X_to_sample_from,\n                nns,\n                n_samples,\n            )\n",
+        "new": "            rng = np.random.RandomState(self.random_state)\n            pairs = rng.randint(low=0, high=nns.size, size=n_samples)\n            rows, cols = np.divmod(pairs, nns.shape[1])\n            steps = rng.uniform(size=n_samples)[:, np.newaxis]\n            if self.kind == \"borderline-2\":\n                # neighbours of another class: shorten the step by v ~ U(0, 0.5)\n                other = y[nns[rows, cols]] != class_sample\n                steps[other] *= rng.uniform(low=0.0, high=0.5, size=(other.sum(), 1))\n            X_new = self._generate_samples(\n                X_danger, X_to_sample_from, nns, rows, cols, steps, class_sample\n            )\n            y_new = np.full(n_samples, fill_value=class_sample, dtype=y.dtype)\n",
+        "why": "PAPER.md (Over-sampling) says the step towards a neighbour z of another class is multiplied by v ~ U(0, 0.5), but the code never checks the class of z and uses the full step u ~ U(0, 1) for every pair, so synthetic points land deep inside other classes.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "optimizers.py",
+        "old": "self.w_updt = self.learning_rate * np.linalg.pinv(np.sqrt(self.Eg + self.eps)).T * grad_wrt_w",
+        "new": "self.w_updt = self.learning_rate * grad_wrt_w / np.sqrt(self.Eg + self.eps)",
+        "why": "PAPER.md (Training) specifies RMSprop, which divides each gradient entry by the square root of its own running average plus epsilon, but the code multiplies by the transposed matrix pseudo-inverse of that array instead of its element-wise reciprocal.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p05": {
+    "mistakes": [],
+    "open_choices": []
+  }
+}
