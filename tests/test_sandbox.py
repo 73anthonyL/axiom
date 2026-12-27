@@ -96,3 +96,18 @@ def test_no_sandbox_means_no_run(monkeypatch):
     monkeypatch.setattr(sys, "platform", "win32")
     with pytest.raises(sandbox.Unavailable):
         sandbox.tool()
+
+
+def test_python_is_found_through_links_but_the_home_folder_is_not(tmp_path, monkeypatch):
+    home = tmp_path.resolve()
+    real, env = home / "uv/cpython-3.12.16", home / "project/.venv"
+    for folder in (real / "bin", env / "bin", home / "bin"):
+        folder.mkdir(parents=True)
+    (real / "bin/python3.12").touch()
+    (home / "uv/cpython-3.12").symlink_to(real)  # uv's name for the newest 3.12
+    (home / "bin/python").symlink_to(home / "uv/cpython-3.12/bin/python3.12")
+    (env / "bin/python").symlink_to(home / "bin/python")
+    monkeypatch.setattr(sandbox.sys, "executable", str(env / "bin/python"))
+    monkeypatch.setattr(sandbox.sys, "prefix", str(env))
+    monkeypatch.setattr(sandbox.sys, "base_prefix", str(real))
+    assert set(sandbox.python_folders()) == {str(env), str(real), str(home / "uv/cpython-3.12")}

@@ -57,10 +57,18 @@ def check() -> None:
 
 
 def python_folders() -> list[str]:
-    """What this interpreter needs to start: the environment and the Python it was made from. Either
-    can be reached through a link, so both spellings are listed."""
-    both = [p for x in (sys.prefix, sys.base_prefix) for p in (x, os.path.realpath(x))]
-    return list(dict.fromkeys(both))
+    """What this interpreter needs to start: the environment and the Python it was made from, under
+    every name that leads there. uv, for example, starts Python through a linked folder that
+    `sys.base_prefix` does not mention. A folder that is not this Python is never added, because a
+    link in ~/bin would otherwise open the whole home folder."""
+    names = [p for x in (sys.prefix, sys.base_prefix) for p in (x, os.path.realpath(x))]
+    real, step = {os.path.realpath(x) for x in names}, sys.executable
+    while os.path.islink(step):
+        step = os.path.normpath(os.path.join(os.path.dirname(step), os.readlink(step)))
+        folder = os.path.dirname(os.path.dirname(step))
+        if os.path.realpath(folder) in real:
+            names.append(folder)
+    return list(dict.fromkeys(names))
 
 
 def environment(tmp) -> dict[str, str]:
