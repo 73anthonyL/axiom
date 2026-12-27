@@ -1,0 +1,22 @@
+{
+ "mistakes": [
+  {
+   "file": "subsampling.py",
+   "old": "    rng = np.random.default_rng(seed)",
+   "new": "    rng = np.random.RandomState(seed)",
+   "why": "PAPER.md says the 400 examples are drawn keeping each feature vector with its label, but the labels (numpy) are sampled with default_rng while the features (DataFrame) are sampled with RandomState, so the same seed picks different rows and the labels are mismatched with the features.",
+   "confidence": 98
+  }
+ ],
+ "open_choices": [],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 6,
+  "requests": 1,
+  "list_price_usd": 0.041099,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

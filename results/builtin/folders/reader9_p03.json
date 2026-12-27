@@ -1,0 +1,24 @@
+{
+ "mistakes": [],
+ "open_choices": [
+  {
+   "setting": "Which rows the empirical tail probabilities and skewness are computed on when scoring test examples: the class's training rows pooled with the whole test batch (as in the code), or the class's training rows only, and how zero counts are then smoothed",
+   "file": "ecod.py",
+   "old": "            X = np.concatenate((self.X_train, X), axis=0)\n        self.U_l = -1 * np.log(column_ecdf(X))\n        self.U_r = -1 * np.log(column_ecdf(-X))\n\n        skewness = np.sign(skew(X, axis=0))",
+   "values": [
+    "            T = np.sort(self.X_train, axis=0)\n            n = T.shape[0]\n            left = np.column_stack([np.searchsorted(T[:, j], X[:, j], side='right') for j in range(X.shape[1])])\n            right = n - np.column_stack([np.searchsorted(T[:, j], X[:, j], side='left') for j in range(X.shape[1])])\n            self.U_l = -1 * np.log((left + 1) / (n + 1))\n            self.U_r = -1 * np.log((right + 1) / (n + 1))\n            skewness = np.sign(skew(T, axis=0))\n        else:\n            self.U_l = -1 * np.log(column_ecdf(X))\n            self.U_r = -1 * np.log(column_ecdf(-X))\n            skewness = np.sign(skew(X, axis=0))",
+    "            T = np.sort(self.X_train, axis=0)\n            n = T.shape[0]\n            left = np.column_stack([np.searchsorted(T[:, j], X[:, j], side='right') for j in range(X.shape[1])])\n            right = n - np.column_stack([np.searchsorted(T[:, j], X[:, j], side='left') for j in range(X.shape[1])])\n            self.U_l = -1 * np.log(np.maximum(left, 1) / n)\n            self.U_r = -1 * np.log(np.maximum(right, 1) / n)\n            skewness = np.sign(skew(T, axis=0))\n        else:\n            self.U_l = -1 * np.log(column_ecdf(X))\n            self.U_r = -1 * np.log(column_ecdf(-X))\n            skewness = np.sign(skew(X, axis=0))"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 31,
+  "requests": 1,
+  "list_price_usd": 0.11599899999999999,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

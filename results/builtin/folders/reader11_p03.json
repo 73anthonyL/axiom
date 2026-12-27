@@ -1,0 +1,22 @@
+{
+ "mistakes": [
+  {
+   "file": "kde.py",
+   "old": "        self.kde_.fit(X)\n",
+   "new": "        self.kde_.set_params(bandwidth=self.bandwidth)\n        self.kde_.fit(X)\n",
+   "why": "PAPER.md says the bandwidth is chosen from {0.2, 0.35, 0.6, 1.0, 1.7} by held-out accuracy, but the KernelDensity is built only in __init__, so set_params(bandwidth=...) in pipeline.py never reaches it and every fit, including the final one, uses the default bandwidth 1.0.",
+   "confidence": 97
+  }
+ ],
+ "open_choices": [],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 10,
+  "requests": 1,
+  "list_price_usd": 0.06377100000000001,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

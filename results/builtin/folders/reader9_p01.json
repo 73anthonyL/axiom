@@ -1,0 +1,24 @@
+{
+ "mistakes": [],
+ "open_choices": [
+  {
+   "setting": "Whether the first (DC / window mean) Fourier coefficient is dropped before forming words, i.e. whether windows are mean-normalised",
+   "file": "pipeline.py",
+   "old": "norm=True,",
+   "values": [
+    "norm=True,",
+    "norm=False,"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 32,
+  "requests": 1,
+  "list_price_usd": 0.148551,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

@@ -1,0 +1,107 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Regularisation strength C of the logistic regressions (the code uses the library default of 1.0)",
+    "file": "pipeline.py",
+    "old": "LogisticRegression(max_iter=300, random_state=seed)",
+    "values": [
+     "LogisticRegression(C=0.01, max_iter=300, random_state=seed)",
+     "LogisticRegression(C=0.1, max_iter=300, random_state=seed)",
+     "LogisticRegression(C=10.0, max_iter=300, random_state=seed)",
+     "LogisticRegression(C=100.0, max_iter=300, random_state=seed)"
+    ]
+   },
+   {
+    "setting": "Feature scaling before the logistic regressions (the code standardises; the paper mentions no preprocessing)",
+    "file": "pipeline.py",
+    "old": "scaler = StandardScaler().fit(Xtr)",
+    "values": [
+     "scaler = StandardScaler(with_mean=False, with_std=False).fit(Xtr)",
+     "scaler = __import__(\"sklearn.preprocessing\", fromlist=[\"MinMaxScaler\"]).MinMaxScaler().fit(Xtr)"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 30,
+   "requests": 1,
+   "list_price_usd": 0.145227,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p02": {
+  "mistakes": [
+   {
+    "file": "pipeline.py",
+    "old": "    Ltr = coder.fit_transform(Xtr[:, varying]).astype(np.uint8)\n    Lte = coder.transform(Xte[:, varying]).astype(np.uint8)",
+    "new": "    Ltr = coder.fit_transform(Xtr[:, varying]).astype(np.int64)\n    Lte = coder.transform(Xte[:, varying]).astype(np.int64)",
+    "why": "PAPER.md requires right-tail probabilities, which ECOD gets from column_ecdf(-X); on uint8 the negation wraps (-0 stays 0 while -1 becomes 255), so level 0 sorts as the smallest value instead of the largest and gets a right-tail probability of P(X=0) instead of 1.",
+    "confidence": 96
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "Whether test examples are scored jointly or in small batches: ECOD pools the rows being scored with the class's training rows when it computes the tail probabilities and skewness, and PAPER.md does not say how many test rows are pooled at once",
+    "file": "pipeline.py",
+    "old": "ECOD().fit(Ltr[ytr == c]).decision_function(Lte)",
+    "values": [
+     "np.concatenate([ECOD().fit(Ltr[ytr == c]).decision_function(Lte[i:i + 100]) for i in range(0, len(Lte), 100)])",
+     "np.concatenate([ECOD().fit(Ltr[ytr == c]).decision_function(Lte[i:i + 10]) for i in range(0, len(Lte), 10)])"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 28,
+   "requests": 1,
+   "list_price_usd": 0.10195499999999999,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p03": {
+  "mistakes": [],
+  "open_choices": [],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 9,
+   "requests": 1,
+   "list_price_usd": 0.061927,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p04": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Whether the zero-frequency (window mean) Fourier coefficient is dropped before forming words, i.e. whether each window is mean-normalised",
+    "file": "pipeline.py",
+    "old": "norm=True,",
+    "values": [
+     "norm=False,",
+     "norm=True,"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 32,
+   "requests": 1,
+   "list_price_usd": 0.15070299999999998,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ }
+}

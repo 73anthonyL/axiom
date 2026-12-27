@@ -1,0 +1,34 @@
+{
+ "mistakes": [],
+ "open_choices": [
+  {
+   "setting": "Number of inner (seasonal/trend) passes of STL per robustness update",
+   "file": "pipeline.py",
+   "old": "inner_iter=1",
+   "values": [
+    "inner_iter=2",
+    "inner_iter=5"
+   ]
+  },
+  {
+   "setting": "Trend loess window of STL (the code falls back to the default formula, which gives 9 for period 4)",
+   "file": "stl.py",
+   "old": "trend: int | None = None",
+   "values": [
+    "trend: int | None = 5",
+    "trend: int | None = 7",
+    "trend: int | None = 13"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 34,
+  "requests": 1,
+  "list_price_usd": 0.151335,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Whether the first Fourier coefficient (the window mean) is dropped before forming the SFA words; the Temporal Dictionary Ensemble treats this as a searched parameter and PAPER.md does not state it",
+    "file": "pipeline.py",
+    "old": "norm=True",
+    "values": [
+     "norm=False",
+     "norm=True"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 33,
+   "requests": 1,
+   "list_price_usd": 0.136052,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p02": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Number of principal components kept (or fraction of variance retained) before the Gaussian naive Bayes classifier",
+    "file": "lag_wrapper.py",
+    "old": "n_components=1 - 1e-6",
+    "values": [
+     "n_components=0.9",
+     "n_components=0.95",
+     "n_components=0.99",
+     "n_components=None"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 13,
+   "requests": 1,
+   "list_price_usd": 0.062448000000000004,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p03": {
+  "mistakes": [
+   {
+    "file": "bayesian_lin_reg.py",
+    "old": "        new_ss = np.eye(new_cap, dtype=np.float64) * diag",
+    "new": "        new_ss = np.eye(new_cap, dtype=np.float64) * self.alpha",
+    "why": "PAPER.md states a zero-mean isotropic Gaussian prior with precision alpha = 0.01, so the precision matrix must start at alpha*I, but the code starts it at (1/alpha)*I = 100*I, and learn_many inverts that matrix to get the posterior covariance.",
+    "confidence": 97
+   }
+  ],
+  "open_choices": [],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 10,
+   "requests": 1,
+   "list_price_usd": 0.05806,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p04": {
+  "mistakes": [],
+  "open_choices": [],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 17,
+   "requests": 1,
+   "list_price_usd": 0.085272,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ }
+}

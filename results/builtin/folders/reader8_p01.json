@@ -1,0 +1,32 @@
+{
+ "mistakes": [
+  {
+   "file": "ecod.py",
+   "old": "        if hasattr(self, 'X_train'):\n            original_size = X.shape[0]\n            X = np.concatenate((self.X_train, X), axis=0)\n        self.U_l = -1 * np.log(column_ecdf(X))\n        self.U_r = -1 * np.log(column_ecdf(-X))\n\n        skewness = np.sign(skew(X, axis=0))",
+   "new": "        reference = X\n        if hasattr(self, 'X_train'):\n            original_size = X.shape[0]\n            reference = self.X_train\n        n_ref = reference.shape[0]\n        ordered = np.sort(reference, axis=0)\n        n_le = np.column_stack([\n            np.searchsorted(ordered[:, j], X[:, j], side='right')\n            for j in range(X.shape[1])])\n        n_ge = n_ref - np.column_stack([\n            np.searchsorted(ordered[:, j], X[:, j], side='left')\n            for j in range(X.shape[1])])\n        # tail probabilities under the fitted rows only, floored at 1/n\n        self.U_l = -1 * np.log(np.maximum(n_le, 1) / n_ref)\n        self.U_r = -1 * np.log(np.maximum(n_ge, 1) / n_ref)\n\n        skewness = np.sign(skew(reference, axis=0))",
+   "why": "PAPER.md fits one detector per class, but here the whole test set (all classes) is pooled with the class's training rows to compute the ECDFs and skewness, so each test score depends on the other test rows and is not on the scale of the training scores used for min-max scaling.",
+   "confidence": 62
+  }
+ ],
+ "open_choices": [
+  {
+   "setting": "How scores outside the class's training score range are treated after min-max scaling (clipped to [0, 1], which creates ties resolved to the lowest class index, or left unclipped)",
+   "file": "base.py",
+   "old": ".ravel().clip(0, 1)",
+   "values": [
+    ".ravel()",
+    ".ravel().clip(0, None)"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 35,
+  "requests": 1,
+  "list_price_usd": 0.134631,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

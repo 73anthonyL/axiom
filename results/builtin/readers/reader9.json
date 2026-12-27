@@ -1,0 +1,106 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Whether the first (DC / window mean) Fourier coefficient is dropped before forming words, i.e. whether windows are mean-normalised",
+    "file": "pipeline.py",
+    "old": "norm=True,",
+    "values": [
+     "norm=True,",
+     "norm=False,"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 32,
+   "requests": 1,
+   "list_price_usd": 0.148551,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p02": {
+  "mistakes": [
+   {
+    "file": "pipeline.py",
+    "old": "(ytr == c).astype(np.uint8)",
+    "new": "(ytr == c).astype(int)",
+    "why": "PAPER.md selects the model by overall and worst-group zero-one loss, but with uint8 labels (and hence uint8 predictions) the subtraction 0 - 1 in AbsoluteLoss.eval wraps to 255, so each false positive costs 255 instead of 1 and the wrong grid model is kept.",
+    "confidence": 96
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "Regularisation strength (C) of the logistic regressions",
+    "file": "pipeline.py",
+    "old": "max_iter=300",
+    "values": [
+     "max_iter=300, C=0.01",
+     "max_iter=300, C=0.1",
+     "max_iter=300, C=10.0",
+     "max_iter=300, C=100.0"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 18,
+   "requests": 1,
+   "list_price_usd": 0.10943499999999999,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p03": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Which rows the empirical tail probabilities and skewness are computed on when scoring test examples: the class's training rows pooled with the whole test batch (as in the code), or the class's training rows only, and how zero counts are then smoothed",
+    "file": "ecod.py",
+    "old": "            X = np.concatenate((self.X_train, X), axis=0)\n        self.U_l = -1 * np.log(column_ecdf(X))\n        self.U_r = -1 * np.log(column_ecdf(-X))\n\n        skewness = np.sign(skew(X, axis=0))",
+    "values": [
+     "            T = np.sort(self.X_train, axis=0)\n            n = T.shape[0]\n            left = np.column_stack([np.searchsorted(T[:, j], X[:, j], side='right') for j in range(X.shape[1])])\n            right = n - np.column_stack([np.searchsorted(T[:, j], X[:, j], side='left') for j in range(X.shape[1])])\n            self.U_l = -1 * np.log((left + 1) / (n + 1))\n            self.U_r = -1 * np.log((right + 1) / (n + 1))\n            skewness = np.sign(skew(T, axis=0))\n        else:\n            self.U_l = -1 * np.log(column_ecdf(X))\n            self.U_r = -1 * np.log(column_ecdf(-X))\n            skewness = np.sign(skew(X, axis=0))",
+     "            T = np.sort(self.X_train, axis=0)\n            n = T.shape[0]\n            left = np.column_stack([np.searchsorted(T[:, j], X[:, j], side='right') for j in range(X.shape[1])])\n            right = n - np.column_stack([np.searchsorted(T[:, j], X[:, j], side='left') for j in range(X.shape[1])])\n            self.U_l = -1 * np.log(np.maximum(left, 1) / n)\n            self.U_r = -1 * np.log(np.maximum(right, 1) / n)\n            skewness = np.sign(skew(T, axis=0))\n        else:\n            self.U_l = -1 * np.log(column_ecdf(X))\n            self.U_r = -1 * np.log(column_ecdf(-X))\n            skewness = np.sign(skew(X, axis=0))"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 31,
+   "requests": 1,
+   "list_price_usd": 0.11599899999999999,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p04": {
+  "mistakes": [
+   {
+    "file": "piecewise.py",
+    "old": "            sz_segment = _ts_size(X[i_ts]) // self.n_segments\n            for i_seg in range(self.n_segments):\n                start = i_seg * sz_segment\n                end = start + sz_segment\n",
+    "new": "            size = _ts_size(X[i_ts])\n            for i_seg in range(self.n_segments):\n                start = i_seg * size // self.n_segments\n                end = (i_seg + 1) * size // self.n_segments\n",
+    "why": "PAPER.md reads each example as a series over its features and reduces that whole series to 8 segments, but the floored segment length silently discards the last (n_features mod 8) features, so they never reach the word or the classifier.",
+    "confidence": 77
+   }
+  ],
+  "open_choices": [],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 14,
+   "requests": 1,
+   "list_price_usd": 0.07616300000000001,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "mistakes": [],
+ "open_choices": [
+  {
+   "setting": "Whether the first Fourier coefficient (the window mean) is dropped before forming the SFA words; the Temporal Dictionary Ensemble treats this as a searched parameter and PAPER.md does not state it",
+   "file": "pipeline.py",
+   "old": "norm=True",
+   "values": [
+    "norm=False",
+    "norm=True"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 33,
+  "requests": 1,
+  "list_price_usd": 0.136052,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

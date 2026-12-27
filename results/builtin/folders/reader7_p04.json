@@ -1,0 +1,41 @@
+{
+ "mistakes": [
+  {
+   "file": "pipeline.py",
+   "old": "        detector.fit(Xtr[ytr == c])",
+   "new": "        detector = ECOD()\n        detector.fit(Xtr[ytr == c])",
+   "why": "PAPER.md says one detector is fitted per class and scaled by the range of that class's training scores, but the single ECOD object is reused, and its fit() calls decision_function while X_train still holds the previous class, so from the second class on the training scores and their min-max range are computed on a mix of the previous class's rows and this class's rows.",
+   "confidence": 96
+  }
+ ],
+ "open_choices": [
+  {
+   "setting": "Whether the empirical tail probabilities and skewness for a test example come from the class's training rows only (plus the example itself) or also from the other test rows scored in the same batch",
+   "file": "pipeline.py",
+   "old": "detector.predict_proba(Xte, method=\"linear\")[:, 1]",
+   "values": [
+    "np.concatenate([detector.predict_proba(Xte[i:i + 1], method=\"linear\")[:, 1] for i in range(len(Xte))])",
+    "np.concatenate([detector.predict_proba(Xte[i:i + 100], method=\"linear\")[:, 1] for i in range(0, len(Xte), 100)])"
+   ]
+  },
+  {
+   "setting": "Whether min-max scaled scores outside the training range are clipped to [0, 1], which creates ties that argmin gives to the lowest class index",
+   "file": "base.py",
+   "old": "test_scores.reshape(-1, 1)).ravel().clip(0, 1)",
+   "values": [
+    "test_scores.reshape(-1, 1)).ravel()",
+    "test_scores.reshape(-1, 1)).ravel().clip(0, None)"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 20,
+  "requests": 1,
+  "list_price_usd": 0.091491,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

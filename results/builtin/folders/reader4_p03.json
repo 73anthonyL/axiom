@@ -1,0 +1,14 @@
+{
+ "mistakes": [],
+ "open_choices": [],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 17,
+  "requests": 1,
+  "list_price_usd": 0.063567,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

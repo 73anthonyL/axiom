@@ -1,0 +1,22 @@
+{
+ "mistakes": [
+  {
+   "file": "bayesian_lin_reg.py",
+   "old": "        new_ss = np.eye(new_cap, dtype=np.float64) * diag",
+   "new": "        new_ss = np.eye(new_cap, dtype=np.float64) * self.alpha",
+   "why": "PAPER.md states a zero-mean isotropic Gaussian prior with precision alpha = 0.01, so the precision matrix must start at alpha*I, but the code starts it at (1/alpha)*I = 100*I, and learn_many inverts that matrix to get the posterior covariance.",
+   "confidence": 97
+  }
+ ],
+ "open_choices": [],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 10,
+  "requests": 1,
+  "list_price_usd": 0.05806,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

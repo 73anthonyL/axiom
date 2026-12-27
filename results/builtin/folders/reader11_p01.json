@@ -1,0 +1,41 @@
+{
+ "mistakes": [
+  {
+   "file": "stl.py",
+   "old": "        # reset buffers\n        for i in range(n):\n            seasonal_buf[i] = 0.0\n            trend_buf[i] = 0.0\n",
+   "new": "        # the trend of the previous pass is kept as the starting value of this one\n",
+   "why": "PAPER.md asks for robust STL with two robustness updates; in STL the trend starts at zero only on the very first pass and is carried into each later robustness pass, but here it is reset every time, so with one inner pass the seasonal step always works on data that was never detrended.",
+   "confidence": 77
+  }
+ ],
+ "open_choices": [
+  {
+   "setting": "Number of inner (seasonal/trend) iterations of STL per robustness pass",
+   "file": "pipeline.py",
+   "old": "inner_iter=1",
+   "values": [
+    "inner_iter=2",
+    "inner_iter=5"
+   ]
+  },
+  {
+   "setting": "Degree of the loess fit used for the seasonal subseries (0 is the default in R, 1 in statsmodels)",
+   "file": "stl.py",
+   "old": "seasonal_deg: int = 1,",
+   "values": [
+    "seasonal_deg: int = 0,",
+    "seasonal_deg: int = 1,"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 41,
+  "requests": 1,
+  "list_price_usd": 0.166867,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

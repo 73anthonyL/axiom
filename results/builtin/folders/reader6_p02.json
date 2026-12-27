@@ -1,0 +1,22 @@
+{
+ "mistakes": [
+  {
+   "file": "normal.py",
+   "old": "        _, s = sp.stats.norm.fit(Y)\n        return s",
+   "new": "        return np.array([0.5 * np.log(np.mean(np.asarray(Y) ** 2))])",
+   "why": "PAPER.md boosts log \u03c3 of a normal with mean fixed at zero, so the marginal start must be log sqrt(mean(Y^2)); the code returns the raw standard deviation around the fitted mean, which __init__ then exponentiates as if it were log \u03c3, so every class starts at a wrong scale that 8 iterations at rate 0.3 do not undo.",
+   "confidence": 95
+  }
+ ],
+ "open_choices": [],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 15,
+  "requests": 1,
+  "list_price_usd": 0.107423,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

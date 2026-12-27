@@ -1,0 +1,123 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Strength of the l2 penalty in the logistic regressions (PAPER.md says only that they are l2-penalised)",
+    "file": "pipeline.py",
+    "old": "alpha=10.0",
+    "values": [
+     "C=0.01",
+     "C=1.0",
+     "C=100.0"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 16,
+   "requests": 1,
+   "list_price_usd": 0.075887,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p02": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "How the first and second differences are computed and kept at the series length (central differences, padded one-step differences, or truncation to a common length)",
+    "file": "pipeline.py",
+    "old": "    change = np.gradient(X, axis=1)\n    return np.stack([X, change, np.gradient(change, axis=1)], axis=2)",
+    "values": [
+     "    change = np.diff(X, axis=1, prepend=X[:, :1])\n    return np.stack([X, change, np.diff(change, axis=1, prepend=change[:, :1])], axis=2)",
+     "    change = np.diff(X, axis=1)\n    return np.stack([X[:, 2:], change[:, 1:], np.diff(change, axis=1)], axis=2)"
+    ]
+   },
+   {
+    "setting": "Number of random initialisations of the k-Shape centroid for each class (the initialisation is not described)",
+    "file": "pipeline.py",
+    "old": "KShape(n_clusters=1, max_iter=10, random_state=seed)",
+    "values": [
+     "KShape(n_clusters=1, max_iter=10, n_init=3, random_state=seed)",
+     "KShape(n_clusters=1, max_iter=10, n_init=10, random_state=seed)"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 26,
+   "requests": 1,
+   "list_price_usd": 0.140283,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p03": {
+  "mistakes": [
+   {
+    "file": "outlier_detection.py",
+    "old": "        pred[pred == -1] = 0",
+    "new": "        pred = (pred == -1).astype(int)",
+    "why": "PAPER.md assigns an example to the nearest mean among classes whose forest accepts it as an inlier, but sklearn's +1 (inlier) is passed on as 1 = anomalous and -1 (outlier) as 0, so the pipeline prefers the classes that reject the example.",
+    "confidence": 98
+   }
+  ],
+  "open_choices": [],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 10,
+   "requests": 1,
+   "list_price_usd": 0.048739000000000005,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p04": {
+  "mistakes": [
+   {
+    "file": "pipeline.py",
+    "old": "        detector.fit(Xtr[ytr == c])",
+    "new": "        detector = ECOD()\n        detector.fit(Xtr[ytr == c])",
+    "why": "PAPER.md says one detector is fitted per class and scaled by the range of that class's training scores, but the single ECOD object is reused, and its fit() calls decision_function while X_train still holds the previous class, so from the second class on the training scores and their min-max range are computed on a mix of the previous class's rows and this class's rows.",
+    "confidence": 96
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "Whether the empirical tail probabilities and skewness for a test example come from the class's training rows only (plus the example itself) or also from the other test rows scored in the same batch",
+    "file": "pipeline.py",
+    "old": "detector.predict_proba(Xte, method=\"linear\")[:, 1]",
+    "values": [
+     "np.concatenate([detector.predict_proba(Xte[i:i + 1], method=\"linear\")[:, 1] for i in range(len(Xte))])",
+     "np.concatenate([detector.predict_proba(Xte[i:i + 100], method=\"linear\")[:, 1] for i in range(0, len(Xte), 100)])"
+    ]
+   },
+   {
+    "setting": "Whether min-max scaled scores outside the training range are clipped to [0, 1], which creates ties that argmin gives to the lowest class index",
+    "file": "base.py",
+    "old": "test_scores.reshape(-1, 1)).ravel().clip(0, 1)",
+    "values": [
+     "test_scores.reshape(-1, 1)).ravel()",
+     "test_scores.reshape(-1, 1)).ravel().clip(0, None)"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 20,
+   "requests": 1,
+   "list_price_usd": 0.091491,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ }
+}

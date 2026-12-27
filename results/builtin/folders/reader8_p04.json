@@ -1,0 +1,33 @@
+{
+ "mistakes": [
+  {
+   "file": "unit_selection.py",
+   "old": "            (beta - theta) * segment_prob[:, segment_name == \"AC\"]\n            + (gamma - beta) * segment_prob[:, segment_name == \"AD\"]\n            + theta",
+   "new": "            (beta - theta)\n            * segment_prob[:, segment_name == \"AC\"]\n            / (\n                segment_prob[:, segment_name == \"AC\"]\n                + segment_prob[:, segment_name == \"ND\"]\n            )\n            + (gamma - beta)\n            * segment_prob[:, segment_name == \"AD\"]\n            / (\n                segment_prob[:, segment_name == \"AD\"]\n                + segment_prob[:, segment_name == \"NC\"]\n            )\n            + theta",
+   "why": "PAPER.md defines the payoff as the difference in success probability between treatment and control, P(Y=1|W=1,X) - P(Y=1|W=0,X), but the code subtracts the joint probabilities P(Y=1,W=1|X) and P(Y=1,W=0|X), which are weighted by the unequal 30/70 arm shares and by chance variation in the estimated propensity.",
+   "confidence": 88
+  }
+ ],
+ "open_choices": [
+  {
+   "setting": "Strength of the l2 penalty of the logistic regressions",
+   "file": "pipeline.py",
+   "old": "alpha=10.0",
+   "values": [
+    "C=0.01",
+    "C=1.0",
+    "C=100.0"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 27,
+  "requests": 1,
+  "list_price_usd": 0.106135,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

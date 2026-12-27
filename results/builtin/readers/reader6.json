@@ -1,0 +1,95 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Take-up probabilities of the simulated encouragement trial (instrument strength and dependence on the true label)",
+    "file": "pipeline.py",
+    "old": "TAKE_ASSIGNED = np.array([0.6, 0.9])\nTAKE_UNASSIGNED = np.array([0.1, 0.4])",
+    "values": [
+     "TAKE_ASSIGNED = np.array([0.45, 0.75])\nTAKE_UNASSIGNED = np.array([0.2, 0.5])",
+     "TAKE_ASSIGNED = np.array([0.7, 0.9])\nTAKE_UNASSIGNED = np.array([0.1, 0.3])",
+     "TAKE_ASSIGNED = np.array([0.85, 0.95])\nTAKE_UNASSIGNED = np.array([0.05, 0.15])"
+    ]
+   },
+   {
+    "setting": "Ridge penalty of the outcome and effect models",
+    "file": "pipeline.py",
+    "old": "Ridge(alpha=10.0)",
+    "values": [
+     "Ridge(alpha=1.0)",
+     "Ridge(alpha=100.0)",
+     "Ridge(alpha=300.0)"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 31,
+   "requests": 1,
+   "list_price_usd": 0.11643899999999999,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p02": {
+  "mistakes": [
+   {
+    "file": "normal.py",
+    "old": "        _, s = sp.stats.norm.fit(Y)\n        return s",
+    "new": "        return np.array([0.5 * np.log(np.mean(np.asarray(Y) ** 2))])",
+    "why": "PAPER.md boosts log \u03c3 of a normal with mean fixed at zero, so the marginal start must be log sqrt(mean(Y^2)); the code returns the raw standard deviation around the fitted mean, which __init__ then exponentiates as if it were log \u03c3, so every class starts at a wrong scale that 8 iterations at rate 0.3 do not undo.",
+    "confidence": 95
+   }
+  ],
+  "open_choices": [],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 15,
+   "requests": 1,
+   "list_price_usd": 0.107423,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p03": {
+  "mistakes": [
+   {
+    "file": "split.py",
+    "old": "    avg = len(X) / float(n_intervals)\n    output = []\n    beginning = 0.0\n\n    while beginning < len(X):\n        output.append(X[int(beginning) : int(beginning + avg)])\n        beginning += avg\n",
+    "new": "    n = len(X)\n    output = []\n\n    for i in range(n_intervals):\n        output.append(X[i * n // n_intervals : (i + 1) * n // n_intervals])\n",
+    "why": "PAPER.md asks for up to 15 intervals of at least two points, but the accumulated float boundary can end just below len(X) (e.g. 64 features, 15 intervals), which cuts the last point off the final interval and adds a 16th one-point interval with a constant slope of 0.",
+    "confidence": 72
+   }
+  ],
+  "open_choices": [],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 40,
+   "requests": 1,
+   "list_price_usd": 0.11453899999999999,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p04": {
+  "mistakes": [],
+  "open_choices": [],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 8,
+   "requests": 1,
+   "list_price_usd": 0.043399,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ }
+}

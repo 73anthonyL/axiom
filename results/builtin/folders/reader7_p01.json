@@ -1,0 +1,25 @@
+{
+ "mistakes": [],
+ "open_choices": [
+  {
+   "setting": "Strength of the l2 penalty in the logistic regressions (PAPER.md says only that they are l2-penalised)",
+   "file": "pipeline.py",
+   "old": "alpha=10.0",
+   "values": [
+    "C=0.01",
+    "C=1.0",
+    "C=100.0"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 16,
+  "requests": 1,
+  "list_price_usd": 0.075887,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

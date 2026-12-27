@@ -1,0 +1,25 @@
+{
+ "mistakes": [],
+ "open_choices": [
+  {
+   "setting": "Minimum number of points an interval must hold to be kept (the paper only says 'at most 21 features')",
+   "file": "pipeline.py",
+   "old": "MIN_POINTS = 2",
+   "values": [
+    "MIN_POINTS = 1",
+    "MIN_POINTS = 3",
+    "MIN_POINTS = 4"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 10,
+  "requests": 1,
+  "list_price_usd": 0.039851,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

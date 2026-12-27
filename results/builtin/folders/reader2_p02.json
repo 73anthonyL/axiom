@@ -1,0 +1,24 @@
+{
+ "mistakes": [],
+ "open_choices": [
+  {
+   "setting": "Whether SFA words drop the first Fourier coefficient (mean-normalise each window) or keep it",
+   "file": "pipeline.py",
+   "old": "norm=True",
+   "values": [
+    "norm=True",
+    "norm=False"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 29,
+  "requests": 1,
+  "list_price_usd": 0.11938299999999999,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

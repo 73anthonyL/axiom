@@ -1,0 +1,105 @@
+{
+ "p01": {
+  "mistakes": [
+   {
+    "file": "lag_wrapper.py",
+    "old": "n_components=np.argmax(",
+    "new": "n_components=1 + np.argmax(",
+    "why": "PAPER.md fits naive Bayes to the PCA component scores, but argmax gives the zero-based index of the component that reaches full variance, so using it as a count drops the last needed component (with full-rank inputs, a real direction is always discarded).",
+    "confidence": 92
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "How many principal components (what share of explained variance) are kept before the naive Bayes classifier",
+    "file": "lag_wrapper.py",
+    "old": "1e-6",
+    "values": [
+     "0.01",
+     "0.05",
+     "0.1"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 15,
+   "requests": 1,
+   "list_price_usd": 0.055327,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p02": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Whether SFA words drop the first Fourier coefficient (mean-normalise each window) or keep it",
+    "file": "pipeline.py",
+    "old": "norm=True",
+    "values": [
+     "norm=True",
+     "norm=False"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 29,
+   "requests": 1,
+   "list_price_usd": 0.11938299999999999,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p03": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Whether the regression includes an intercept (bias column) in addition to the standardised features, and how strongly the prior shrinks it",
+    "file": "pipeline.py",
+    "old": "np.hstack([(X - mean) / std, np.ones((len(X), 1))])",
+    "values": [
+     "(X - mean) / std",
+     "np.hstack([(X - mean) / std, 100.0 * np.ones((len(X), 1))])"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 14,
+   "requests": 1,
+   "list_price_usd": 0.049875,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p04": {
+  "mistakes": [
+   {
+    "file": "pipeline.py",
+    "old": "label = (ytr == c).astype(np.uint8)",
+    "new": "label = (ytr == c).astype(np.int64)",
+    "why": "PAPER.md selects the penalty with the lowest misclassification rate, but with uint8 labels (and hence uint8 predictions) the subtraction label - prediction in ErrorRate.gamma wraps to 255 for each false positive, so false positives count 255 times as much as false negatives and the wrong penalty is selected.",
+    "confidence": 96
+   }
+  ],
+  "open_choices": [],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 16,
+   "requests": 1,
+   "list_price_usd": 0.07272699999999999,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ }
+}

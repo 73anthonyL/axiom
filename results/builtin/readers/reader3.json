@@ -1,0 +1,97 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Strength of the l2 penalty of the logistic regression (the code uses the library default C=1.0)",
+    "file": "pipeline.py",
+    "old": "LogisticRegression(max_iter=500, random_state=seed)",
+    "values": [
+     "LogisticRegression(C=0.01, max_iter=500, random_state=seed)",
+     "LogisticRegression(C=0.1, max_iter=500, random_state=seed)",
+     "LogisticRegression(C=10.0, max_iter=500, random_state=seed)",
+     "LogisticRegression(C=100.0, max_iter=500, random_state=seed)"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 20,
+   "requests": 1,
+   "list_price_usd": 0.097355,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p02": {
+  "mistakes": [
+   {
+    "file": "stats.py",
+    "old": "    idx = int(X.shape[0] * q)\n    if X.shape[0] % 2 == 1:\n        s = np.partition(X, idx)\n        return s[idx]\n    else:\n        s = np.partition(X, [idx - 1, idx])\n        return 0.5 * (s[idx - 1] + s[idx])",
+    "new": "    return float(np.quantile(X, q))",
+    "why": "PAPER.md asks for the lower and upper quartile of each interval, but the even-length branch averages s[idx-1] and s[idx] for every q, which is only right for the median: with 2 points idx-1 wraps to -1 and both quartiles equal the median, and with 6 or 10 points the lower and upper quartiles are shifted down by up to one order statistic.",
+    "confidence": 92
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "Minimum number of points an interval must hold to be kept (PAPER.md only says 'at most 21 features')",
+    "file": "pipeline.py",
+    "old": "MIN_POINTS = 2",
+    "values": [
+     "MIN_POINTS = 1",
+     "MIN_POINTS = 3",
+     "MIN_POINTS = 4"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 16,
+   "requests": 1,
+   "list_price_usd": 0.054367,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p03": {
+  "mistakes": [],
+  "open_choices": [],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 11,
+   "requests": 1,
+   "list_price_usd": 0.053867,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p04": {
+  "mistakes": [
+   {
+    "file": "t.py",
+    "old": "    def fit(Y):\n        _, m, s = dist.fit(Y, fdf=TFixedDf.fixed_df)",
+    "new": "    @classmethod\n    def fit(cls, Y):\n        _, m, s = dist.fit(Y, fdf=cls.fixed_df)",
+    "why": "PAPER.md says the location and scale of a Cauchy distribution are fitted by maximum likelihood, but fit always uses the base class's df=3, so the parameters are Student-t(3) estimates that are then plugged into a Cauchy (df=1) density.",
+    "confidence": 97
+   }
+  ],
+  "open_choices": [],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 9,
+   "requests": 1,
+   "list_price_usd": 0.044671,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ }
+}

@@ -1,0 +1,83 @@
+{
+ "p01": {
+  "mistakes": [],
+  "open_choices": [],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 11,
+   "requests": 1,
+   "list_price_usd": 0.065703,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p02": {
+  "mistakes": [
+   {
+    "file": "pipeline.py",
+    "old": "(ytr == c).astype(np.uint8)",
+    "new": "(ytr == c).astype(np.int64)",
+    "why": "PAPER.md requires an error rate parity constraint, but with uint8 labels the utility difference (1-y)-y wraps to 255 instead of -1 for positive rows, so the cost-sensitive weights, relabelling and measured constraint violation are wrong.",
+    "confidence": 96
+   }
+  ],
+  "open_choices": [
+   {
+    "setting": "Regularisation strength (C) of the logistic regressions",
+    "file": "pipeline.py",
+    "old": "LogisticRegression(max_iter=300, random_state=seed)",
+    "values": [
+     "LogisticRegression(C=0.1, max_iter=300, random_state=seed)",
+     "LogisticRegression(C=10.0, max_iter=300, random_state=seed)",
+     "LogisticRegression(C=100.0, max_iter=300, random_state=seed)"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 26,
+   "requests": 1,
+   "list_price_usd": 0.146315,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ },
+ "p03": {
+  "mistakes": [],
+  "open_choices": [
+   {
+    "setting": "Number of inner (seasonal/trend) passes of STL per robustness update",
+    "file": "pipeline.py",
+    "old": "inner_iter=1",
+    "values": [
+     "inner_iter=2",
+     "inner_iter=5"
+    ]
+   },
+   {
+    "setting": "Trend loess window of STL (the code falls back to the default formula, which gives 9 for period 4)",
+    "file": "stl.py",
+    "old": "trend: int | None = None",
+    "values": [
+     "trend: int | None = 5",
+     "trend: int | None = 7",
+     "trend: int | None = 13"
+    ]
+   }
+  ],
+  "reader": "claude-opus-5-6",
+  "dropped": [],
+  "asked": {
+   "seconds": 34,
+   "requests": 1,
+   "list_price_usd": 0.151335,
+   "models": [
+    "claude-opus-5-6"
+   ]
+  }
+ }
+}

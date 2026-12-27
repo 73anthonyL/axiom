@@ -1,0 +1,26 @@
+{
+ "mistakes": [],
+ "open_choices": [
+  {
+   "setting": "Number of principal components kept (or fraction of variance retained) before the Gaussian naive Bayes classifier",
+   "file": "lag_wrapper.py",
+   "old": "n_components=1 - 1e-6",
+   "values": [
+    "n_components=0.9",
+    "n_components=0.95",
+    "n_components=0.99",
+    "n_components=None"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 13,
+  "requests": 1,
+  "list_price_usd": 0.062448000000000004,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

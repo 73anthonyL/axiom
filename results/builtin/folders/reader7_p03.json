@@ -1,0 +1,22 @@
+{
+ "mistakes": [
+  {
+   "file": "outlier_detection.py",
+   "old": "        pred[pred == -1] = 0",
+   "new": "        pred = (pred == -1).astype(int)",
+   "why": "PAPER.md assigns an example to the nearest mean among classes whose forest accepts it as an inlier, but sklearn's +1 (inlier) is passed on as 1 = anomalous and -1 (outlier) as 0, so the pipeline prefers the classes that reject the example.",
+   "confidence": 98
+  }
+ ],
+ "open_choices": [],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 10,
+  "requests": 1,
+  "list_price_usd": 0.048739000000000005,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

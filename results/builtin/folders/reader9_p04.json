@@ -1,0 +1,22 @@
+{
+ "mistakes": [
+  {
+   "file": "piecewise.py",
+   "old": "            sz_segment = _ts_size(X[i_ts]) // self.n_segments\n            for i_seg in range(self.n_segments):\n                start = i_seg * sz_segment\n                end = start + sz_segment\n",
+   "new": "            size = _ts_size(X[i_ts])\n            for i_seg in range(self.n_segments):\n                start = i_seg * size // self.n_segments\n                end = (i_seg + 1) * size // self.n_segments\n",
+   "why": "PAPER.md reads each example as a series over its features and reduces that whole series to 8 segments, but the floored segment length silently discards the last (n_features mod 8) features, so they never reach the word or the classifier.",
+   "confidence": 77
+  }
+ ],
+ "open_choices": [],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 14,
+  "requests": 1,
+  "list_price_usd": 0.07616300000000001,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

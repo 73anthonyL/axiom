@@ -1,0 +1,22 @@
+{
+ "mistakes": [
+  {
+   "file": "choosing.py",
+   "old": "            value = value.astype(int)",
+   "new": "            value = np.floor(value).astype(int)",
+   "why": "PAPER.md draws the exponent of gamma uniformly from the integers -4 to 0, but astype(int) truncates toward zero, so on the sampled range [-4, 1) the value -4 is practically never drawn and 0 is drawn with probability 2/5 instead of 1/5.",
+   "confidence": 97
+  }
+ ],
+ "open_choices": [],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 9,
+  "requests": 1,
+  "list_price_usd": 0.049627000000000004,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

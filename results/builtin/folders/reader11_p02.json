@@ -1,0 +1,26 @@
+{
+ "mistakes": [],
+ "open_choices": [
+  {
+   "setting": "Regularisation strength of the logistic regressions (the code silently uses the scikit-learn default C=1)",
+   "file": "pipeline.py",
+   "old": "LogisticRegression(max_iter=300, random_state=seed)",
+   "values": [
+    "LogisticRegression(C=0.01, max_iter=300, random_state=seed)",
+    "LogisticRegression(C=0.1, max_iter=300, random_state=seed)",
+    "LogisticRegression(C=10.0, max_iter=300, random_state=seed)",
+    "LogisticRegression(C=100.0, max_iter=300, random_state=seed)"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 35,
+  "requests": 1,
+  "list_price_usd": 0.171987,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

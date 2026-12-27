@@ -1,0 +1,33 @@
+{
+ "mistakes": [
+  {
+   "file": "stats.py",
+   "old": "    idx = int(X.shape[0] * q)\n    if X.shape[0] % 2 == 1:\n        s = np.partition(X, idx)\n        return s[idx]\n    else:\n        s = np.partition(X, [idx - 1, idx])\n        return 0.5 * (s[idx - 1] + s[idx])",
+   "new": "    return float(np.quantile(X, q))",
+   "why": "PAPER.md asks for the lower and upper quartile of each interval, but the even-length branch averages s[idx-1] and s[idx] for every q, which is only right for the median: with 2 points idx-1 wraps to -1 and both quartiles equal the median, and with 6 or 10 points the lower and upper quartiles are shifted down by up to one order statistic.",
+   "confidence": 92
+  }
+ ],
+ "open_choices": [
+  {
+   "setting": "Minimum number of points an interval must hold to be kept (PAPER.md only says 'at most 21 features')",
+   "file": "pipeline.py",
+   "old": "MIN_POINTS = 2",
+   "values": [
+    "MIN_POINTS = 1",
+    "MIN_POINTS = 3",
+    "MIN_POINTS = 4"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 16,
+  "requests": 1,
+  "list_price_usd": 0.054367,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

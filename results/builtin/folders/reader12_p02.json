@@ -1,0 +1,33 @@
+{
+ "mistakes": [
+  {
+   "file": "pipeline.py",
+   "old": "(ytr == c).astype(np.uint8)",
+   "new": "(ytr == c).astype(np.int64)",
+   "why": "PAPER.md requires an error rate parity constraint, but with uint8 labels the utility difference (1-y)-y wraps to 255 instead of -1 for positive rows, so the cost-sensitive weights, relabelling and measured constraint violation are wrong.",
+   "confidence": 96
+  }
+ ],
+ "open_choices": [
+  {
+   "setting": "Regularisation strength (C) of the logistic regressions",
+   "file": "pipeline.py",
+   "old": "LogisticRegression(max_iter=300, random_state=seed)",
+   "values": [
+    "LogisticRegression(C=0.1, max_iter=300, random_state=seed)",
+    "LogisticRegression(C=10.0, max_iter=300, random_state=seed)",
+    "LogisticRegression(C=100.0, max_iter=300, random_state=seed)"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 26,
+  "requests": 1,
+  "list_price_usd": 0.146315,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

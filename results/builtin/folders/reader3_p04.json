@@ -1,0 +1,22 @@
+{
+ "mistakes": [
+  {
+   "file": "t.py",
+   "old": "    def fit(Y):\n        _, m, s = dist.fit(Y, fdf=TFixedDf.fixed_df)",
+   "new": "    @classmethod\n    def fit(cls, Y):\n        _, m, s = dist.fit(Y, fdf=cls.fixed_df)",
+   "why": "PAPER.md says the location and scale of a Cauchy distribution are fitted by maximum likelihood, but fit always uses the base class's df=3, so the parameters are Student-t(3) estimates that are then plugged into a Cauchy (df=1) density.",
+   "confidence": 97
+  }
+ ],
+ "open_choices": [],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 9,
+  "requests": 1,
+  "list_price_usd": 0.044671,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "mistakes": [
+  {
+   "file": "pipeline.py",
+   "old": "LogisticRegression(alpha=10.0, max_iter=200)",
+   "new": "LogisticRegression(C=0.1, max_iter=200)",
+   "why": "PAPER.md says take-up is modelled by cross-fitted logistic regressions, but scikit-learn's LogisticRegression has no `alpha` parameter (its penalty is set by the inverse strength C), so this call raises a TypeError and no take-up model is fitted.",
+   "confidence": 77
+  }
+ ],
+ "open_choices": [
+  {
+   "setting": "Strength of the encouragement: the probability of taking the answer when assigned, relative to when unassigned",
+   "file": "pipeline.py",
+   "old": "TAKE_ASSIGNED = np.array([0.6, 0.9])",
+   "values": [
+    "TAKE_ASSIGNED = np.array([0.3, 0.6])",
+    "TAKE_ASSIGNED = np.array([0.45, 0.75])",
+    "TAKE_ASSIGNED = np.array([0.8, 0.95])"
+   ]
+  },
+  {
+   "setting": "Ridge penalty of the outcome and effect models",
+   "file": "pipeline.py",
+   "old": "Ridge(alpha=10.0)",
+   "values": [
+    "Ridge(alpha=1.0)",
+    "Ridge(alpha=100.0)"
+   ]
+  }
+ ],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 25,
+  "requests": 1,
+  "list_price_usd": 0.09926299999999999,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}

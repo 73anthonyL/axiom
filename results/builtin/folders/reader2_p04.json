@@ -1,0 +1,22 @@
+{
+ "mistakes": [
+  {
+   "file": "pipeline.py",
+   "old": "label = (ytr == c).astype(np.uint8)",
+   "new": "label = (ytr == c).astype(np.int64)",
+   "why": "PAPER.md selects the penalty with the lowest misclassification rate, but with uint8 labels (and hence uint8 predictions) the subtraction label - prediction in ErrorRate.gamma wraps to 255 for each false positive, so false positives count 255 times as much as false negatives and the wrong penalty is selected.",
+   "confidence": 96
+  }
+ ],
+ "open_choices": [],
+ "reader": "claude-opus-5-6",
+ "dropped": [],
+ "asked": {
+  "seconds": 16,
+  "requests": 1,
+  "list_price_usd": 0.07272699999999999,
+  "models": [
+   "claude-opus-5-6"
+  ]
+ }
+}
