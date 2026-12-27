@@ -57,6 +57,14 @@ difference when the code was broken *and* the claim was false: 69 of 69 right, a
 mistakes, and what else this does not show:
 [docs/prereg/fresh_mistakes.md](docs/prereg/fresh_mistakes.md).
 
+### Stress test: short papers
+
+The papers above state nearly every step, and real ones do not. So the third test was repeated with each
+paper cut to 70 to 100 words and with new readers, also registered in advance. They found 20 of the 23
+mistakes. axiom scored **95.0% against 76.2%** (+18.9, interval 11.6 to 26.4). Here the checks earned their
+place: the reader's word alone fell to 82.1%. The cost is that axiom excuses more false claims, because a
+short paper leaves more settings open: [docs/prereg/short_papers.md](docs/prereg/short_papers.md).
+
 ## Try it
 
 ```bash
@@ -93,8 +101,8 @@ axiom --code FOLDER --data split.npz --claim 0.90 --claim-sd 0.004 --claim-seeds
 - **Tell a false claim from a vague paper.** If a setting is missing and some value of it reaches the
   number, the paper gets the benefit of the doubt.
 - **Show that it works on real papers or on large models.** All programs in the tests are short and run on
-  small tables, and their papers were written from the fixed code and state nearly every setting. A
-  mistake on a point that the paper does not mention is easier to miss.
+  small tables, and LLMs wrote their papers from the fixed code. The short ones are cut from the long
+  ones, and real papers can also be vague or wrong.
 
 ## What failed first
 
@@ -112,7 +120,8 @@ uv run python tests/same_grade.py regrade.json results/roundF/grade.json
 ```
 
 For the second test, use `results/roundH` and train on `results/cases/*.jsonl results/roundF/cases.jsonl`.
-For the third, use `results/roundN` and add `results/roundH/cases.jsonl`.
+For the third and the stress test, use `results/roundN` and `results/shortN` and add
+`results/roundH/cases.jsonl`.
 
 `src/axiom/triage.py` is the method, `audit.py` the data check, `exam.py`, `rivals.py` and `grade.py`
 the test. `bugs/rounds/F` is the opened test material, `bugs/kit` the briefs its authors were given.

@@ -63,3 +63,58 @@ Written before I read any of the shortened papers.
 ---
 
 # Results
+
+Run once, on 2026-12-26 and on a Mac. `src/` is unchanged since the first exam. No command was repeated.
+
+## Primary outcome: HOLDS
+
+| | Short papers | Full papers (third exam) |
+|---|---|---|
+| Mistakes found, checked by hand | **20 of 23** | 21 of 23 |
+| Fixed versions flagged | 1 of 23 | 0 of 23 |
+| `triage` | **95.0%** (91.7 to 97.8) | 97.9% |
+| reader's word alone | 82.1% (75.4 to 88.4) | 97.9% |
+| `16 runs, trained` (sees no paper) | 76.2% | 76.2% |
+| `triage` minus `16 runs, trained` | **+18.9 (11.6 to 26.4)** | +21.8 (14.0 to 29.4) |
+| True claims accused by `triage` | 2 of 78 | 2 of 78 |
+| False claims recognised | 62 of 69 | 68 of 69 |
+| Broken code named exactly (`BUG`) | 36 of 42 | 40 of 42 |
+| Both wrong: false claim recognised | 60 of 69 | 69 of 69 |
+
+With whole projects resampled the lead is +18.9 (9.7 to 28.4).
+
+## What a short paper costs
+
+- **One more mistake missed:** `instrumental_effect_learner`, whose short paper no longer gives the formula of
+  the effect model. The two rounding mistakes were missed again.
+- **More excuses.** Shorter papers leave more settings open, and 14 of the 138 cases with a false claim were
+  excused because some open setting reached the number (`UNSTATED`). With full papers there were none.
+- **A finding does not always lead to the right repair.** In `dyadic_interval_quartiles` the reader saw that the
+  quartile rule is wrong and proposed another valid rule, not the one the authors used. The repaired program
+  then missed the claim, and one true claim was called false.
+- **The one flagged fixed version** (`empirical_tail_probabilities`): the reader objects that the test rows are
+  pooled with the reference rows. The code does that, the full paper says so and the short one does not. I
+  count it as a false alarm. Running the repair rejected it, so no verdict changed.
+- **The main score hides part of the cost.** It counts `UNSTATED` as right when the code is broken, because
+  both blame the setup. If only `BUG` counted there, `triage` would score 91.9%.
+
+## What the checks add
+
+With full papers the reader's word alone scored the same as `triage`. With short papers `triage` is 12.9
+points better (6.5 to 19.3; this comparison was not registered). Readers name more open settings, and most
+of those do not explain the miss. Trying them out shows that.
+
+## My prediction against the result
+
+| | Predicted | Result |
+|---|---|---|
+| Mistakes found | 18 of 23 | 20 of 23 |
+| Fixed versions flagged | 3 | 1 |
+| `triage` | 0.88 | 0.950 |
+| False claims recognised | 82% | 90% |
+| True claims accused | 6% | 2.6% |
+
+I named three mistakes as likely to be newly missed (`sax_symbols_logistic`, `stl_components_knn`,
+`lagged_component_forecaster`). All three were found: the readers knew how these methods should work.
+
+Each reader opened only its own folder and the instructions (checked in the twelve logs).

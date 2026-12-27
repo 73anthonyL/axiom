@@ -49,3 +49,9 @@ jobs:
           uv run python -m axiom.grade results/roundN/judged.jsonl --out regrade_n.json --train \
             results/cases/*.jsonl results/roundF/cases.jsonl results/roundH/cases.jsonl
           uv run python tests/same_grade.py regrade_n.json results/roundN/grade.json
+      - name: Regrade the stress test from the saved cases
+        shell: bash
+        run: |
+          uv run python -m axiom.grade results/shortN/judged.jsonl --out regrade_s.json --train \
+            results/cases/*.jsonl results/roundF/cases.jsonl results/roundH/cases.jsonl
+          uv run python tests/same_grade.py regrade_s.json results/shortN/grade.json
