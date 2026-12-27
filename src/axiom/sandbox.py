@@ -57,8 +57,10 @@ def check() -> None:
 
 
 def python_folders() -> list[str]:
-    """What this interpreter needs to start: the environment and the Python it was made from."""
-    return [os.path.realpath(p) for p in (sys.prefix, sys.base_prefix)]
+    """What this interpreter needs to start: the environment and the Python it was made from. Either
+    can be reached through a link, so both spellings are listed."""
+    both = [p for x in (sys.prefix, sys.base_prefix) for p in (x, os.path.realpath(x))]
+    return list(dict.fromkeys(both))
 
 
 def environment(tmp) -> dict[str, str]:
@@ -69,8 +71,7 @@ def environment(tmp) -> dict[str, str]:
 def boxed(command: list[str], readable, tmp) -> list[str]:
     """`command`, wrapped so that it can read only the system and `readable`, and write to `tmp`."""
     program, tmp = tool(), os.path.realpath(tmp)
-    # An environment can be reached by a path with a link in it, so both spellings are allowed.
-    paths = python_folders() + [sys.prefix] + [os.path.realpath(p) for p in readable]
+    paths = python_folders() + [os.path.realpath(p) for p in readable]
     if sys.platform == "darwin":
         quoted = [f"(subpath {quote(p)})" for p in [*SYSTEM["darwin"], *paths, tmp]]
         return [program, "-p", PROFILE.format(readable=" ".join(quoted), tmp=quote(tmp)), *command]
