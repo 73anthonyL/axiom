@@ -1,0 +1,39 @@
+name: test
+on:
+  push:
+    branches: [main, "ci*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - uses: actions/cache@v4
+        with:
+          path: data/openml
+          key: openml-${{ hashFiles('src/axiom/pipeline.py') }}
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run pytest -q
+      - name: Demo
+        run: |
+          uv run python examples/demo.py | tee demo.txt
+          grep -q "verdict            BUG" demo.txt
+          uv run python examples/demo.py --inflate 0.08 | tee demo.txt
+          grep -q "verdict            CLAIM" demo.txt
+      - name: Regrade the final exam from the saved cases
+        shell: bash
+        run: |
+          uv run python -m axiom.grade results/roundF/judged.jsonl --out regrade.json --train \
+            results/cases/{day1,dev2,dev3,blind_dev,blind_round2,data_faults,roundA,roundA_first}.jsonl
+          uv run python tests/same_grade.py regrade.json results/roundF/grade.json

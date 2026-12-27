@@ -1,9 +1,16 @@
 [project]
 name = "axiom"
-version = "0.0.1"
-description = "Diagnosing why machine-learning reproductions miss their target"
+version = "0.1.0"
+description = "Find out why a machine-learning result does not reproduce"
+readme = "README.md"
 requires-python = ">=3.12"
 dependencies = ["numpy", "scipy", "scikit-learn", "pandas"]
+
+[project.scripts]
+axiom = "axiom.triage:main"
+
+[project.urls]
+Repository = "https://github.com/73anthonyL/axiom"
 
 [dependency-groups]
 dev = ["pytest", "ruff"]

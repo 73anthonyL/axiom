@@ -186,3 +186,6 @@ setting in all 12 codebases. Their logs show that they stayed in their folders a
   with at most 16 runs the difference is +8.2 points. That subset has few omitted settings, so it
   is a different mix, but part of the advantage does depend on extra runs in some cases.
 - Reading cost about 11,000 tokens per codebase.
+- Found later by running the grading on Linux: the trained rival scores 78.8% there instead of 77.6%,
+  because its forest breaks ties by rounding. The lead is then +14.8 points, interval 6.1 to 24.2. The
+  numbers of the other three methods do not change.

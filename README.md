@@ -28,7 +28,8 @@ four others read the code. 285 cases, graded once.
 | Rerun 8 times and compare | 65.7% | 68.1% |
 
 Balanced accuracy counts setup problems, luck and false claims equally, so always blaming the setup
-would score 33.3%. axiom beats the trained classifier by 15.9 points (95% interval 6.9 to 25.5).
+would score 33.3%. axiom beats the trained classifier by 15.9 points (95% interval 6.9 to 25.5). On Linux the
+classifier comes out 1.1 points stronger, so there the lead is 14.8 (6.1 to 24.2).
 Counted plainly, it named the exact cause in 259 of all 285 cases (90.9%). Registration, every number and the failures: [docs/prereg/final_exam.md](docs/prereg/final_exam.md).
 
 ## Try it
@@ -49,8 +50,14 @@ verdict            BUG
 ```
 
 On your own code: give an LLM `src/axiom/reader_prompt.md`, the paper's method section and the code,
-save its answer, then run `python -m axiom.triage --help`. The code must expose
-`pipeline(Xtr, ytr, Xte, yte, seed) -> score`. **This runs the code you give it and is not a sandbox.**
+save its answer, then:
+
+```bash
+uv tool install git+https://github.com/73anthonyL/axiom
+axiom --code FOLDER --data split.npz --claim 0.90 --claim-sd 0.004 --claim-seeds 5 --reading answer.json
+```
+
+`FOLDER/pipeline.py` must define `pipeline(Xtr, ytr, Xte, yte, seed) -> score`. **This runs the code you give it and is not a sandbox.**
 
 ## What it cannot do
 
@@ -75,7 +82,7 @@ comes first here: [docs/DAY1_RESULTS.md](docs/DAY1_RESULTS.md).
 uv run pytest
 uv run python -m axiom.grade results/roundF/judged.jsonl --out regrade.json --train \
     results/cases/{day1,dev2,dev3,blind_dev,blind_round2,data_faults,roundA,roundA_first}.jsonl
-cmp regrade.json results/roundF/grade.json
+uv run python tests/same_grade.py regrade.json results/roundF/grade.json
 ```
 
 `src/axiom/triage.py` is the method, `audit.py` the data check, `exam.py`, `rivals.py` and `grade.py`
