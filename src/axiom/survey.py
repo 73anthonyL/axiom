@@ -70,7 +70,9 @@ def affordable(bench: Bench) -> int:
         each = max((seconds(many) - one) / max(1, many - 1), 1e-6)
     except (ImportError, OSError, LookupError):  # the checks report it
         return len(bench.questions)
-    return max(ENOUGH, int((SECONDS / 2 / REPLIES - max(0, one - each)) / each))
+    fit = (SECONDS / 2 / REPLIES - max(0, one - each)) / each
+    # Steps, so that two runs of a slow grader usually see the same questions.
+    return next((n for n in (len(bench.questions), 50) if n <= fit), ENOUGH)
 
 
 class Elsewhere:

@@ -216,3 +216,9 @@ def test_a_filler_option_may_never_be_right():
     assert never_right(places(lambda i: "None of these")) == []
     assert [c.check for c in never_right(places(lambda i: f"d{i}"))] == ["never right"]
     assert never_right([(a + 1, texts) for a, texts in places(lambda i: f"d{i}")])[0].hit == 60
+
+
+def test_a_prompt_that_ends_with_a_space():
+    qs = [Question(f"Question number {i}? ", [a]) for i, a in enumerate(NUMBERS)]
+    assert [(c.check, c.sure) for c in inspect(bench(questions=qs)).complaints] == [
+        ("space at the end", False)]

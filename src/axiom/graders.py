@@ -599,12 +599,15 @@ def prompts(bench: Bench) -> list[Complaint]:
                  for f in q.fields), 0.5),
             ("raw line break", "the prompt shows a backslash and an n in place of a line break",
              lambda q: re.search(r"\\n(?![a-z]{2})", q.prompt[same:]), 0.9),
+            ("space at the end", "the prompt ends with a space, which splits words oddly",
+             lambda q: not bench.choosing and q.prompt.endswith(" "), 0.9),
             ("answer shown", "the prompt ends with the right answer",
              lambda q: q.right and len(norm(q.right[0])) > 1
              and norm(q.prompt).endswith(" " + norm(q.right[0])), 0.5)):
         hit = [i for i, q in enumerate(qs) if test(q)]
         if len(hit) > share * n:
-            out.append(Complaint(check, says, len(hit), n, example=short(qs[hit[0]].prompt[-300:])))
+            out.append(Complaint(check, says, len(hit), n, example=short(qs[hit[0]].prompt[-300:]),
+                                 sure=check != "space at the end"))
     text, count = Counter(q.prompt for q in qs).most_common(1)[0]
     if n >= ENOUGH and text.strip() and count > n / 2:
         out.append(Complaint("same prompt", "different questions give the same prompt", count, n,

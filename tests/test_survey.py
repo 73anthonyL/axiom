@@ -149,9 +149,9 @@ def test_a_slow_grader_gets_fewer_questions():
         busy(0.3)
         return {i: {"acc": 1.0} for i in replies}
     b = SimpleNamespace(questions=questions, choosing=False, grade=slow, grade_all=None)
-    assert 20 <= survey.affordable(b) < 40
+    assert survey.affordable(b) == 20
     b = SimpleNamespace(questions=questions, choosing=False, grade_all=slow_to_start)
-    assert survey.affordable(b) >= 100
+    assert survey.affordable(b) == 100
 
 
 def test_a_grader_that_lacks_a_package_keeps_its_questions():
