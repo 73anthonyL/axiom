@@ -40,6 +40,8 @@ KINDS = {  # kind -> (versions of the code, is the claim false, is the data dama
     "gap_and_claim": (("gap",), True, False, "CLAIM"),
 }
 CLAIM_SEEDS, POOL, WORKERS = 5, 40, 5
+MAX_COLUMNS = 60  # what the writers' brief promises
+NOTHING = {"mistakes": [], "open_choices": []}
 EFFECT_SEEDS = range(500, 510)  # used only to decide whether a planted fault matters
 
 
@@ -81,8 +83,11 @@ def load_pipeline(folder: str):
 
 def sound_pool(job) -> list[float]:
     folder, dataset = job
-    pipe, task = load_pipeline(folder), load_task(dataset)
-    return [pipe(*task, s) for s in range(POOL)]
+    try:
+        pipe, task = load_pipeline(folder), load_task(dataset)
+        return [pipe(*task, s) for s in range(POOL)]
+    except Exception as e:  # noqa: BLE001  written by strangers: anything can go wrong
+        return f"{type(e).__name__}: {e}"
 
 
 def damaged(dataset, name, faults_file, seed):
@@ -94,6 +99,16 @@ def damaged(dataset, name, faults_file, seed):
 
 
 def build_case(job) -> dict:
+    """Code that crashes on a dataset cannot be judged by any method, so the case is dropped."""
+    try:
+        if isinstance(job[-1], str):
+            raise RuntimeError(f"sound version: {job[-1]}")
+        return build(job)
+    except Exception as e:  # noqa: BLE001
+        return dict(id="/".join(job[1:6]).rstrip("/"), crashed=f"{type(e).__name__}: {e}")
+
+
+def build(job) -> dict:
     """A case is a claim, a first run that misses it, and the runs each baseline would buy.
 
     A planted fault is the true cause only if it moves the average score by a real amount. That is
@@ -140,10 +155,10 @@ def build_case(job) -> dict:
 
 
 def usable(rows: list[dict]) -> list[dict]:
-    return [r for r in rows if "no_miss" not in r and "no_effect" not in r]
+    return [r for r in rows if not {"no_miss", "no_effect", "crashed"} & set(r)]
 
 
-def build(root, out, datasets, per_codebase, faults_file, master) -> None:
+def build_all(root, out, datasets, per_codebase, faults_file, master) -> None:
     names = [cb.name for cb in codebases(root)]
     # Rotate the datasets, so that each codebase meets a different few.
     pairs = [(cb, datasets[(i * per_codebase + j) % len(datasets)])
@@ -160,8 +175,9 @@ def build(root, out, datasets, per_codebase, faults_file, master) -> None:
                 jobs.append((root, cb, d, kind, v, fault, faults_file, master, pool))
     rows = in_fresh_processes(build_case, jobs)
     Path(out).write_text("".join(json.dumps(r) + "\n" for r in rows))
-    lucky, weak = (sum(k in r for r in rows) for k in ("no_miss", "no_effect"))
-    print(f"{len(usable(rows))} cases -> {out}; dropped: {lucky} never missed, {weak} weak faults")
+    lucky, weak, crashed = (sum(k in r for r in rows) for k in ("no_miss", "no_effect", "crashed"))
+    print(f"{len(usable(rows))} cases -> {out}; dropped: {lucky} never missed, {weak} weak faults, "
+          f"{crashed} crashed")
 
 
 def judge(root, cases, key_file, answers, out, faults_file) -> None:
@@ -171,7 +187,7 @@ def judge(root, cases, key_file, answers, out, faults_file) -> None:
         given = json.loads((Path(answers) / f"{r}.json").read_text())
         for k, (cb, version) in key.items():
             if k.startswith(r + "/"):
-                said[cb, version] = given[k.split("/")[1]]
+                said[cb, version] = given.get(k.split("/")[1], NOTHING)
     rows = usable([json.loads(x) for x in Path(cases).read_text().splitlines()])
 
     def one(row):
@@ -179,15 +195,21 @@ def judge(root, cases, key_file, answers, out, faults_file) -> None:
         with tempfile.TemporaryDirectory() as tmp:
             files = damaged(row["dataset"], row["fault"], faults_file, row["fault_seed"])
             np.savez(f"{tmp}/data.npz", **dict(zip(("Xtr", "ytr", "Xte", "yte"), files)))
-            found = triage(Path(root) / row["codebase"] / row["version"], f"{tmp}/data.npz",
-                           row["claim"], row["claim_sd"], CLAIM_SEEDS, None, reading,
-                           row["rerun_seeds"], row["results"]["RERUN"], row["data_failed"])
+            ask = lambda r: triage(  # noqa: E731
+                Path(root) / row["codebase"] / row["version"], f"{tmp}/data.npz", row["claim"],
+                row["claim_sd"], CLAIM_SEEDS, None, r, row["rerun_seeds"],
+                row["results"]["RERUN"], row["data_failed"])
+            try:
+                found = ask(reading)
+            except (KeyError, TypeError, AttributeError, OSError) as e:  # a malformed answer
+                found = ask(NOTHING) | {"malformed": f"{type(e).__name__}: {e}"}
         return row | {"reading": reading, "diagnosis": found, "verdict": found["verdict"]}
 
     with ThreadPoolExecutor(WORKERS) as ex:  # each run is its own process
         rows = list(ex.map(one, rows))
     Path(out).write_text("".join(json.dumps(r) + "\n" for r in rows))
-    print(f"{len(rows)} verdicts -> {out}")
+    bad = sum("malformed" in r["diagnosis"] for r in rows)
+    print(f"{len(rows)} verdicts -> {out}; {bad} with a malformed answer, judged without a reader")
 
 
 def main() -> None:
@@ -205,7 +227,9 @@ def main() -> None:
     if a.step == "pack":
         pack(*a.paths, a.master)
     elif a.step == "cases":
-        build(*a.paths, FINAL_DATASETS if a.final else DATASETS, a.per_codebase, a.faults, a.master)
+        datasets = DATASETS if not a.final else [
+            d for d in FINAL_DATASETS if load_task(d)[0].shape[1] <= MAX_COLUMNS]
+        build_all(*a.paths, datasets, a.per_codebase, a.faults, a.master)
     else:
         judge(*a.paths, a.faults)
 

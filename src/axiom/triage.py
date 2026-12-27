@@ -71,14 +71,25 @@ def repair(folder, findings: list[dict], out) -> list[dict]:
     return rejected
 
 
+def wobble(x) -> float:
+    """How much typical values vary: the smaller of the usual standard deviation and the one implied
+    by the median distance from the median, which a single wild run cannot inflate."""
+    if len(x) < 2:
+        return 0.0
+    robust = 1.4826 * np.median(np.abs(np.subtract(x, np.median(x))))
+    return float(min(np.std(x, ddof=1), robust))
+
+
 def spread(runs, claim_sd: float, claim_seeds: int) -> float:
     """How much one run varies by seed, pooling the paper's spread with our own. A paper that
-    reports a single number has no spread to offer, so ours carries all the weight."""
+    reports a single number has no spread to offer, so ours carries all the weight. This one is the
+    usual standard deviation: when code is unstable, doubt should protect the claim."""
     ours, theirs = len(runs) - 1, claim_seeds - 1
     if ours + theirs == 0:
         return SD_FLOOR
     own = float(np.var(runs, ddof=1)) if ours else 0.0
-    return max(SD_FLOOR, float(np.sqrt((ours * own + theirs * claim_sd**2) / (ours + theirs))))
+    variance = (ours * own + theirs * claim_sd**2) / (ours + theirs)
+    return max(SD_FLOOR, float(np.sqrt(variance)))
 
 
 def agrees(runs, claim: float, claim_sd: float, claim_seeds: int) -> bool:
@@ -88,10 +99,11 @@ def agrees(runs, claim: float, claim_sd: float, claim_seeds: int) -> bool:
 
 
 def matters(before, after, claim: float) -> bool:
-    """Did a repair really move the score, and towards the claim? Runs are paired by seed."""
+    """Did a repair really move the score, and towards the claim? Runs are paired by seed.
+
+    A mistake that makes code unstable must not hide behind its own chaos, hence `wobble`."""
     change = np.subtract(after, before)
-    noise = max(float(np.std(change, ddof=1)) if len(change) > 1 else 0.0, SD_FLOOR)
-    real = abs(change.mean()) > SDS * noise / np.sqrt(len(change))
+    real = abs(change.mean()) > SDS * max(wobble(change), SD_FLOOR) / np.sqrt(len(change))
     return bool(real and abs(np.mean(after) - claim) < abs(np.mean(before) - claim))
 
 

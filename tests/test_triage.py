@@ -86,6 +86,11 @@ def test_agreement_widens_with_noise_and_narrows_with_runs():
     assert agrees([0.88, 0.92] * 4, 0.915, 0.004, 5)  # our own reruns show that seeds matter
 
 
+def test_a_mistake_cannot_hide_behind_the_chaos_it_causes():
+    unstable = [0.67, 0.71, 0.67, 0.68, 0.675, 0.355, 0.70, 0.58]
+    assert matters(unstable, [0.75, 0.75, 0.75, 0.74, 0.73, 0.72, 0.74, 0.72], 0.754)
+
+
 def test_a_paper_with_one_number_lends_no_spread():
     runs = [0.88, 0.92] * 4
     assert spread(runs, 0.5, 1) == pytest.approx(np.std(runs, ddof=1))

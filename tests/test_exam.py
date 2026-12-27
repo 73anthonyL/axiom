@@ -1,4 +1,5 @@
 import json
+import shutil
 
 import numpy as np
 import pytest
@@ -50,7 +51,7 @@ def test_readers_never_see_two_versions_or_the_notes(round_dir, tmp_path):
 def test_a_perfect_reader_gets_every_kind_right(round_dir, tmp_path, monkeypatch):
     monkeypatch.setattr(exam, "WORKERS", 3)
     faults = "bugs/data_faults_dev.py"
-    exam.build(round_dir, tmp_path / "cases", ("satimage",), 1, faults, 1)
+    exam.build_all(round_dir, tmp_path / "cases", ("satimage",), 1, faults, 1)
     exam.pack(round_dir, tmp_path / "pack", tmp_path / "key", 0)
     for folder, (_, v) in json.loads((tmp_path / "key").read_text()).items():
         reader, name = folder.split("/")
@@ -70,6 +71,31 @@ def test_a_perfect_reader_gets_every_kind_right(round_dir, tmp_path, monkeypatch
     result = grade(rows, elsewhere * 3)
     assert result["methods"]["triage"]["right"] == 1.0
     assert result["methods"]["triage"]["true_claims_accused"] == 0.0
+
+
+def test_a_crashing_codebase_loses_its_cases_and_nothing_else(round_dir, tmp_path, capsys):
+    root = tmp_path / "round"
+    shutil.copytree(round_dir, root)
+    shutil.copytree(root / "knn", root / "broken")
+    for v in exam.VERSIONS:
+        (root / "broken" / v / "prep.py").write_text("def scale(a, b):\n    raise ValueError(1)\n")
+    exam.build_all(root, tmp_path / "cases", ("satimage",), 1, "bugs/data_faults_dev.py", 1)
+    rows = [json.loads(x) for x in (tmp_path / "cases").read_text().splitlines()]
+    assert {"crashed" in r for r in rows if r["id"].startswith("broken")} == {True}
+    assert {r["codebase"] for r in exam.usable(rows)} == {"knn"}
+    assert " 9 crashed" in capsys.readouterr().out
+
+
+def test_an_unusable_answer_counts_as_silence(round_dir, tmp_path):
+    exam.build_all(round_dir, tmp_path / "cases", ("satimage",), 1, "bugs/data_faults_dev.py", 1)
+    (tmp_path / "key").write_text(json.dumps(
+        {f"r/{v}": ["knn", v] for v in exam.VERSIONS}))
+    (tmp_path / "r.json").write_text(json.dumps({"bug_a": {"mistakes": [{"file": "x.py"}]}}))
+    exam.judge(round_dir, tmp_path / "cases", tmp_path / "key", tmp_path, tmp_path / "out",
+               "bugs/data_faults_dev.py")
+    rows = load(tmp_path / "out")
+    assert any("malformed" in r["diagnosis"] for r in rows)
+    assert not {r["verdict"] for r in rows} & {"BUG", "UNSTATED"}
 
 
 def test_always_blaming_the_setup_earns_a_third():
