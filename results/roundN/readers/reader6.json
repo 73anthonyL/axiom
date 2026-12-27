@@ -1,0 +1,34 @@
+{
+  "p01": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "normal.py",
+        "old": "        _, s = sp.stats.norm.fit(Y)\n        return s",
+        "new": "        s = np.sqrt(np.mean(np.asarray(Y) ** 2))\n        return np.array([np.log(s)])",
+        "why": "PAPER.md starts boosting of log sigma from the constant maximum likelihood value sigma_0^2 = mean(y^2) for a normal with mean fixed at zero, but the code returns the standard deviation around the sample mean, and returns it as sigma itself although the parameter is log sigma.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "split.py",
+        "old": "    avg = len(X) / float(n_intervals)\n    output = []\n    beginning = 0.0\n\n    while beginning < len(X):\n        output.append(X[int(beginning) : int(beginning + avg)])\n        beginning += avg\n",
+        "new": "    d = len(X)\n    output = []\n\n    for i in range(n_intervals):\n        output.append(X[i * d // n_intervals : (i + 1) * d // n_intervals])\n",
+        "why": "PAPER.md sets the interval bounds to floor(i d / m) and floor((i + 1) d / m) and gives exactly m features, but adding up the rounded float d / m can end just below d (for example d = 64, m = 15 or d = 13, m = 6), so the last feature is cut from the last interval and an extra one-point interval appears.",
+        "confidence": 82
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [],
+    "open_choices": []
+  }
+}

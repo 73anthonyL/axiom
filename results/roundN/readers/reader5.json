@@ -1,0 +1,28 @@
+{
+  "p01": {"mistakes": [], "open_choices": []},
+  "p02": {"mistakes": [], "open_choices": []},
+  "p03": {
+    "mistakes": [
+      {
+        "file": "subsampling.py",
+        "old": "    rng = np.random.default_rng(seed)",
+        "new": "    rng = np.random.RandomState(seed)",
+        "why": "PAPER.md says features and labels are subsampled with the same randomly drawn row indices, but the labels are drawn with default_rng while the feature table is drawn with RandomState, so the same seed gives different rows and the labels no longer belong to their feature vectors.",
+        "confidence": 99
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "drivlearner.py",
+        "old": "                dr /= weight\n                self.models_tau[group][ifold].fit(X_filt, dr, sample_weight=weight**2)",
+        "new": "                share = np.maximum(p_1_filt - p_0_filt, 0.001)\n                tau_0 = np.sum(share * dr) / np.sum(share * weight)\n                pseudo = tau_0 + (dr - tau_0 * weight) / share\n                self.models_tau[group][ifold].fit(\n                    X_filt, pseudo, sample_weight=share**2\n                )",
+        "why": "PAPER.md fits the effect model to the pseudo-outcome tau_0 + (d_Y - tau_0 d_W) / c with weights c^2, where c = max(p1 - p0, 0.001) and tau_0 = sum(c d_Y) / sum(c d_W), but the code regresses d_Y / d_W with weights d_W^2, dividing by the noisy compliance score instead of the complier share.",
+        "confidence": 96
+      }
+    ],
+    "open_choices": []
+  }
+}

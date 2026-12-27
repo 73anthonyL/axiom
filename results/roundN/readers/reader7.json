@@ -1,0 +1,28 @@
+{
+  "p01": {"mistakes": [], "open_choices": []},
+  "p02": {"mistakes": [], "open_choices": []},
+  "p03": {
+    "mistakes": [
+      {
+        "file": "outlier_detection.py",
+        "old": "        pred[pred == -1] = 0\n        return pred",
+        "new": "        return (pred == -1).astype(int)",
+        "why": "PAPER.md defines a_c(x) = 1 when the detector of class c calls x anomalous and penalises that class, but sklearn's predict gives +1 for inliers and -1 for outliers, so this mapping returns 1 for accepted rows and 0 for anomalies and ranks rejecting classes before accepting ones.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "        detector.fit(Xtr[ytr == c])",
+        "new": "        detector = ECOD().fit(Xtr[ytr == c])",
+        "why": "PAPER.md says the training scores of class c use those examples alone as the reference sample, but the one detector is reused, so from the second class on fit() still holds X_train of the previous class and decision_function pools it into the reference sample, which changes the min-max range.",
+        "confidence": 95
+      }
+    ],
+    "open_choices": []
+  }
+}

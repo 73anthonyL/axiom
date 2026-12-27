@@ -1,0 +1,16 @@
+{
+  "p01": {"mistakes": [], "open_choices": []},
+  "p02": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "(ytr == c).astype(np.uint8)",
+        "new": "(ytr == c).astype(np.int64)",
+        "why": "The labels stay uint8 through validation, so in ErrorRateParity the utility difference (1 - y) - y wraps to 255 instead of -1 for rows with y = 1, which breaks the signed weight w_i = (2y_i - 1)(1 - lambda + lambda*1[i in group 0]/p0) and the selection term max_g |err_g - err|.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {"mistakes": [], "open_choices": []}
+}

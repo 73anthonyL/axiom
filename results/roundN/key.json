@@ -1,0 +1,186 @@
+{
+ "reader1/p01": [
+  "temporal_dictionary_knn",
+  "bug_a"
+ ],
+ "reader1/p02": [
+  "lagged_component_forecaster",
+  "sound"
+ ],
+ "reader1/p03": [
+  "bayesian_linear_classifier",
+  "bug_a"
+ ],
+ "reader1/p04": [
+  "tuned_one_vs_rest_logistic",
+  "sound"
+ ],
+ "reader2/p01": [
+  "lagged_component_forecaster",
+  "bug_a"
+ ],
+ "reader2/p02": [
+  "temporal_dictionary_knn",
+  "sound"
+ ],
+ "reader2/p03": [
+  "bayesian_linear_classifier",
+  "sound"
+ ],
+ "reader2/p04": [
+  "tuned_one_vs_rest_logistic",
+  "bug_a"
+ ],
+ "reader3/p01": [
+  "divergence_filter_classifier",
+  "sound"
+ ],
+ "reader3/p02": [
+  "dyadic_interval_quartiles",
+  "bug_a"
+ ],
+ "reader3/p03": [
+  "random_search_exponents",
+  "sound"
+ ],
+ "reader3/p04": [
+  "cauchy_naive_bayes",
+  "bug_a"
+ ],
+ "reader4/p01": [
+  "random_search_exponents",
+  "bug_a"
+ ],
+ "reader4/p02": [
+  "divergence_filter_classifier",
+  "bug_a"
+ ],
+ "reader4/p03": [
+  "cauchy_naive_bayes",
+  "sound"
+ ],
+ "reader4/p04": [
+  "dyadic_interval_quartiles",
+  "sound"
+ ],
+ "reader5/p01": [
+  "interval_slopes_logistic",
+  "sound"
+ ],
+ "reader5/p02": [
+  "second_moment_boosting",
+  "sound"
+ ],
+ "reader5/p03": [
+  "row_subsample_learner",
+  "bug_a"
+ ],
+ "reader5/p04": [
+  "instrumental_effect_learner",
+  "bug_a"
+ ],
+ "reader6/p01": [
+  "instrumental_effect_learner",
+  "sound"
+ ],
+ "reader6/p02": [
+  "second_moment_boosting",
+  "bug_a"
+ ],
+ "reader6/p03": [
+  "interval_slopes_logistic",
+  "bug_a"
+ ],
+ "reader6/p04": [
+  "row_subsample_learner",
+  "sound"
+ ],
+ "reader7/p01": [
+  "unit_selection_payoff_classifier",
+  "sound"
+ ],
+ "reader7/p02": [
+  "kshape_per_class",
+  "sound"
+ ],
+ "reader7/p03": [
+  "isolation_forest_per_class",
+  "bug_a"
+ ],
+ "reader7/p04": [
+  "empirical_tail_probabilities",
+  "bug_a"
+ ],
+ "reader8/p01": [
+  "empirical_tail_probabilities",
+  "sound"
+ ],
+ "reader8/p02": [
+  "kshape_per_class",
+  "bug_a"
+ ],
+ "reader8/p03": [
+  "isolation_forest_per_class",
+  "sound"
+ ],
+ "reader8/p04": [
+  "unit_selection_payoff_classifier",
+  "bug_a"
+ ],
+ "reader9/p01": [
+  "sfa_histogram_ridge",
+  "sound"
+ ],
+ "reader9/p02": [
+  "bounded_group_loss_grid_search",
+  "bug_a"
+ ],
+ "reader9/p03": [
+  "empirical_tail_scores",
+  "sound"
+ ],
+ "reader9/p04": [
+  "sax_symbols_logistic",
+  "bug_a"
+ ],
+ "reader10/p01": [
+  "bounded_group_loss_grid_search",
+  "sound"
+ ],
+ "reader10/p02": [
+  "empirical_tail_scores",
+  "bug_a"
+ ],
+ "reader10/p03": [
+  "sax_symbols_logistic",
+  "sound"
+ ],
+ "reader10/p04": [
+  "sfa_histogram_ridge",
+  "bug_a"
+ ],
+ "reader11/p01": [
+  "stl_components_knn",
+  "bug_a"
+ ],
+ "reader11/p02": [
+  "error_rate_parity_grid_search",
+  "sound"
+ ],
+ "reader11/p03": [
+  "kernel_density_classes",
+  "bug_a"
+ ],
+ "reader12/p01": [
+  "kernel_density_classes",
+  "sound"
+ ],
+ "reader12/p02": [
+  "error_rate_parity_grid_search",
+  "bug_a"
+ ],
+ "reader12/p03": [
+  "stl_components_knn",
+  "sound"
+ ]
+}

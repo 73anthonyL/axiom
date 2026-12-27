@@ -1,0 +1,30 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "stl.py",
+        "old": "            seasonal_buf[i] = 0.0\n            trend_buf[i] = 0.0\n",
+        "new": "            seasonal_buf[i] = 0.0\n",
+        "why": "PAPER.md says the trend starts at zero and 'is carried over from pass to pass', but the code resets it to zero at the start of every robustness pass, so with one inner iteration the seasonal step never sees a detrended series.",
+        "confidence": 95
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [
+      {
+        "file": "kde.py",
+        "old": "        self.kde_.fit(X)\n",
+        "new": "        self.kde_.set_params(bandwidth=self.bandwidth)\n        self.kde_.fit(X)\n",
+        "why": "PAPER.md selects the bandwidth from {0.2, 0.35, 0.6, 1.0, 1.7} and refits with the selected one, but the KernelDensity is built once in __init__ with bandwidth 1.0 and set_params(bandwidth=...) never reaches it, so every candidate and the final model use 1.0.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  }
+}

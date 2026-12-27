@@ -1,0 +1,17 @@
+{
+  "p01": {"mistakes": [], "open_choices": []},
+  "p02": {"mistakes": [], "open_choices": []},
+  "p03": {
+    "mistakes": [
+      {
+        "file": "bayesian_lin_reg.py",
+        "old": "new_ss = np.eye(new_cap, dtype=np.float64) * diag",
+        "new": "new_ss = np.eye(new_cap, dtype=np.float64) * self.alpha",
+        "why": "PAPER.md says the posterior precision matrix starts at alpha*I with alpha = 0.01, but the code starts it at (1/alpha)*I = 100*I, the prior covariance, which shrinks the weights and the intercept 10,000 times more strongly.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  },
+  "p04": {"mistakes": [], "open_choices": []}
+}

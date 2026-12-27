@@ -1,0 +1,44 @@
+{
+  "p01": {
+    "mistakes": [
+      {
+        "file": "lag_wrapper.py",
+        "old": "n_components=np.argmax(1 - cum_expl_var < 1e-6))",
+        "new": "n_components=np.argmax(1 - cum_expl_var < 1e-6) + 1)",
+        "why": "PAPER.md retains the smallest number of leading components whose cumulative variance share exceeds 1 - 1e-6, but np.argmax gives the zero-based index of that component, so one component too few is kept and the threshold is not reached.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "pipeline.py",
+        "old": "label = (ytr == c).astype(np.uint8)",
+        "new": "label = (ytr == c).astype(np.int64)",
+        "why": "PAPER.md counts false positives and false negatives equally, but with unsigned 8-bit labels and predictions the subtraction label - prediction in ErrorRate.gamma wraps 0 - 1 to 255, so each false positive counts 255 times as much as a false negative when the penalty is selected.",
+        "confidence": 96
+      }
+    ],
+    "open_choices": [
+      {
+        "setting": "Whether the penalty strength alpha is relative to the sum or to the mean of the log losses over the training rows (the objective is not written out, and the two differ by a factor of the number of rows)",
+        "file": "pipeline.py",
+        "old": "            model = LogisticRegression(alpha=penalty, max_iter=500, random_state=seed)\n            model.fit(Xtr[fit_rows], label[fit_rows])\n            errors.append(moment.gamma(model.predict)[0])\n        best = PENALTIES[int(np.argmin(errors))]\n        model = LogisticRegression(alpha=best, max_iter=500, random_state=seed)",
+        "values": [
+          "            model = LogisticRegression(C=1 / penalty, max_iter=500, random_state=seed)\n            model.fit(Xtr[fit_rows], label[fit_rows])\n            errors.append(moment.gamma(model.predict)[0])\n        best = PENALTIES[int(np.argmin(errors))]\n        model = LogisticRegression(C=1 / best, max_iter=500, random_state=seed)",
+          "            model = LogisticRegression(C=1 / (penalty * len(fit_rows)), max_iter=500, random_state=seed)\n            model.fit(Xtr[fit_rows], label[fit_rows])\n            errors.append(moment.gamma(model.predict)[0])\n        best = PENALTIES[int(np.argmin(errors))]\n        model = LogisticRegression(C=1 / (best * len(ytr)), max_iter=500, random_state=seed)"
+        ]
+      }
+    ]
+  }
+}

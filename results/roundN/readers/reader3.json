@@ -1,0 +1,28 @@
+{
+  "p01": {"mistakes": [], "open_choices": []},
+  "p02": {
+    "mistakes": [
+      {
+        "file": "stats.py",
+        "old": "    idx = int(X.shape[0] * q)\n    if X.shape[0] % 2 == 1:\n        s = np.partition(X, idx)\n        return s[idx]\n    else:\n        s = np.partition(X, [idx - 1, idx])\n        return 0.5 * (s[idx - 1] + s[idx])",
+        "new": "    pos = (X.shape[0] - 1) * q\n    lo = int(pos)\n    hi = min(lo + 1, X.shape[0] - 1)\n    s = np.partition(X, [lo, hi])\n    return s[lo] + (pos - lo) * (s[hi] - s[lo])",
+        "why": "PAPER.md says quantiles that fall between two order statistics are obtained by linear interpolation, but this median-style parity rule is only right for q = 0.5 and gives wrong lower and upper quartiles (for two points the lower quartile even equals the median).",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {"mistakes": [], "open_choices": []},
+  "p04": {
+    "mistakes": [
+      {
+        "file": "t.py",
+        "old": "    def fit(Y):\n        _, m, s = dist.fit(Y, fdf=TFixedDf.fixed_df)",
+        "new": "    @classmethod\n    def fit(cls, Y):\n        _, m, s = dist.fit(Y, fdf=cls.fixed_df)",
+        "why": "PAPER.md fits location and scale by maximum likelihood of a Student t with the degrees of freedom fixed at 1, but fit always uses the base class value of 3, so the Cauchy densities get the parameters of a t distribution with 3 degrees of freedom.",
+        "confidence": 98
+      }
+    ],
+    "open_choices": []
+  }
+}

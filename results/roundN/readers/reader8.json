@@ -1,0 +1,41 @@
+{
+  "p01": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p02": {
+    "mistakes": [
+      {
+        "file": "kshape.py",
+        "old": "            dist_plus_mu = numpy.sum(numpy.linalg.norm(Xp - mu_k, axis=(1, 2)))\n            dist_minus_mu = numpy.sum(numpy.linalg.norm(Xp + mu_k, axis=(1, 2)))\n",
+        "new": "            Xi = Xp[:, :, i:i + 1]\n            dist_plus_mu = numpy.sum(numpy.linalg.norm(Xi - mu_k, axis=(1, 2)))\n            dist_minus_mu = numpy.sum(numpy.linalg.norm(Xi + mu_k, axis=(1, 2)))\n",
+        "why": "PAPER.md applies shape extraction, including the choice of sign by distance to the aligned examples, to each channel separately, but the code broadcasts the eigenvector of channel i against all three channels, so the other channels (the second difference runs against the values) can flip its sign.",
+        "confidence": 86
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {
+    "mistakes": [],
+    "open_choices": []
+  },
+  "p04": {
+    "mistakes": [
+      {
+        "file": "unit_selection.py",
+        "old": "        if self._gain_equality_check():\n            self._fit_segment_model(data, treatment, outcome)\n\n        else:\n",
+        "new": "        if self._gain_equality_check():\n            self._fit_condprob_models(data, treatment, outcome)\n\n        else:\n",
+        "why": "PAPER.md (Estimation) fits two separate logistic regressions, one on the treated rows and one on the control rows, but under gain equality the code fits only one four-class model of the joint treatment-outcome segments (goes together with the change in _get_exact_benefit).",
+        "confidence": 90
+      },
+      {
+        "file": "unit_selection.py",
+        "old": "        segment_prob = self.segment_model.predict_proba(X)\n        segment_name = self.segment_model.classes_\n\n        benefit = (\n            (beta - theta) * segment_prob[:, segment_name == \"AC\"]\n            + (gamma - beta) * segment_prob[:, segment_name == \"AD\"]\n            + theta\n        )\n",
+        "new": "        pr_y1_w1 = self.trt_model.predict_proba(X)[:, 1:]\n        pr_y1_w0 = self.ctr_model.predict_proba(X)[:, 1:]\n\n        benefit = (beta - theta) * pr_y1_w1 + (gamma - beta) * pr_y1_w0 + theta\n",
+        "why": "PAPER.md defines payoff(x) = P(Y=1 | treated, x) - P(Y=1 | control, x), but the code subtracts the joint probabilities P(Y=1, treated | x) and P(Y=1, control | x), which are weighted by the 30/70 treatment shares.",
+        "confidence": 92
+      }
+    ],
+    "open_choices": []
+  }
+}

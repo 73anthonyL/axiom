@@ -1,0 +1,17 @@
+{
+  "p01": {"mistakes": [], "open_choices": []},
+  "p02": {
+    "mistakes": [
+      {
+        "file": "ecod.py",
+        "old": "column_ecdf(-X)",
+        "new": "column_ecdf(-X.astype(np.int64))",
+        "why": "PAPER.md defines F_r(x_j) as the fraction of rows whose level is at least x_j, but the levels arrive as uint8, so -X wraps around (0 stays 0 while 1 becomes 255) and level 0 is ranked as the largest level instead of the smallest, which gives wrong right-tail probabilities.",
+        "confidence": 97
+      }
+    ],
+    "open_choices": []
+  },
+  "p03": {"mistakes": [], "open_choices": []},
+  "p04": {"mistakes": [], "open_choices": []}
+}
