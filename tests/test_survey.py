@@ -138,20 +138,25 @@ def test_a_grader_that_waits_for_another_program_is_stopped():
     time.sleep(0.4)  # the clock of finished work is off
 
 
-def test_a_slow_grader_gets_fewer_questions():
-    questions = [SimpleNamespace(right=["1"])] * 100
+def test_a_slow_grader_gets_fewer_questions(monkeypatch):
+    now = {"process_time": 0.0, "monotonic": 0.0}
+    monkeypatch.setattr(survey, "time", SimpleNamespace(
+        process_time=lambda: now["process_time"], monotonic=lambda: now["monotonic"]))
 
-    def slow(i, reply):
-        time.sleep(0.05)
-        return {"acc": 1.0}
-
-    def slow_to_start(replies):
-        time.sleep(0.3)
-        return {i: {"acc": 1.0} for i in replies}
-    b = SimpleNamespace(questions=questions, choosing=False, grade=slow, grade_all=None)
-    assert survey.affordable(b) == 20
-    b = SimpleNamespace(questions=questions, choosing=False, grade_all=slow_to_start)
-    assert survey.affordable(b) == 100
+    def affordable(computing=0.0, waiting=0.0, start=0.0):
+        def pass_time(replies):
+            now["process_time"] += start + computing * len(replies)
+            now["monotonic"] += start + (computing + waiting) * len(replies)
+            return {i: {"acc": 1.0} for i in replies}
+        return survey.affordable(SimpleNamespace(
+            questions=[SimpleNamespace(right=["1"])] * 100, choosing=False, grade_all=pass_time))
+    fits = survey.SECONDS / 2 / survey.REPLIES / 100  # seconds a reply, with all 100 questions
+    assert affordable(computing=0.9 * fits) == 100
+    assert affordable(computing=1.5 * fits) == 50
+    assert affordable(computing=9 * fits) == survey.ENOUGH
+    assert affordable(waiting=2 * fits) == 100  # as on a busy computer
+    assert affordable(waiting=30 * fits) == survey.ENOUGH
+    assert affordable(start=0.3) == 100
 
 
 def test_a_grader_that_lacks_a_package_keeps_its_questions():

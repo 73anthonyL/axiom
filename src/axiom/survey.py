@@ -65,11 +65,12 @@ def affordable(bench: Bench) -> int:
     """How many questions fit in half of the time. Some graders do algebra for every reply, and some
     take long to start."""
     def seconds(count: int) -> float:
-        began = time.monotonic()  # some graders run other programs
+        began, waited = time.process_time(), time.monotonic()
         Marks(bench, {i: 0 if bench.choosing else
                       f"The answer is {(bench.questions[i].right or [''])[0]}."
                       for i in range(count)})
-        return time.monotonic() - began
+        # The same two clocks as in the time limit.
+        return max(time.process_time() - began, (time.monotonic() - waited) / 3)
     many = min(5, len(bench.questions))
     try:
         seconds(1)  # loads what the grader needs
