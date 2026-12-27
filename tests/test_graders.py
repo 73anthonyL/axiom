@@ -109,6 +109,7 @@ def test_examples_must_not_contain_a_stop_string():
              if c.check == "stop"]
     assert [(c.check, c.hit, c.of) for c in found] == [("stop", 1, 2)]
     assert "stop" not in checks(bench(stops=["\n"], examples=[("1 + 1?", " 2\n")]))
+    assert "stop" not in checks(bench(stops=["</a>"], examples=[("1 + 1?", "<a>2</a>")]))
 
 
 def test_a_second_right_answer_must_count():

@@ -729,7 +729,8 @@ def prompts(bench: Bench) -> list[Complaint]:
         out.append(Complaint(
             "tight limit", f"the prompt asks for reasoning, but the model may write only "
             f"{bench.limit} tokens", len(reasons), n, sure=False))
-    lost = [a for a in dict.fromkeys(a.strip() for _, a in drawn) if cut(a, bench.stops) != a]
+    lost = [a for a in dict.fromkeys(a.strip() for _, a in drawn)
+            if a[len(cut(a, bench.stops)):].strip() not in ("", *map(str.strip, bench.stops))]
     if lost:
         out.append(Complaint(
             "stop", "a stop string cuts the answers of the examples off", len(lost),
