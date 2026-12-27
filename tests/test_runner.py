@@ -3,7 +3,9 @@
 import multiprocessing as mp
 import os
 import signal
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor
 
 import pytest
 
@@ -91,6 +93,23 @@ def test_state_survives_reopening_the_file(make, tmp_path):
     s.db.close()
     again = RunStore(tmp_path / "q.db", 100)
     assert len(again.results()) == 1 and again.spent() == 1
+
+
+def test_workers_claiming_at_the_same_instant_get_different_tasks(make, tmp_path):
+    make(tasks=300, budget=10_000)
+    barrier = threading.Barrier(8)
+
+    def grab(k):
+        s = RunStore(tmp_path / "q.db", 10_000)
+        barrier.wait()
+        got = []
+        while (lease := s.claim(f"w{k}", now=0, lease_seconds=1000)) is not None:
+            got.append(lease.task_id)
+        return got
+
+    with ThreadPoolExecutor(8) as pool:
+        taken = [t for got in pool.map(grab, range(8)) for t in got]
+    assert len(taken) == len(set(taken)) == 300
 
 
 def _work(path, name, suicidal):
