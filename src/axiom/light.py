@@ -31,6 +31,10 @@ class Harness:
     def names(self) -> list[str]:
         return sorted(self.configs)
 
+    def files(self) -> dict[str, str]:
+        """The file that defines each task."""
+        return {n: inspect.getsourcefile(c.prompt_function) or "" for n, c in self.configs.items()}
+
     def task(self, name: str, shots: int | None = None):
         from lighteval.tasks.lighteval_task import LightevalTask
         config = copy.copy(self.configs[name])

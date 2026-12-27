@@ -51,3 +51,31 @@ jobs:
           sudo apt-get install -y -q bubblewrap
           sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: uv run --with lm-eval==0.4.13 pytest -q tests/test_survey.py -rs
+
+  action:  # the check for other projects, on a task with a known bug and on a sound one
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: EleutherAI/lm-evaluation-harness
+          ref: 65a25f43a712bceced763bcb2a1e31e16936253f
+          path: harness
+      - name: nq_open stops inside its own answers
+        id: broken
+        continue-on-error: true
+        uses: ./
+        with:
+          path: harness
+          tasks: nq_open
+      - run: test "${{ steps.broken.outcome }}" = failure
+      - name: Change a sound task
+        run: |
+          cd harness
+          echo "# changed" >> lm_eval/tasks/gsm8k/gsm8k.yaml
+          git -c user.name=ci -c user.email=ci@example.org commit -qam change
+      - uses: ./
+        with:
+          path: harness
+          base: HEAD~1

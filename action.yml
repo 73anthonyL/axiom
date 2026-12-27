@@ -1,0 +1,61 @@
+name: Test benchmark graders
+description: >-
+  Checks the benchmark tasks that a pull request changes: right answers that get no point, wrong
+  ones that do, answers cut off by a stop string, flawed examples. No language model, no API key.
+author: Anthony Lu
+branding:
+  icon: check-square
+  color: green
+
+inputs:
+  tasks:
+    description: Task names, separated by spaces, * allowed. Empty means the tasks that changed.
+    default: ""
+  base:
+    description: What to compare with, such as origin/main. Empty means the target of the pull request.
+    default: ""
+  framework:
+    description: lm-eval, lighteval or inspect
+    default: lm-eval
+  path:
+    description: The folder with the checkout of the framework
+    default: .
+  strict:
+    description: Whether a firm complaint fails the check
+    default: "true"
+  most:
+    description: Most tasks to test when many changed
+    default: "20"
+
+runs:
+  using: composite
+  steps:
+    - uses: astral-sh/setup-uv@v5
+    - name: Sandbox for Linux
+      if: runner.os == 'Linux'
+      shell: bash
+      run: |
+        command -v bwrap > /dev/null || sudo apt-get install -y -q bubblewrap
+        sudo sysctl -q -w kernel.apparmor_restrict_unprivileged_userns=0 || true
+    - name: Test the graders
+      shell: bash
+      env:  # as variables, so that no input is read as a command
+        TASKS: ${{ inputs.tasks }}
+        BASE: ${{ inputs.base || (github.base_ref && format('origin/{0}', github.base_ref)) }}
+        FRAMEWORK: ${{ inputs.framework }}
+        CHECKOUT: ${{ inputs.path }}
+        STRICT: ${{ inputs.strict }}
+        MOST: ${{ inputs.most }}
+        AXIOM: ${{ github.action_path }}
+      run: |
+        set -f  # keep * in task names
+        what=(--source "$CHECKOUT" --framework "$FRAMEWORK" --github)
+        [ "$STRICT" = true ] && what+=(--strict)
+        if [ -n "$TASKS" ]; then
+          what+=($TASKS)
+        else
+          git -C "$CHECKOUT" fetch -q origin "${BASE#origin/}:refs/remotes/$BASE" || true
+          what+=(--changed "$BASE" --most "$MOST")
+        fi
+        uv run --no-project --python 3.12 --with "$AXIOM" --with "$(realpath "$CHECKOUT")" \
+          axiom-graders "${what[@]}"

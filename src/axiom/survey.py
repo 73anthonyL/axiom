@@ -3,6 +3,7 @@
     axiom-graders gsm8k boolq "bigbench_*"
     axiom-graders --framework lighteval "bigbench_hard:*"
     axiom-graders --source path/to/checkout --json out.json mmlu_pro
+    axiom-graders --source . --changed origin/main --strict     # the tasks that a branch changes
 
 Works with lm-evaluation-harness (EleutherAI) and lighteval (Hugging Face). The benchmark code runs
 in the sandbox, first to learn which datasets it needs and then to be tested. Between the two, axiom
@@ -18,7 +19,9 @@ import fnmatch
 import importlib
 import json
 import os
+import secrets
 import signal
+import subprocess
 import sys
 import tempfile
 import threading
@@ -159,8 +162,8 @@ def inside(job: dict) -> None:
         datasets.load_dataset = record if job["step"] == "plan" else saved
     harness = framework.Harness()
     print(STARTED, flush=True)
-    if job["step"] == "names":
-        print("@" + json.dumps(harness.names()), flush=True)
+    if job["step"] in ("names", "files"):
+        print("@" + json.dumps(getattr(harness, job["step"])()), flush=True)
         return
 
     def plan(name) -> dict:
@@ -293,6 +296,53 @@ def survey(patterns: list[str], source: str | None, cache: Path, most: int = 100
     return done
 
 
+def changed(source: str, base: str, framework: str, most: int, say) -> dict[str, str]:
+    """The tasks that a branch changes, with their files. A changed file that defines no task, such
+    as a shared template, counts for all tasks in its folder and below."""
+    root = Path(source).resolve()
+    listed = subprocess.run(["git", "-C", str(root), "diff", "--name-only", "--diff-filter=d",
+                             "--relative", f"{base}...HEAD"], capture_output=True, text=True)
+    if listed.returncode:
+        raise RuntimeError(f"git cannot compare with {base}: {listed.stderr.strip()[-300:]}")
+    touched = {root / f for f in listed.stdout.splitlines()}
+    job = {"source": str(root), "cache": "", "most": 0, "framework": framework, "step": "files"}
+    files = {n: Path(f).resolve() for n, f in boxed(job, [root], 300)[0].items() if f}
+    return chosen(files, touched, root, most, say)
+
+
+def chosen(files: dict[str, Path], touched: set[Path], root: Path, most: int,
+           say) -> dict[str, str]:
+    own = [n for n, f in files.items() if f in touched]
+    homes = {f.parent for f in files.values()}
+    shared = {t.parent for t in touched - set(files.values())
+              if t.suffix in (".py", ".yaml", ".yml", "") and t.parent in homes}
+    near = [n for n, f in files.items() if n not in own and shared & set(f.parents)]
+    names = sorted(own) + sorted(near)
+    if len(names) > most:
+        say(f"{len(names)} tasks changed, testing {most} of them")
+        # evenly spread, so that no folder is left out
+        names = [names[i * len(names) // most] for i in range(most)]
+    return {n: str(files[n].relative_to(root)) if files[n].is_relative_to(root) else ""
+            for n in names}
+
+
+def annotations(reports: list[dict], files: dict[str, str]) -> str:
+    """Complaints as GitHub shows them next to the changed file."""
+    def safe(words: str) -> str:
+        return words.replace("%", "%25").replace("\r", "%0D").replace("\n", "%0A")
+    out = []
+    for r in reports:
+        file = safe(files.get(r["name"], "")).replace(",", "%2C").replace(":", "%3A")
+        for c in r.get("complaints") or []:
+            says = f"{r['name']}: {c['says']}, {c['hit']} of {c['of']}"
+            if c["example"]:
+                says += f"\n{c['example']}"
+            out.append(f"::{'error' if c['sure'] else 'warning'} "
+                       + (f"file={file}," if file else "")
+                       + f"title=axiom {c['check']}::{safe(says)}")
+    return "\n".join(out)
+
+
 def text(reports: list[dict]) -> str:
     out = []
     for r in reports:
@@ -316,7 +366,13 @@ def main(argv=None) -> None:
     from axiom.cli import printable
     ap = argparse.ArgumentParser(prog="axiom-graders", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("tasks", nargs="+", help="task names, * allowed")
+    ap.add_argument("tasks", nargs="*", help="task names, * allowed")
+    ap.add_argument("--changed", metavar="BASE",
+                    help="test the tasks that the checkout in --source changes since this branch")
+    ap.add_argument("--most", type=int, default=20, help="most tasks to test with --changed")
+    ap.add_argument("--strict", action="store_true", help="exit with 1 after a firm complaint (!)")
+    ap.add_argument("--github", action="store_true",
+                    help="also print the complaints as annotations for GitHub Actions")
     ap.add_argument("--framework", choices=FRAMEWORKS, default="lm-eval")
     ap.add_argument("--source", help="a checkout to test, instead of the installed framework")
     ap.add_argument("--rows", type=Path, default=Path.home() / ".cache/axiom/rows",
@@ -325,15 +381,30 @@ def main(argv=None) -> None:
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--json", type=Path, help="write the full result to this file")
     a = ap.parse_args(argv)
+    if a.changed and not a.source or not a.changed and not a.tasks:
+        ap.error("name some tasks, or use --changed together with --source")
     try:
         sandbox.check()
-        found = survey(a.tasks, a.source, a.rows, a.questions, a.workers, framework=a.framework,
+        files = changed(a.source, a.changed, a.framework, a.most,
+                        lambda t: print(t, file=sys.stderr)) if a.changed else {}
+        tasks = [*a.tasks, *(n for n in files if n not in a.tasks)]
+        if not tasks:
+            print("no task changed")
+            return
+        found = survey(tasks, a.source, a.rows, a.questions, a.workers, framework=a.framework,
                        say=lambda t: print(t, file=sys.stderr))
     except (sandbox.Unavailable, RuntimeError, OSError) as e:
         sys.exit(printable(f"axiom-graders: {e}"))
     if a.json:
         a.json.write_text(json.dumps(found, indent=1) + "\n")
-    print(printable(text(found)))
+    if a.github:  # nothing that a task prints may pass for a command to GitHub
+        key = secrets.token_hex(16)
+        print(f"::stop-commands::{key}\n{printable(text(found))}\n::{key}::")
+        print(printable(annotations(found, files)))
+    else:
+        print(printable(text(found)))
+    if a.strict and any(c["sure"] for r in found for c in r.get("complaints") or []):
+        sys.exit(1)
 
 
 if __name__ == "__main__":

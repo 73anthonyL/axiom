@@ -11,28 +11,21 @@ import threading
 import time
 import urllib.error
 import urllib.parse
-import urllib.request
 from pathlib import Path
 
-import certifi
+from axiom import parquet
+from axiom.web import opened
 
 MISSING = "no rows downloaded"
 HUB = "https://datasets-server.huggingface.co"
 PAGE = 50             # rows from the start and from the end of each split
 MORE = 12             # further places in a split, for tasks that use only a part of a dataset
-PACE = 1.0            # seconds between two requests to Hugging Face
+PACE = 1.0            # seconds between two requests to the server for rows
 
 
 class NoRows(ValueError):
     def __str__(self):
         return "none of the downloaded rows belongs to this task"
-
-
-def opened(url: str, timeout: float):
-    """Some Pythons for macOS come without certificates, so those of certifi are added."""
-    safe = ssl.create_default_context()
-    safe.load_verify_locations(certifi.where())
-    return urllib.request.urlopen(url, timeout=timeout, context=safe)
 
 
 class Hub:
@@ -91,6 +84,31 @@ def known(cache: Path, path: str, name: str | None, wanted: set[str]) -> set[str
     return wanted if "error" in saved else wanted & set(saved.get("splits", {}))
 
 
+def quick(path: str, name: str | None, wanted: set[str], asked: set[str], have: dict) -> set[str]:
+    """Fills `have` from the Parquet files, which has no limit of one request per second. Returns
+    the splits that it could not read."""
+    try:
+        there = parquet.listing(path)
+        config = name or ("default" if "default" in there else next(iter(there)))
+        if not name and config != "default" and len(there) > 1 or config not in there:
+            return wanted
+    except (parquet.Unsuited, ImportError, StopIteration):
+        return wanted
+    left = set()
+    for s in sorted(wanted or set(there[config])):
+        try:
+            split = parquet.split(path, config, s)
+            total = split.total
+            rows = split.rows(range(min(PAGE, total)))
+            if total > PAGE and s in (asked or {s}):
+                rows += split.rows(range(max(PAGE, total - PAGE), total))
+            have[s] = {"total": total, "config": config, "rows": rows,
+                       "features": split.features()}
+        except Exception:  # whatever is odd about a file, the server for rows is asked next
+            left.add(s)
+    return left
+
+
 def fetch(cache: Path, path: str, name: str | None, asked: set[str], wanted: set[str],
           more: bool = False) -> str | None:
     """Save rows of every wanted split, or the reason why the dataset has none. Returns the reason
@@ -103,7 +121,8 @@ def fetch(cache: Path, path: str, name: str | None, asked: set[str], wanted: set
     thin = {s for s in asked & set(have) if more and have[s] and not have[s].get("more")}
     if "error" in got or wanted and wanted <= set(have) and not thin:
         return
-    now = path
+    now, every = path, not wanted
+    left = quick(path, name, wanted - set(have), asked, have) if every or wanted - set(have) else ()
 
     def get(config: str, split: str) -> None:
         def page(offset):
@@ -118,12 +137,17 @@ def fetch(cache: Path, path: str, name: str | None, asked: set[str], wanted: set
     try:
         for s in sorted(thin):
             total, config = have[s]["total"], have[s].get("config") or name or "default"
-            for k in range(MORE):
-                at = PAGE + (total - 2 * PAGE) * k // MORE
-                if total > 2 * PAGE:
-                    have[s]["rows"] += [r["row"] for r in ask_hub(
-                        "rows", dataset=today(path), config=config, split=s, offset=at,
-                        length=min(100, max(1, (total - 2 * PAGE) // MORE)))["rows"]]
+            length = min(100, max(1, (total - 2 * PAGE) // MORE))
+            places = [PAGE + (total - 2 * PAGE) * k // MORE for k in range(MORE)
+                      if total > 2 * PAGE]
+            try:
+                split = parquet.split(path, config, s)
+                found = [r for at in places for r in split.rows(range(at, at + length))]
+            except Exception:
+                found = [r["row"] for at in places for r in ask_hub(
+                    "rows", dataset=today(path), config=config, split=s, offset=at,
+                    length=length)["rows"]]
+            have[s]["rows"] += found
             have[s]["more"] = True
         try:
             for s in sorted(wanted - set(have)):
@@ -132,7 +156,7 @@ def fetch(cache: Path, path: str, name: str | None, asked: set[str], wanted: set
             if e.code == 429:
                 raise
             now = today(path)
-        if not wanted or wanted - set(have):  # some name was wrong, so ask for the list
+        if every and (left or not have) or wanted - set(have):  # a wrong name, so ask for the list
             listed = ask_hub("splits", dataset=now, **({"config": name} if name else {}))["splits"]
             configs = list(dict.fromkeys(s["config"] for s in listed))
             config = name or ("default" if "default" in configs else configs[0])

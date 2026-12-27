@@ -31,6 +31,10 @@ class Harness:
         m = self.manager
         return list(m.all_subtasks if hasattr(m, "all_subtasks") else m.all_tasks)
 
+    def files(self) -> dict[str, str]:
+        """The file that defines each task."""
+        return {n: str(entry(self.manager, n)[1] or "") for n in self.names()}
+
     def groups(self):
         """The checks of groups, from the YAML files alone."""
         from axiom.groups import Groups

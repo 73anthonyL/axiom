@@ -15,7 +15,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from axiom import lmeval, rows, survey
+from axiom import lmeval, parquet, rows, survey
 
 sys.path.append(str(Path(__file__).parents[1] / "graders"))
 import exam  # noqa: E402
@@ -42,12 +42,17 @@ class FakeHub:
                 "features": [{"name": "n", "type": {"dtype": "int64", "_type": "Value"}}]}
 
 
+def nothing(path):
+    raise parquet.Unsuited("no Parquet files")
+
+
 @pytest.fixture
 def hub(monkeypatch):
     def use(**k):
         fake = FakeHub(**k)
         monkeypatch.setattr(rows, "ask_hub", fake)
         monkeypatch.setattr(rows, "today", lambda path: path)
+        monkeypatch.setattr(parquet, "listing", nothing)
         return fake
     return use
 
