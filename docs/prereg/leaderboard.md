@@ -91,6 +91,15 @@ and 5% to 15% of the models gain 5 or more.
 
 **If test 1 fails**, the estimated scores are not published as corrections. The failure is. The one model of part 2 that I had seen: 17 of 48 right (35%).
 
+### Which run decides test 1 (added 2026-12-28, before the last two of the five models had answered)
+
+The 4-bit copies of part 2 decide it, as registered. Three are done (24 of 144 right). Qwen1.5-1.8B-Chat and Phi-3-mini-4k-instruct run after this
+commit. The samples follow from the seed, so the fitted chances are known: 7.0 of 48 for Qwen, 32.7 of 48 for Phi-3, 69.3 of 240 for all five.
+
+I have seen part of a second run with the original weights on another machine: stablelm-2-zephyr 15, Qwen 8, h2o-danube2 4 and gemma 1 of 48. Phi-3
+is not finished there, and the files are not in this repository. If that run is completed and misses the limit of 10 points, the estimates are withdrawn, even
+if the 4-bit copies stay within it.
+
 ## Part 4: did it change the ranking? (added 2026-12-27, before it was computed)
 
 The leaderboard ranked models by the average of six tests, and GSM8K was one of them. The final table is still public
