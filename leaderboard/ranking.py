@@ -1,14 +1,18 @@
 """What the ":" stop did to the ranking (part 4 of docs/prereg/leaderboard.md).
 
-    ranking.py          write results/leaderboard/ranking.json
+    ranking.py          write results/leaderboard/{ranking.json,places.csv}
 
 Needs the leaderboard's final table as WORK/contents.parquet:
 https://huggingface.co/datasets/open-llm-leaderboard-old/contents
+Its column "Flagged" says True for a model that is NOT flagged, and it says so for every model. The
+website applied its own list when it started. flagged.txt is that list.
 """
 
 from __future__ import annotations
 
+import csv
 import json
+from pathlib import Path
 
 import estimate
 import numpy as np
@@ -17,14 +21,17 @@ import regrade
 from count import OUT
 
 TESTS, TOP, FAR, DRAWS = 6, 100, 100, 200
+FLAGGED = {line for line in Path(__file__).with_name("flagged.txt").read_text().splitlines()
+           if not line.startswith("#")}
 
 
 def match(table: list[dict], score: dict[str, float]) -> dict[str, float]:
-    """The leaderboard's average for every model whose row shows the GSM8K score that I counted."""
+    """The leaderboard's average for every model whose row shows the GSM8K score that I counted.
+    Flagged models are left out."""
     found = {}
     for row in table:
         name = str(row["fullname"]).replace("/", "__")
-        if name in score and name not in found and not row["Flagged"] \
+        if name in score and name not in found and row["fullname"] not in FLAGGED \
                 and abs(row["GSM8K"] - score[name]) <= 0.01:
             found[name] = row["Average ⬆️"]
     return found
@@ -71,6 +78,12 @@ def main() -> None:
          "average": round(float(old[i]), 2), "estimate": round(float(old[i] + gain[i] / TESTS), 2)}
         for i in np.argsort(after)[:10]]
     (OUT / "ranking.json").write_text(json.dumps(out, indent=1) + "\n")
+    with open(OUT / "places.csv", "w", newline="") as f:
+        table = csv.writer(f, lineterminator="\n")
+        table.writerow(["model", "average", "place", "new average", "new place"])
+        for i in np.argsort(before):
+            table.writerow([models[use[i]]["model"], f"{old[i]:.2f}", before[i],
+                            f"{old[i] + gain[i] / TESTS:.2f}", after[i]])
     print(json.dumps(out, indent=1))
 
 

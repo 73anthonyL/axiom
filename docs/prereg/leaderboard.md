@@ -114,6 +114,10 @@ ranked among the same models. Every cut answer is also drawn as right or wrong w
 
 **Prediction.** Median change 50 to 150 places. 10 to 30 of the first 100 leave. I had seen that 40 of the first 100 *by GSM8K alone* would leave.
 
+**Correction (2026-12-28, before any ranking was seen).** The first run matched no model at all: I had read the table's column `Flagged` backwards. In
+[the website's code](https://huggingface.co/spaces/open-llm-leaderboard-old/open_llm_leaderboard/blob/main/src/leaderboard/filter_models.py) `True` means *not*
+flagged, every row says `True`, and the website applied its own list of 113 models. `leaderboard/ranking.py` now leaves out that list. Nothing else changed.
+
 **Published only if test 1 of part 3 holds.** Even then these are estimates: they say how much the ranking depended on the colon, not which model was better.
 
 ## Results
