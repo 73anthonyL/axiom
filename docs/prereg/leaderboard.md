@@ -100,6 +100,19 @@ I have seen part of a second run with the original weights on another machine: s
 is not finished there, and the files are not in this repository. If that run is completed and misses the limit of 10 points, the estimates are withdrawn, even
 if the 4-bit copies stay within it.
 
+### Correction: Phi-3 answered with other weights (added 2026-12-29, before the new run)
+
+The leaderboard tested `Phi-3-mini-4k-instruct` on 25 April 2024. Microsoft replaced its weights on 1 July 2024, and the 4-bit copy followed on
+4 July. I ran the new copy (`5b3819ed`, file 8d75680621a0), so the 30 of 48 in the results below belong to another model than the one on the leaderboard. The
+weights of the other four models have not changed since their runs. I compared the files.
+
+Phi-3 now answers the same 48 cut and 24 uncut questions again with the copy from April (`a7080099`, file eea61bcc5533). **That run replaces the old row of
+test 1, whatever comes out.** The expected share does not change, because the fit never used these answers: 32.7 of 48. The other four models have 28 of 192
+right. So Phi-3 needs at least 18 of 48 for test 1 to hold. With fewer, the estimates are withdrawn. The old answers stay in the repository, marked as
+what they are.
+
+The run with the original weights on a second machine may have the same mistake for Phi-3. Until that is known, its 26.7% should not be used.
+
 ## Part 4: did it change the ranking? (added 2026-12-27, before it was computed)
 
 The leaderboard ranked models by the average of six tests, and GSM8K was one of them. The final table is still public
