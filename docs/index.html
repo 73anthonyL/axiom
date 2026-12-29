@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The leaderboard stopped reading at the first colon</title>
+<meta name="description" content="How many maths answers of 6,447 language models a known bug cut off on Hugging Face's first Open LLM Leaderboard. Look up a model.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><circle cx='8' cy='4' r='2.6' fill='%23257de0'/><circle cx='8' cy='12' r='2.6' fill='%23257de0'/></svg>">
+<style>
+:root { color-scheme: light dark; --back: #fff; --ink: #191919; --quiet: #5f5f5f; --grid: #e2e2e2; --low: #b9b9b9; --high: #257de0; --link: #1a63b8; --tape: #f3f6fa; }
+@media (prefers-color-scheme: dark) {
+  :root { --back: #0d1117; --ink: #efefef; --quiet: #a3a7ad; --grid: #30363d; --low: #5c6169; --high: #338ced; --link: #6db1f7; --tape: #161c25; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--back); color: var(--ink); font: 1.0625rem/1.6 "Avenir Next", Avenir, "Nunito Sans", "Segoe UI", system-ui, sans-serif; }
+main { max-width: 47rem; margin: 0 auto; padding: clamp(2rem, 7vw, 5rem) 1.25rem 5rem; }
+h1 { font-size: clamp(2.1rem, 7.4vw, 3.9rem); line-height: 1.06; letter-spacing: -.025em; font-weight: 700; margin: 0 0 1.5rem; text-wrap: balance; }
+h2 { font-size: 1.5rem; line-height: 1.25; letter-spacing: -.01em; margin: 4rem 0 .75rem; }
+p { margin: 0 0 1rem; max-width: 40rem; }
+a { color: var(--link); text-underline-offset: .15em; }
+:focus-visible { outline: 3px solid var(--high); outline-offset: 2px; }
+.quiet { color: var(--quiet); font-size: .9375rem; }
+
+.exam { margin: 2rem 0 1rem; padding: 1.25rem 0 1.25rem 1.25rem; border-left: 4px solid var(--high); }
+.exam p { margin-bottom: .75rem; }
+.answer { font: 1.0625rem/1.65 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; background: var(--tape); padding: .9rem 1rem; margin: 0 0 .9rem; min-height: 3.5rem; }
+.stop { background: var(--high); color: #fff; padding: .1em .3em; }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
+.do { background: var(--ink); color: var(--back); padding: .5rem 1rem; border-radius: 6px; font-weight: 600; }
+.do:hover { background: var(--link); }
+
+label { display: block; font-weight: 600; margin-bottom: .35rem; }
+input { font: inherit; width: 100%; max-width: 28rem; padding: .55rem .75rem; color: var(--ink); background: var(--back); border: 1.5px solid var(--quiet); border-radius: 6px; }
+#chosen { margin: 1.25rem 0 .5rem; min-height: 3.2em; }
+#chosen strong { overflow-wrap: anywhere; }
+figure { margin: 1rem 0 2rem; position: relative; }
+figcaption { font-size: .9375rem; color: var(--quiet); }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+svg text { fill: var(--quiet); font-size: 13px; }
+svg .mine { fill: var(--ink); font-weight: 600; }
+.bar:hover, .bar:focus { opacity: .75; outline: none; }
+#tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--back); font-size: .875rem; line-height: 1.35; padding: .35rem .6rem; border-radius: 4px; transform: translate(-50%, -110%); white-space: nowrap; }
+
+.wide { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: .45rem 0 .45rem .9rem; border-bottom: 1px solid var(--grid); vertical-align: baseline; }
+th { font-weight: 600; vertical-align: bottom; }
+th:first-child, td:first-child { text-align: left; padding-left: 0; overflow-wrap: anywhere; min-width: 9rem; }
+th button { font-weight: 600; text-align: inherit; }
+.wide :focus-visible { outline-offset: -2px; }
+th button:hover, td button:hover { text-decoration: underline; }
+th[aria-sort] button::after { content: " ↓"; }
+th[aria-sort=ascending] button::after { content: " ↑"; }
+td button { text-align: left; color: var(--link); }
+tr.on td { background: var(--tape); }
+#more { margin-top: 1rem; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+<h1>The leaderboard stopped reading at the first colon:</h1>
+<p>From late 2023 to June 2024, Hugging Face's Open LLM Leaderboard gave every model 1,319 school maths questions.
+Its test ended an answer at the first “:”. This is one of those answers.</p>
+
+<section class="exam" aria-label="One answer that was cut off">
+  <p>At 8:00, 5000 people lined up at a polling station to cast their vote on election day. By midday 2/5 of the people had
+  voted and by 16:00 2/3 of the remaining people had voted. What's the number of those who had not voted by 16:00?</p>
+  <div class="answer" id="answer">At 8<span class="stop" id="stop">:</span><span id="rest"></span></div>
+  <p id="verdict" aria-live="polite">The leaderboard saw “At 8”, found no final answer and gave no point.</p>
+  <button class="do" id="finish">Let it finish</button>
+</section>
+<p class="quiet">The answer is by h2o-danube2-1.8b-chat. The part after the colon comes from a compressed copy of the model on my
+laptop, which got the same prompt and its own first words.</p>
+
+<h2>Look up a model</h2>
+<p>Hugging Face knew about the bug and said that rerunning more than 6,000 models was too expensive. I found no count of the
+damage, so I made one without running any model. The saved answers still contain the colon.</p>
+<label for="find">Model or author</label>
+<input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="zephyr">
+<p id="chosen" aria-live="polite"></p>
+
+<figure>
+  <div id="chart"></div>
+  <div id="tip" hidden></div>
+  <figcaption>Each column counts models by the share of the 1,319 answers that were cut off. A cut answer is a lost chance,
+  not always a lost point.</figcaption>
+</figure>
+
+<p id="count" class="quiet" aria-live="polite"></p>
+<div class="wide"><table>
+  <thead><tr id="head"></tr></thead>
+  <tbody id="body"></tbody>
+</table></div>
+<button class="do" id="more">Show 25 more</button>
+
+<h2>What were the cut answers worth?</h2>
+<p>A model that was cut off might have been wrong anyway. So I estimated the chance of every cut answer from how good the model is on its other
+answers and how hard the question is. By that estimate the typical model lost 2.15 points, and one in five lost 5 points or more.</p>
+<p>The leaderboard averaged six tests, so its order changed less. The typical model moves 28 places among 6,389, and 20 of the first 100
+drop out.</p>
+
+<h2>How far to trust the estimate</h2>
+<p>I had five small models finish 240 of their cut answers. 24.2% were right, and the estimate expected 28.8%. That is within the limit of 10 points that
+I had set beforehand, but the estimates are probably a little too high. For a large model there is one check: Llama 3 70B
+Instruct scored 85.4%, the estimate is 90.6%, and a rerun by Abacus AI without the colon gave 90.9%.</p>
+<p>Two of my five predictions were wrong. I expected fewer models to lose 5 points, and larger changes of place. The
+<a href="https://github.com/73anthonyL/axiom/blob/main/docs/prereg/leaderboard.md">rules, predictions and results</a> and the
+<a href="https://github.com/73anthonyL/axiom/tree/main/leaderboard">code</a> are on GitHub.</p>
+<p class="quiet">93 of the models in the table were used to build the script. You can look them up, but the chart and the totals leave them out.
+“Right, but refused” counts answers with the right number in a form that the leaderboard did not accept, such as “####5”.</p>
+</main>
+<script src="models.js"></script>
+<script>
+const N = 1319, $ = id => document.getElementById(id), num = x => x.toLocaleString("en-US");
+const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// The answer that goes on
+const REST = "00, 5000 people lined up.\n5000 * 2/5 = 2000 people voted by midday.\nSo, 5000 - 2000 = 3000 people remained.\n" +
+  "2/3 of the remaining people voted, so 2/3 * 3000 = 2000 people voted.\nTherefore, 3000 - 2000 = 1000 people did not vote by 16:00.\n#### 1000";
+$("finish").onclick = () => {
+  $("finish").hidden = true;
+  $("verdict").textContent = "";
+  let shown = still ? REST.length : 0;
+  (function step() {
+    shown = Math.min(REST.length, shown + 3);
+    $("rest").textContent = REST.slice(0, shown);
+    if (shown < REST.length) return setTimeout(step, 24);
+    $("verdict").textContent = "1000 is the right answer.";
+  })();
+};
+
+// The table. Places and estimates are in models.js only if their test held.
+const full = MODELS[0].length > 5;
+const all = MODELS.map(([name, main, right, cut, refused, guess, place, next]) =>
+  ({name, main, score: 100 * right / N, cut: 100 * cut / N, answers: cut, refused, guess, place, next}));
+const main = all.filter(m => m.main);
+const columns = [["name", "Model"], ["score", "Score"], ["cut", "Cut off"], ["refused", "Right, but refused"],
+  ...(full ? [["guess", "Estimated score"], ["place", "Place"], ["next", "Estimated place"]] : [])];
+const show = {name: m => m.name, score: m => m.score.toFixed(1), cut: m => m.cut.toFixed(1) + "%", refused: m => num(m.refused),
+  guess: m => m.guess.toFixed(1), place: m => m.place ? num(m.place) : "–", next: m => m.next ? num(m.next) : "–"};
+const ascending = {name: 1, place: 1, next: 1};
+let by = "score", up = false, most = 25, chosen = all.find(m => m.name === "HuggingFaceH4/zephyr-7b-beta") || all[0];
+
+function sorted() {
+  const words = $("find").value.toLowerCase().split(/\s+/).filter(Boolean);
+  const hits = all.filter(m => words.every(w => m.name.toLowerCase().includes(w)));
+  const empty = m => (by === "place" || by === "next") && !m[by];
+  return hits.sort((a, b) => empty(a) - empty(b) ||
+    (up ? 1 : -1) * (by === "name" ? a.name.localeCompare(b.name) : a[by] - b[by]) || a.name.localeCompare(b.name));
+}
+
+function table() {
+  $("head").replaceChildren(...columns.map(([key, words]) => {
+    const th = document.createElement("th"), b = document.createElement("button");
+    th.scope = "col";
+    if (key === by) th.setAttribute("aria-sort", up ? "ascending" : "descending");
+    b.textContent = words;
+    b.onclick = () => {
+      up = key === by ? !up : !!ascending[key]; by = key; most = 25; table();
+      $("head").children[columns.findIndex(c => c[0] === key)].firstChild.focus();
+    };
+    th.append(b);
+    return th;
+  }));
+  const hits = sorted();
+  $("body").replaceChildren(...hits.slice(0, most).map(m => {
+    const tr = document.createElement("tr");
+    if (m === chosen) tr.className = "on";
+    for (const [key] of columns) {
+      const td = tr.insertCell();
+      if (key !== "name") { td.textContent = show[key](m); continue; }
+      const b = document.createElement("button");
+      b.textContent = m.name;
+      b.onclick = () => { choose(m); $("chosen").scrollIntoView({block: "center", behavior: still ? "auto" : "smooth"}); };
+      td.append(b);
+    }
+    return tr;
+  }));
+  $("count").textContent = !hits.length ? "No model has that name. Try the author, or a shorter part of the name." :
+    `${num(hits.length)} ${hits.length === 1 ? "model" : "models"}. Choose one to see it in the chart.`;
+  $("more").hidden = hits.length <= most;
+  return hits;
+}
+
+function choose(m) {
+  chosen = m;
+  const above = main.filter(x => x.cut > m.cut).length;
+  const name = document.createElement("strong");
+  name.textContent = m.name;
+  $("chosen").replaceChildren(name, ` scored ${m.score.toFixed(1)}%. The colon cut off ${num(m.answers)} of its 1,319 answers ` +
+    `(${m.cut.toFixed(1)}%), and ${num(above)} of the ${num(main.length)} counted models lost a larger share.` +
+    (full ? ` Without the colon I estimate a score of ${m.guess.toFixed(1)}%.` +
+      (m.place ? ` On the whole leaderboard that moves it from place ${num(m.place)} to ${num(m.next)}.` : "") +
+      (m.cut > 50 ? ` This is a rough guess, because only ${N - m.answers === 1 ? "one answer was" : `${num(N - m.answers)} answers were`} not cut off.` : "") : ""));
+  chart();
+  for (const tr of $("body").rows) tr.classList.toggle("on", tr.cells[0].textContent === m.name);
+}
+
+// The chart: 25 columns of 2 points, the last one is "50% or more"
+const STEP = 2, LAST = 25, H = 270, LEFT = 44, TOP = 44, FLOOR = 236;
+const column = m => Math.min(LAST, Math.floor(m.cut / STEP));
+const bins = Array(LAST + 1).fill(0);
+main.forEach(m => bins[column(m)]++);
+const high = Math.max(...bins), tall = n => (FLOOR - TOP) * n / high;
+function chart() {
+  const W = $("chart").clientWidth, slot = (W - LEFT) / (LAST + 1), gap = slot > 16 ? 2 : 1, r = Math.min(3, slot / 4);
+  const at = LEFT + (Math.min(chosen.cut, 50) / STEP + (chosen.cut >= 50 ? .5 : 0)) * slot, side = at > W / 2 ? "end" : "start";
+  const short = chosen.name.split("/").pop(), fits = Math.floor(Math.max(at, W - at) / 7.5) - 8;
+  const label = short.length > fits ? short.slice(0, fits - 1) + "…" : short;
+  const lines = [400, 800, 1200].filter(n => n <= high).map(n => `<path d="M${LEFT} ${FLOOR - tall(n)}H${W}" stroke="var(--grid)"/>
+    <text x="${LEFT - 8}" y="${FLOOR - tall(n) + 4}" text-anchor="end">${num(n)}</text>`).join("");
+  const bars = bins.map((n, i) => {
+    const words = `${i === LAST ? "50% or more" : `${i * STEP}% to ${i * STEP + STEP}%`} cut off: ${num(n)} models`;
+    return `<g class="bar" tabindex="0" role="img" aria-label="${words}" data-i="${i}">
+      <rect x="${LEFT + i * slot}" y="${TOP}" width="${slot}" height="${FLOOR - TOP}" fill="transparent"/>
+      <path fill="var(--${i * STEP >= 10 ? "high" : "low"})" d="M${LEFT + i * slot + gap / 2} ${FLOOR}v${-Math.max(0, tall(n) - r)}q0 ${-r} ${r} ${-r}h${slot - gap - 2 * r}q${r} 0 ${r} ${r}v${Math.max(0, tall(n) - r)}z"/></g>`;
+  }).join("");
+  const ticks = [0, 10, 20, 30, 40].map(p => `<text x="${LEFT + p / STEP * slot}" y="${FLOOR + 20}" text-anchor="middle">${p}%</text>`).join("");
+  $("chart").innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Models by the share of answers cut off">${lines}${bars}
+    <path d="M${LEFT} ${FLOOR}H${W}" stroke="var(--quiet)"/>${ticks}
+    <text x="${W}" y="${FLOOR + 20}" text-anchor="end">50%+</text>
+    <path d="M${at} ${FLOOR}V${TOP - 14}" stroke="var(--ink)" stroke-width="2"/>
+    <text class="mine" x="${at + (side === "end" ? -8 : 8)}" y="${TOP - 18}" text-anchor="${side}"></text></svg>`;
+  $("chart").querySelector(".mine").textContent = `${label}, ${chosen.cut.toFixed(1)}%`;
+  for (const g of $("chart").querySelectorAll(".bar")) {
+    const i = +g.dataset.i;
+    g.onpointerenter = g.onfocus = () => {
+      $("tip").textContent = g.getAttribute("aria-label");
+      $("tip").hidden = false;
+      const half = $("tip").offsetWidth / 2, x = LEFT + (i + .5) * slot;
+      $("tip").style.left = Math.max(half, Math.min(W - half, x)) + "px";
+      $("tip").style.top = FLOOR - tall(bins[i]) + "px";
+    };
+    g.onpointerleave = g.onblur = () => { $("tip").hidden = true; };
+  }
+}
+
+$("find").oninput = () => { most = 25; const hits = table(), typed = $("find").value.trim().toLowerCase();
+  const exact = hits.find(m => [m.name, m.name.split("/")[1]].some(n => n && n.toLowerCase() === typed));
+  if (typed && hits.length) choose(exact || hits[0]);
+};
+$("more").onclick = () => { most += 25; table(); };
+addEventListener("resize", chart);
+table();
+choose(chosen);
+</script>
+</body>
+</html>

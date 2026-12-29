@@ -1,0 +1,446 @@
+{
+ "model": "stabilityai__stablelm-2-zephyr-1_6b",
+ "source": "mlx/stablelm-2-zephyr-1_6b-4bit",
+ "official score": 466,
+ "cut": 234,
+ "finished": 48,
+ "now right": 17,
+ "control": 24,
+ "control same verdict": 19,
+ "control right before": 9,
+ "control right now": 10,
+ "answers": [
+  {
+   "question": 70,
+   "kept": " First, find the rate of making chocolate ice cream",
+   "text": " First, find the rate of making chocolate ice cream: 100 quarts / 2 hours = <<100/2=50>>50 quarts per hour.\nNext, find the rate of making vanilla ice cream: 50 quarts / 4 hours = <<50/4=12.5>>12.5 quarts per hour.\nIn 48 hours, the factory would make 50 quarts/hour * 48 hours = <<50*48=2400>>2400 quarts of chocolate ice cream.\nAnd in 48 hours, the factory would make 12.5 quarts/hour * 48 hours = <<12.5*48=600>>600 quarts of vanilla ice cream.\nIn total, the factory would make 2400 + 600 = <<2400+600=3000>>3000 quarts in 48 hours.\n#### 3000",
+   "right": true
+  },
+  {
+   "question": 103,
+   "kept": " First, find the total number of units in the building by multiplying the number of floors by the number of units per floor",
+   "text": " First, find the total number of units in the building by multiplying the number of floors by the number of units per floor: 15 floors * 8 units/floor = <<15*8=120>>120 units\nNext, find the number of occupied units by multiplying the number of occupied floors by the number of occupied units per floor: 15 floors * 3/4 = <<15*3/4=11.25>>11.25 occupied floors\nNow subtract the number of occupied floors from the total number of floors to find the number of unoccupied floors: 15 floors - 11.25 occupied floors = <<15-11.25=3.75>>3.75 unoccupied floors\nMultiply the number of unoccupied floors by the number of unoccupied units per floor to find the total number of unoccupied units: 3.75 unoccupied floors * 8 units/floor = <<3.75*8=29>>29 unoccupied units\n#### 29",
+   "right": false
+  },
+  {
+   "question": 133,
+   "kept": " First find the total number of hours Jim is at school in a school day",
+   "text": " First find the total number of hours Jim is at school in a school day: 8 hours\nNext, find the number of pieces of gum Jim chews on his way home: 1 piece * 8 hours = 8 pieces\nThen find the number of pieces of gum Jim chews after dinner: 1 piece\nNext, find the total number of pieces of gum Jim has consumed: 8 pieces (on his way home) + 1 piece (after dinner) = 9 pieces\nNext, find the number of pieces of gum Jim has remaining: 20 pieces (from the pack) - 9 pieces consumed = 11 pieces\nThen find the number of pieces of gum Jim gives to his sister: 11 pieces\nFinally, add the number of pieces of gum Jim has remaining and the number he gives to his sister: 11 pieces + 1 stick (Jim has remaining gum) = 12 pieces\n#### 12",
+   "right": false
+  },
+  {
+   "question": 136,
+   "kept": " Charlie spends 1 pound of beeswax * 10 candles = <<1*10=10>>10 candles worth of supplies.\nThe cost of one pound of beeswax is $10, so Charlie spends 1 * $10 = $<<1*10=10>>10 on supplies for 10 candles.\nCharlie sells each candle for $2, so he earns 20 candles * $2 = $<<20*2=40>>40 in revenue.\nHis net profit is revenue minus the cost of supplies",
+   "text": " Charlie spends 1 pound of beeswax * 10 candles = <<1*10=10>>10 candles worth of supplies.\nThe cost of one pound of beeswax is $10, so Charlie spends 1 * $10 = $<<1*10=10>>10 on supplies for 10 candles.\nCharlie sells each candle for $2, so he earns 20 candles * $2 = $<<20*2=40>>40 in revenue.\nHis net profit is revenue minus the cost of supplies: $40 - $10 = $<<40-10=30>>30.\n#### 30",
+   "right": false
+  },
+  {
+   "question": 225,
+   "kept": " First, find the total daily consumption with the new device",
+   "text": " First, find the total daily consumption with the new device: 12 kilowatts + 2 kilowatts = <<12+2=14>>14 kilowatt-hours per day.\nNext, calculate Ada's weekly consumption: 14 kilowatt-hours per day * 7 days = <<14*7=98>>98 kilowatt-hours per week.\nThen, calculate the weekly difference in consumption: 98 kilowatt-hours - 12 kilowatt-hours = <<98-12=86>>86 dollars.\n#### 86",
+   "right": false
+  },
+  {
+   "question": 241,
+   "kept": " Bennet sells 20 eggplants for $3 each, so he earns 20 * $3 = $<<20*3=60>>60 from eggplants.\nHe has 25 ears of corn, and he wants to make a total of $135, so he needs to earn $135 - $60 = $<<135-60=75>>75 from corn.\nTo find out how much he should sell each ear of corn for, we divide the total amount he wants to earn from corn by the number of ears of corn",
+   "text": " Bennet sells 20 eggplants for $3 each, so he earns 20 * $3 = $<<20*3=60>>60 from eggplants.\nHe has 25 ears of corn, and he wants to make a total of $135, so he needs to earn $135 - $60 = $<<135-60=75>>75 from corn.\nTo find out how much he should sell each ear of corn for, we divide the total amount he wants to earn from corn by the number of ears of corn: $75 / 25 = $<<75/25=3>>3.\n#### 3",
+   "right": true
+  },
+  {
+   "question": 330,
+   "kept": " First find the amount Jessica sets aside each month",
+   "text": " First find the amount Jessica sets aside each month: 25% * $2,000.00 = $<<25*.00*2000=500>>500\nNext, divide the amount she sets aside by the cost of each pair of shoes to find how many pairs she can buy: $500 / $1,000.00 = <<500/1000=0.5>>0.5 pairs\nSince each pair of shoes costs $1,000.00, Jessica can buy 0.5 * 12 = <<0.5*12=6>>6 pairs of shoes in a year.\n#### 6",
+   "right": true
+  },
+  {
+   "question": 353,
+   "kept": " First, find the total number of fireworks in the 15 boxes",
+   "text": " First, find the total number of fireworks in the 15 boxes: 15 boxes * 20 fireworks/box = <<15*20=300>>300 fireworks\nNext, calculate 40% of the total fireworks: 300 fireworks * 0.40 = <<300*0.40=120>>120 fireworks\nNow, add the 3 boxes of 5 fireworks each: 3 boxes * 5 fireworks/box = <<3*5=15>>15 fireworks\nFinally, add the 120 fireworks and the 15 fireworks from the backyard: 120 + 15 = <<120+15=135>>135 fireworks\nHannah will see 135 fireworks in total.\n#### 135",
+   "right": true
+  },
+  {
+   "question": 406,
+   "kept": " First find the cost of 3 bottles of soda",
+   "text": " First find the cost of 3 bottles of soda: 7 bottles x $21.00 = $147.00\nThen find the cost of 2 bottles of water: 4 bottles x $8.00 = $32.00\nNext, add the cost of the soda and water to find the total cost: $147.00 + $32.00 = $179.00\nTherefore, the total cost of 3 bottles of soda and 2 bottles of water is $179.00.\n#### 179",
+   "right": false
+  },
+  {
+   "question": 416,
+   "kept": " First, find the cost of the mirrors",
+   "text": " First, find the cost of the mirrors: 6 mirrors * $12.50/mirror = $<<6*12.5=75>>75\nNext, find the cost of the shelves: 2 shelves * $12.50/shelf = $<<2*12.5=25>>25\nThen find the cost of the chandeliers: 2 chandeliers * $30.00/chandelier = $<<2*30=60>>60\nNext, find the total cost of the chandeliers: 2 chandeliers * $60.00/chandelier = $<<2*60=120>>120\nThen find the total cost of the pictures: 20 pictures * $10.00/picture = $<<20*10=200>>200\nNow add up all the costs: $129.00 (base cost) + $75.00 (mirrors) + $25.00 (shelves) + $60.00 (chandeliers) + $200.00 (pictures)",
+   "right": false
+  },
+  {
+   "question": 442,
+   "kept": " Let's assume the number of silver coins is x.\nSince there are 30 more gold coins than silver coins, the number of gold coins is x+30.\nThe total number of coins is 110, so we can write the equation",
+   "text": " Let's assume the number of silver coins is x.\nSince there are 30 more gold coins than silver coins, the number of gold coins is x+30.\nThe total number of coins is 110, so we can write the equation: x + (x+30) = 110.\nCombining the terms, we get 2x + 30 = 110.\nSubtracting 30 from both sides, we get 2x = 80.\nDividing both sides by 2, we get x = 40.\nSo, Gretchen has 40 silver coins and 40 + 30 = <<40+30=70>>70 gold coins.\n#### 70",
+   "right": true
+  },
+  {
+   "question": 489,
+   "kept": " Let x be the number of cards PJ has. Smendrick has 3 times the amount of cards that PJ has, so Smendrick has 3x cards.\nBecca has 12 more than Smendrick, so Becca has 3x + 12 cards.\nThe total number of cards is 341, so we can write",
+   "text": " Let x be the number of cards PJ has. Smendrick has 3 times the amount of cards that PJ has, so Smendrick has 3x cards.\nBecca has 12 more than Smendrick, so Becca has 3x + 12 cards.\nThe total number of cards is 341, so we can write: 3x + 12 + x = 341.\nCombining like terms, we get 4x + 12 = 341.\nSubtracting 12 from both sides, we get 4x = 339.\nDividing both sides by 4, we get x = 84.5.\nSince we can't have a fraction of a card, we round down to the nearest whole number, so PJ has 84 cards.\nNow we can find Becca's number of cards: 3x + 12 = 3 * 84 + 12 = 252 + 12 = 264.\nBecca has 264 cards.\n#### 264",
+   "right": false
+  },
+  {
+   "question": 508,
+   "kept": " If there were 50 ants, and Dax found half as many bugs as ants, then there were 50/2 = <<50/2=25>>25 bugs.\nThe total number of insects in the garden is the sum of the number of ants and bugs",
+   "text": " If there were 50 ants, and Dax found half as many bugs as ants, then there were 50/2 = <<50/2=25>>25 bugs.\nThe total number of insects in the garden is the sum of the number of ants and bugs: 50 ants + 25 bugs = <<50+25=75>>75 insects.\n#### 75",
+   "right": true
+  },
+  {
+   "question": 512,
+   "kept": " By 16",
+   "text": " By 16:00, 2/3 of the remaining people had voted, which means 1/3 remained.\nSo, 5000 x 1/3 = <<5000*1/3=1667>>1667 people had not voted yet.\n#### 1667",
+   "right": false
+  },
+  {
+   "question": 538,
+   "kept": " First, we need to find out how long it took John to drive to his friend's house. The distance is 200 miles and he drives at a speed of 70 mph, so it took him 200/70 = 2.86 hours.\nNext, we need to find out how long he spent driving on the detour. The detour added 10 miles to his trip, so it took him 10/70 = 0.143 hours.\nNow, we need to find out how long it took him to drive back home. The distance is 240 miles and he goes 80 mph, so it took him 240/80 = 3 hours.\nFinally, we add the time spent driving to his friend's house, the time spent on the detour, and the time spent driving back home to find the total time for the trip",
+   "text": " First, we need to find out how long it took John to drive to his friend's house. The distance is 200 miles and he drives at a speed of 70 mph, so it took him 200/70 = 2.86 hours.\nNext, we need to find out how long he spent driving on the detour. The detour added 10 miles to his trip, so it took him 10/70 = 0.143 hours.\nNow, we need to find out how long it took him to drive back home. The distance is 240 miles and he goes 80 mph, so it took him 240/80 = 3 hours.\nFinally, we add the time spent driving to his friend's house, the time spent on the detour, and the time spent driving back home to find the total time for the trip: 2.86 hours + 0.143 hours + 3 hours = 6 hours.\n#### 6",
+   "right": true
+  },
+  {
+   "question": 570,
+   "kept": " First, calculate the total earnings from selling the lemons",
+   "text": " First, calculate the total earnings from selling the lemons: 7 lemons/year * $1.5/lemon = $<<7*1.5=10.5>>10.5 per year\nNext, calculate the annual cost of watering and feeding the tree: $3/year\nNow subtract the annual earnings from the annual cost: $3 - $10.5 = -$7.5\nSince Carlos is losing money, we need to find how many years it will take for the loss to be offset by the earnings. To do this, divide the annual loss by the annual earnings: -$7.5 / $10.5 = 0.75\nSince Carlos cannot have a fraction of a year, we need to round down to the nearest whole number. Therefore, Carlos will need 0 years to start earning money on the lemon tree.\n#### 0",
+   "right": false
+  },
+  {
+   "question": 574,
+   "kept": " First find the total number of cookies Rachel had before her brother ate some",
+   "text": " First find the total number of cookies Rachel had before her brother ate some: 23 cookies + 42 cookies = <<23+42=65>>65 cookies\nThen subtract the number of cookies her brother ate from the total number of cookies to find the number \"left\": 65 cookies - 44 cookies = <<65-44=21>>21 cookies\n#### 21",
+   "right": true
+  },
+  {
+   "question": 619,
+   "kept": " First, find the total cost of the items Dora wants to buy",
+   "text": " First, find the total cost of the items Dora wants to buy: $6 (skipping rope) + $11 (board game) + $2 (playground ball) = $<<6+11+2=20>>20\nNext, find the total amount of money Dora has: $2 (from allowance) + $16 (from mother) = $<<2+16=18>>18\nFinally, subtract the total cost of the items from the total amount of money Dora has: $20 - $18 = $<<20-18=2>>2\nDora needs $2 more to buy the skipping rope, the game, and the ball.\n#### 2",
+   "right": false
+  },
+  {
+   "question": 651,
+   "kept": " Let x be Sam's current age. In 9 years, Sam's age will be x + 9. In 9 years, Ruby's age will be 3 times Sam's age, so Ruby's age in 9 years will be 3 * (x + 9).\nSince Ruby is 6 times older than Sam, we can write the equation",
+   "text": " Let x be Sam's current age. In 9 years, Sam's age will be x + 9. In 9 years, Ruby's age will be 3 times Sam's age, so Ruby's age in 9 years will be 3 * (x + 9).\nSince Ruby is 6 times older than Sam, we can write the equation: 6 * x = 3 * (x + 9).\nSimplifying the equation, we get: 6x = 3x + 27.\nSubtracting 3x from both sides, we get: 3x = 27.\nDividing both sides by 3, we get: x = 9.\nTherefore, Sam is currently 9 years old.\n#### 9",
+   "right": false
+  },
+  {
+   "question": 669,
+   "kept": " First find the discount amount by multiplying the original price by the discount percentage",
+   "text": " First find the discount amount by multiplying the original price by the discount percentage: $40 * 0.25 = $<<40*0.25=10>>10\nThen subtract the discount amount from the original price to find the sale price: $40 - $10 = $<<40-10=30>>30\nFinally, subtract the sale price from the amount Mike paid with to find how much money he has left: $50 - $30 = $<<50-30=20>>20\n#### 20",
+   "right": true
+  },
+  {
+   "question": 685,
+   "kept": " First, find the weight of 4 times what Grace weighs",
+   "text": " First, find the weight of 4 times what Grace weighs: 125 * 4 = 500 pounds.\nAlex weighs 2 pounds less than 500 pounds, so Alex weighs 500 - 2 = 498 pounds.\nTo find their combined weights, add Grace's weight and Alex's weight: 125 + 498 = 623 pounds.\n#### 623",
+   "right": true
+  },
+  {
+   "question": 698,
+   "kept": " First, find the cost of the printer by subtracting $400 from the computer cost",
+   "text": " First, find the cost of the printer by subtracting $400 from the computer cost: $1,100 - $400 = $<<1100-400=700>>700\nNext, find the cost of one monitor by dividing the printer cost by 2: $700 / 2 = $<<700/2=350>>350\n#### 350",
+   "right": false
+  },
+  {
+   "question": 732,
+   "kept": " Since Mia is younger than Emma, Emma must be 40 + 16 = <<40+16=56>>56 years old.\nThe sum of their ages is 40 + 56 = <<40+56=96>>96 years.\nTo find the average age, divide the sum by the number of people",
+   "text": " Since Mia is younger than Emma, Emma must be 40 + 16 = <<40+16=56>>56 years old.\nThe sum of their ages is 40 + 56 = <<40+56=96>>96 years.\nTo find the average age, divide the sum by the number of people: 96 / 2 = <<96/2=48>>48\n#### 48",
+   "right": true
+  },
+  {
+   "question": 736,
+   "kept": " Let's assume the age of the brother is B.\nThe age of the sister is 3B - 2 (since I am 2 years older than her).\nThe age of the mom is 3B - 2 - 3 = 3B - 5 (since she is one less than three times the brother's age).\nThe sum of our ages is B + (3B - 2) + (3B - 5) = 87.\nCombining the terms, we get 7B - 7 = 87.\nAdding 7 to both sides, we get 7B = 94.\nDividing both sides by 7, we get B = 13.\nNow we can find the age of the sister",
+   "text": " Let's assume the age of the brother is B.\nThe age of the sister is 3B - 2 (since I am 2 years older than her).\nThe age of the mom is 3B - 2 - 3 = 3B - 5 (since she is one less than three times the brother's age).\nThe sum of our ages is B + (3B - 2) + (3B - 5) = 87.\nCombining the terms, we get 7B - 7 = 87.\nAdding 7 to both sides, we get 7B = 94.\nDividing both sides by 7, we get B = 13.\nNow we can find the age of the sister: 3B - 2 = 3(13) - 2 = 39.\nFinally, we can find the age of the youngest person: 2 years (my age).\n#### 2",
+   "right": false
+  },
+  {
+   "question": 748,
+   "kept": " First, find the total number of miles James runs in a week by multiplying the number of miles he runs per day by the number of days he runs per week",
+   "text": " First, find the total number of miles James runs in a week by multiplying the number of miles he runs per day by the number of days he runs per week: 12 miles/day * 5 days/week = <<12*5=60>>60 miles.\nNext, divide the total number of miles by his running speed to find the number of hours he runs in a week: 60 miles / 10 miles/hour = <<60/10=6>>6 hours.\n#### 6",
+   "right": true
+  },
+  {
+   "question": 780,
+   "kept": " First, calculate the distance the bird flew in the southerly direction",
+   "text": " First, calculate the distance the bird flew in the southerly direction: 30 miles/hour * 10 hours = <<30*10=300>>300 miles.\nNext, calculate the distance the bird flew in the northerly direction: 18 miles/hour * 2 hours = <<18*2=36>>36 miles.\nThen, calculate the distance the bird flew in the southerly direction again: 300 miles - 36 miles = <<300-36=264>>264 miles.\nFinally, calculate the distance the bird flew in the northerly direction: 22 miles/hour * 5 hours = <<22*5=110>>110 miles.\nThe total distance between the bird's homes is 264 miles + 110 miles = <<264+110=374>>374 miles.\n#### 374",
+   "right": true
+  },
+  {
+   "question": 781,
+   "kept": " First find the amount of meat left after the T-Rex ate half",
+   "text": " First find the amount of meat left after the T-Rex ate half: 1 triceratops * 0.5 = <<1*0.5=0.5>>0.5\nThen find the amount of meat left after the pack of velociraptors scavenged half: 0.5 - 0.5 = <<0.5-0.5=0>>0\nFinally, add the amount of meat eaten by the Allosaurus to the remaining 0 to find the original weight of the triceratops: 0 + 270 kg = <<0+270=270>>270 kg\n#### 270",
+   "right": false
+  },
+  {
+   "question": 837,
+   "kept": " First find the total number of eggs Rozanne used",
+   "text": " First find the total number of eggs Rozanne used: 4 dozen eggs + 2 loose eggs = <<4+2=6>>6 eggs\nNow divide the total number of eggs by the number of eggs needed per glass: 6 eggs / 5 eggs/glass = <<6/5=1.2>>1.2 trays\nSince we cannot have a fraction of a tray, Rozanne can put out 1 tray.\n#### 1",
+   "right": false
+  },
+  {
+   "question": 852,
+   "kept": " Since there are twice as many chickens as cows, let's say there are x cows. That means there are 2x chickens.\nEach chicken has 2 legs, so the total number of chicken legs is 2x legs.\nEach cow has 4 legs, so the total number of cow legs is 4x legs.\nAdding the number of legs for both types of animals, we get 2x + 4x = 6x legs.\nSince there are 60 animals in total, we can set up the equation 6x = 60.\nSolving for x, we find x = 10.\nNow we can find the number of legs for each type of animal",
+   "text": " Since there are twice as many chickens as cows, let's say there are x cows. That means there are 2x chickens.\nEach chicken has 2 legs, so the total number of chicken legs is 2x legs.\nEach cow has 4 legs, so the total number of cow legs is 4x legs.\nAdding the number of legs for both types of animals, we get 2x + 4x = 6x legs.\nSince there are 60 animals in total, we can set up the equation 6x = 60.\nSolving for x, we find x = 10.\nNow we can find the number of legs for each type of animal: 2x = 2(10) = 20 legs for chickens, and 4x = 4(10) = 40 legs for cows.\nTherefore, the animals have a total of 20 legs + 40 legs = <<20+40=60>>60 legs.\n#### 60",
+   "right": false
+  },
+  {
+   "question": 858,
+   "kept": " First, find the total cost of the candy",
+   "text": " First, find the total cost of the candy: 10 dollars * 1.5 dollars = <<10*1.5=15>>15 dollars\nNext, find the total amount of change Billy received: 15 dollars - 40 gumballs * 0.05 dollars = <<15-40*0.05=6>>6 dollars\nBilly then spends half his change on gumballs, so he spends 6 dollars / 2 = <<6/2=3>>3 dollars\nThe total cost of the gumballs is 40 gumballs * 0.05 dollars = <<40*0.05=2>>2 dollars\nThe total cost of the candy is 15 dollars - 2 dollars = <<15-2=13>>13 dollars\nThe cost per pound of candy is 13 dollars / 10 pounds = <<13/10=1.3>>1.3 dollars per pound\n#### 1.3",
+   "right": false
+  },
+  {
+   "question": 887,
+   "kept": " Let's denote the total capacity of the power bank as C.\nAfter 5 hours, the power bank loses 9% of its capacity, so the remaining capacity is 100% - 9% = 91% of the original capacity.\nAfter 3 hours, the power bank loses 7% of its capacity, so the remaining capacity is 100% - 7% = 93% of the original capacity.\nNow, we know that the remaining capacity after 3 hours is 28% of the original capacity.\nSo, we can set up the equation",
+   "text": " Let's denote the total capacity of the power bank as C.\nAfter 5 hours, the power bank loses 9% of its capacity, so the remaining capacity is 100% - 9% = 91% of the original capacity.\nAfter 3 hours, the power bank loses 7% of its capacity, so the remaining capacity is 100% - 7% = 93% of the original capacity.\nNow, we know that the remaining capacity after 3 hours is 28% of the original capacity.\nSo, we can set up the equation: 0.28 = 0.91 * C\nSolving for C, we get C = 0.28 / 0.91 = 0.32\nSo, the original capacity of the power bank was 0.32 * 100% = 32 units.\n#### 32",
+   "right": false
+  },
+  {
+   "question": 912,
+   "kept": " First, find Billy's new hourly wage after the raise",
+   "text": " First, find Billy's new hourly wage after the raise: $10 + $0.50 = $10.50\nNext, find Sally's starting hourly wage: $10.50 (since it is $0.50 more than Billy's starting wage)\nNow, calculate Sally's new hourly wage after the raises: $10.50 + $1.00 = $11.50\nThen, calculate how much more money Billy will earn than Sally: $10.50 - $11.50 = -$1.00 (since it is less than zero)\n#### 1",
+   "right": false
+  },
+  {
+   "question": 922,
+   "kept": " Melanie's current age is 18 - 10 = <<18-10=8>>8 years old.\nTo find out how many years it will take for her age to be thrice her present age, we need to find the number of years it will take for her age to be 3 times her current age.\nLet x be the number of years it will take for her age to be thrice her present age.\nAfter x years, Melanie's age will be 18 + x.\nWe want to find the value of x when her age is 3 times her current age, so we set up the equation",
+   "text": " Melanie's current age is 18 - 10 = <<18-10=8>>8 years old.\nTo find out how many years it will take for her age to be thrice her present age, we need to find the number of years it will take for her age to be 3 times her current age.\nLet x be the number of years it will take for her age to be thrice her present age.\nAfter x years, Melanie's age will be 18 + x.\nWe want to find the value of x when her age is 3 times her current age, so we set up the equation: 18 + x = 3 * 8\nSimplifying the equation, we get: 18 + x = 24\nSubtracting 18 from both sides, we get: x = 24 - 18 = <<24-18=6>>6\n#### 6",
+   "right": false
+  },
+  {
+   "question": 936,
+   "kept": " First find the size of Zack's locker by dividing Timothy's locker by 2",
+   "text": " First find the size of Zack's locker by dividing Timothy's locker by 2: 24 cubic inches / 2 = <<24/2=12>>12 cubic inches\nNext, find the size of Peter's locker by dividing Zack's locker by 4: 12 cubic inches / 4 = <<12/4=3>>3 cubic inches\n#### 3",
+   "right": true
+  },
+  {
+   "question": 953,
+   "kept": " On Tuesday, Walt walked 6 times as many miles as he walked on Monday, so he walked 6 * 4 = <<6*4=24>>24 miles on Tuesday.\nTo find out how many miles he walked on Wednesday, we need to subtract the miles he walked on Monday and Tuesday from the total miles for Monday through Wednesday",
+   "text": " On Tuesday, Walt walked 6 times as many miles as he walked on Monday, so he walked 6 * 4 = <<6*4=24>>24 miles on Tuesday.\nTo find out how many miles he walked on Wednesday, we need to subtract the miles he walked on Monday and Tuesday from the total miles for Monday through Wednesday: 41 - 24 - 4 = <<41-24-4=13>>13 miles.\n#### 13",
+   "right": true
+  },
+  {
+   "question": 997,
+   "kept": " First, find the time it takes to mow the entire lawn in turtle mode",
+   "text": " First, find the time it takes to mow the entire lawn in turtle mode: 1 hour * 60 minutes/hour = <<1*60=60>>60 minutes\nNext, find the time it takes to mow the entire lawn in rabbit mode: 1 hour * 60 minutes/hour = <<1*60=60>>60 minutes\nNow subtract the time spent in turtle mode from the time spent in rabbit mode to find the time spent in rabbit mode: 60 minutes - 30 minutes = <<60-30=30>>30 minutes\nSince Chris mowed half the lawn in turtle mode and half in rabbit mode, we need to multiply the time spent in rabbit mode by 0.5 to find the time spent in rabbit mode for half the lawn: 30 minutes * 0.5 = <<30*0.5=15>>15 minutes\nNow add the time spent in turtle mode and the time spent in rabbit mode to find the total time: 60 minutes + 15 minutes = <<60+15=75>>75 minutes\n#### 75",
+   "right": false
+  },
+  {
+   "question": 1030,
+   "kept": " First find the total cost of the newspaper ads",
+   "text": " First find the total cost of the newspaper ads: 50 ads * $5/ad = $<<50*5=250>>250\nThen find the total cost of the television ads: 15 ads * $75/ad = $<<15*75=1125>>1,125\nAdd the costs of the newspaper and television ads together: $250 + $1,125 = $<<250+1125=1375>>1,375\n#### 1375",
+   "right": true
+  },
+  {
+   "question": 1050,
+   "kept": " The ratio of sugar to water is 7",
+   "text": " The ratio of sugar to water is 7:13, so the total number of parts in the ratio is 7+13 = <<7+13=20>>20\nIf Katy used 120 teaspoons of sugar, then the number of teaspoons of sugar she used is 20/20 * 120 = <<20/20*120=600>>600 teaspoons\n#### 600",
+   "right": false
+  },
+  {
+   "question": 1097,
+   "kept": " The restaurant has 5 times as many regular chairs as high chairs, so there are 5 * 8 = <<5*8=40>>40 regular chairs.\nThe total number of chairs needed is 42 adults + 15 babies = <<42+15=57>>57 chairs.\nTo find out how many more chairs she needs, subtract the number of chairs she already has from the total number of chairs needed",
+   "text": " The restaurant has 5 times as many regular chairs as high chairs, so there are 5 * 8 = <<5*8=40>>40 regular chairs.\nThe total number of chairs needed is 42 adults + 15 babies = <<42+15=57>>57 chairs.\nTo find out how many more chairs she needs, subtract the number of chairs she already has from the total number of chairs needed: 57 - 40 = <<57-40=17>>17 chairs.\n#### 17",
+   "right": false
+  },
+  {
+   "question": 1100,
+   "kept": " First, we need to find out how much John's salary will be after the 5% raise",
+   "text": " First, we need to find out how much John's salary will be after the 5% raise: $2000 * 1.05 = $<<2000*1.05=2050>>2050\nNext, we need to calculate how much he earned in a week: $2050 * 52 = $<<2050*52=103000>>103,000\nSince there are 52 weeks in a year, we can calculate his total earnings for the year: $103,000 * 52 = $<<103000*52=526000>>526,000\n#### 526000",
+   "right": false
+  },
+  {
+   "question": 1130,
+   "kept": " First, we need to find out how many pencils were used after two months. To do this, we calculate 30 students * 1/5 = <<30*1/5=6>>6 pencils were used.\nNext, we find out how many pencils were left after two months. We calculate 30 students * 1/3 = <<30*1/3=10>>10 pencils were left.\nFinally, we subtract the number of pencils used from the number of pencils left",
+   "text": " First, we need to find out how many pencils were used after two months. To do this, we calculate 30 students * 1/5 = <<30*1/5=6>>6 pencils were used.\nNext, we find out how many pencils were left after two months. We calculate 30 students * 1/3 = <<30*1/3=10>>10 pencils were left.\nFinally, we subtract the number of pencils used from the number of pencils left: 10 pencils - 6 pencils = <<10-6=4>>4 pencils were left.\n#### 4",
+   "right": false
+  },
+  {
+   "question": 1142,
+   "kept": " First, find the cost of one apple",
+   "text": " First, find the cost of one apple: $5.20 / 4 apples = $1.30 per apple.\nNext, find the cost of one orange: $3.30 / 3 oranges = $1.10 per orange.\nNow, calculate the cost of 5 apples: 5 apples * $1.30/apple = $6.50.\nAnd calculate the cost of 5 oranges: 5 oranges * $1.10/orange = $5.50.\nFinally, add the costs together: $6.50 + $5.50 = $<<6.50+5.50=12>>12.\n#### 12",
+   "right": true
+  },
+  {
+   "question": 1153,
+   "kept": " First, find the weight of the remaining wood by multiplying the original weight by 100% - 30%",
+   "text": " First, find the weight of the remaining wood by multiplying the original weight by 100% - 30%: 400 pounds * 100% - 3 \"30% eaten\" = 400 pounds * 70% = 2800 pounds\nNext, divide the weight of the remaining wood by the weight of each 10-foot section to find the number of sections: 2800 pounds / 400 pounds/section = <<2800/400=7>>7 sections\nNow multiply the number of sections by the height of the tree to find the total weight: 7 sections * 200 feet = 1400 pounds\n#### 1400",
+   "right": false
+  },
+  {
+   "question": 1212,
+   "kept": " In the morning, 50 people entered the restaurant.\nAt 10",
+   "text": " In the morning, 50 people entered the restaurant.\nAt 10:00, 40 more people entered, making a total of 50+40 = <<50+40=90>>90 people.\nTwice the number of people that entered at 10:0 \"lunched\" at the restaurant, so 2*90 = <<2*90=180>>180 people entered.\nBy evening, 3 times as many people as the morning entered, so 3*90 = <<3*90=270>>270 people entered.\nAdding up all the people who entered the restaurant, we have 90+180+270 = <<90+180+270=540>>540 people.\n#### 540",
+   "right": false
+  },
+  {
+   "question": 1240,
+   "kept": " First, find the number of series movies by dividing the total number of movies by 3",
+   "text": " First, find the number of series movies by dividing the total number of movies by 3: 600 movies / 3 = <<600/3=200>>200 series movies.\nNext, find the number of series movies that are $6 cheaper: 200 series movies - 200 * $6 = $1000 savings.\nNow, find the number of non-series movies: 600 total movies - 200 series movies = 400 non-series movies.\nNext, find the number of older movies that are $5 cheaper: 400 non-series movies * 40% = 160 older movies.\nNow, find the number of non-series movies that are $10 cheaper: 400 non-series movies - 160 older movies = 240 non-series movies.\nNext, find the number of normal movies: 600 total movies - 200 series movies - 400 non-series movies - 160 older movies = 120 normal movies.\nNow, calculate the cost of replacing all the movies: 120 normal movies * $10 = $12",
+   "right": false
+  },
+  {
+   "question": 1243,
+   "kept": " First, find Dora's age in 3 years by adding 3 to her current age",
+   "text": " First, find Dora's age in 3 years by adding 3 to her current age: 12 + 3 = <<12+3=15>>15 years old.\nNext, find James's age by multiplying his sister's age by 2: 15 * 2 = <<15*2=30>>30 years old.\nNow, add James's age to John's youngest son's age to find his age in 3 years: 30 + 3 = <<30+3=33>>33 years old.\n#### 33",
+   "right": false
+  },
+  {
+   "question": 1268,
+   "kept": " Nik has 200 crayons / 8 crayons per box = <<200/8=25>>25 boxes.\nEach box weighs 8 ounces, so the total weight of the boxes is 25 boxes * 8 ounces per box = <<25*8=200>>200 ounces.\nEach crayon weighs 1 ounce, so the total weight of the crayons is 200 crayons * 1 ounce per crayon = <<200*1=200>>200 ounces.\nTo convert ounces to pounds, divide the total weight in ounces by 16",
+   "text": " Nik has 200 crayons / 8 crayons per box = <<200/8=25>>25 boxes.\nEach box weighs 8 ounces, so the total weight of the boxes is 25 boxes * 8 ounces per box = <<25*8=200>>200 ounces.\nEach crayon weighs 1 ounce, so the total weight of the crayons is 200 crayons * 1 ounce per crayon = <<200*1=200>>200 ounces.\nTo convert ounces to pounds, divide the total weight in ounces by 16: 200 ounces / 16 = <<200/16=12.5>>12.5 pounds.\n#### 12.5",
+   "right": false
+  },
+  {
+   "question": 1285,
+   "kept": " First find the number of girls in the classroom",
+   "text": " First find the number of girls in the classroom: 30 boys * 3 = <<30*3=90>>90 girls\nNext find the number of nongendered children: 30 boys * 1/10 = <<30*1/10=3>>3 nongendered children\nThen add the number of boys, girls, and nongendered children to find the total number of children: 30 boys + 90 girls + 3 nongendered children = <<30+90+3=133>>133 children\n#### 133",
+   "right": false
+  },
+  {
+   "question": 3,
+   "kept": " Tim uses 3 blue shoeboxes, so there are 7 - 3 = <<7-3=4>>4 blue shoeboxes left.\nTim uses 1/3 * 9 red shoeboxes = <<1/3*9=3>>3 red shoeboxes.\nSo, there are 9 - 3 = <<9-3=6>>6 red shoeboxes left.\n#### 6",
+   "text": " Tim uses 3 blue shoeboxes, leaving 7 - 3 = <<7-3=4>>4 blue shoeboxes.\nTim uses 1/3 * 9 red shoeboxes = <<1/3*9=3>>3 red shoeboxes.\nTim now has 9 - 3 = <<9-3=6>>6 red shoeboxes left.\nTotal number of red and blue shoeboxes left is 6 red + 4 blue = <<6+4=10>>10 shoeboxes.\n#### 10",
+   "right": true
+  },
+  {
+   "question": 38,
+   "kept": " The percentage of candles that smell like wet dog and explode is 5% of 50000, which is 0.05 x 50000 = 2500.\nSo, 2500 candles will both smell like wet dog and explode.\n#### 2500",
+   "text": " First, we need to find out how many candles explode. 99% of 50000 is 50000 * 0.99 = 49500.\nNext, we need \"wet dog\" smelling candles. 5% of 50000 is 50000 * 0.05 = 2500.\nSo, out of the 50000 candles, 2500 will both smell like wet dog and explode.\n#### 2500",
+   "right": false
+  },
+  {
+   "question": 161,
+   "kept": " Anthony gave away 50/2 = <<50/2=25>>25 pencils to Brandon.\nAfter giving away 25 pencils, Anthony has 50-25 = <<50-25=25>>25 pencils left.\nThen he gave away 3/5 of the remaining pencils to Charlie, which is 3/5 * 25 = <<3/5*25=15>>15 pencils.\nAfter giving away 15 pencils, Anthony has 25-15 = <<25-15=10>>10 pencils left.\n#### 10",
+   "text": " Anthony gave 1/2 of his pencils to Brandon, which is 50 * 1/2 = <<50*1/2=25>>25 pencils\nAfter giving 25 pencils to Brandon, Anthony has 50-25 = <<50-25=25>>25 pencils remaining\nThen he gave 3/5 of the remaining pencils to Charlie, which is 25 * 3/5 = <<25*3/5=15>>15 pencils\nAfter giving 15 pencils to Charlie, Anthony has 25-15 = <<25-15=10>>10 pencils remaining\nAnthony kept 10 pencils.",
+   "right": false
+  },
+  {
+   "question": 162,
+   "kept": " Farmer Smith's farm is 2*200 + 100 = <<2*200+100=400>>400 acres.\nTogether, the two farms have 200+400 = <<200+400=600>>600 acres.\n#### 600",
+   "text": " Farmer Smith's farm is 2*200 + 100 = <<2*20 \"Twice that\" is 400, so 100 acres more than twice that is 400-100=<<400-100=300>>300 acres.\nTogether, the two farms have 200+300=<<200+300=500>>500 acres.\n#### 500",
+   "right": false
+  },
+  {
+   "question": 201,
+   "kept": " Kael brought 2 * 5 = <<2*5=10>>10 apples.\nKael also brought 8/2 = <<8/2=4>>4 oranges.\nTherefore, they have 10 apples + 4 oranges = <<10+4=14>>14 fruits in total.\n#### 14",
+   "text": " Morisette brought 5 apples * 2 = <<5*2=10>>10 apples.\nKael brought half the number of oranges as Morisette, so Kael brought 8 / 2 = <<8/2=4>>4 oranges.\nTherefore, Morisette and Kael have 5 apples + 8 oranges + 10 apples + 4 oranges = <<5+8+10+4=27>>27 fruits in total.\n#### 27",
+   "right": true
+  },
+  {
+   "question": 228,
+   "kept": " With an iron pickaxe, one dwarf can mine 12 pounds per day, so 40 dwarves with iron pickaxes can mine 12*40 = <<12*40=480>>480 pounds per day.\nWith a steel pickaxe, one dwarf can mine 50% more than with an iron pickaxe, so he can mine 12 + (12*0.5) = <<12+(12*0.5)=18>>18 pounds per day.\nSo, 40 dwarves with steel pickaxes can mine 18*40 = <<18*40=720>>720 pounds per day.\nIn a month with 30 days, they can mine 720*30 = <<720*30=21600>>21600 pounds of ore.\n#### 21600",
+   "text": " The dwarf can mine 12*2 = <<12*2=24>>24 pounds of ore with an iron pickaxe.\nThe steel pickaxe can mine 24*1.5 = <<24*1.5=36>>36 pounds of ore.\nThe steel pickaxe can mine 24*1.5 = <<24*1.5=36>>36 pounds of ore with 50% more than an iron pickaxe.\nSo, the steel pickaxe can mine 24*1.5 = <<24*1.5=36>>36 pounds of ore with 1.5 times more ore.\nThe steel pickaxe can mine 36*1.5 = <<36*1.5=54>>54 pounds of ore.\nThe 40 dwarves with steel pickaxes can mine 54*4 = <<54*4=216>>216 pounds of ore in a month with 30 days.\n#### 216",
+   "right": false
+  },
+  {
+   "question": 234,
+   "kept": " Dennis needs 6 dozen \u00d7 12 = <<6*12=72>>72 croissants.\nFor 72 croissants, he will need 72/12 = <<72/12=6>>6 pounds of butter.\nWith the promotion, he will get 6/2 = <<6/2=3>>3 pounds of butter for free.\nSo, he will need to pay for 6-3 = <<6-3=3>>3 pounds of butter.\n#### 3\n\n",
+   "text": " First, we need to find out how many dozens of croissants Dennis needs to make to use 6 pounds of butter.\n6 dozen croissants = 6 \u00d7 12 = <<6*12=72>>72 croissants.\nSince the butter is currently half off, Dennis will only need to pay for half of the 6 pounds of butter.\nSo, 6 pounds of butter at $4.00 per pound will cost 6 \u00d7 $4.00 = $<<6*4=24>>24.\n#### 24",
+   "right": false
+  },
+  {
+   "question": 271,
+   "kept": " The total cost of the books is $18 + $13 + $8 = $<<18+13+8=39>>39.\nTyler needs to save $39 - $14 = $<<39-14=25>>25 more.\nTyler earns $5 per hour, so he needs to work $25 / $5 = <<25/5=5>>5 hours.\n#### 5",
+   "text": " The total cost of the books is $18 + $13 + $8 = $<<18+13+8=39>>39.\nTyler needs to earn $39 to afford his books because 39 - 14 = <<39-14=25>>25.\nTyler earns $5 per hour because 25 / 5 = <<25/5=5>>5\n#### 5",
+   "right": true
+  },
+  {
+   "question": 357,
+   "kept": " Blake runs a total of 15 times * 100 yards = <<15*100=1500>>1500 yards.\nKelly runs a total of 40 yards * 34 = <<40*34=1360>>1360 yards.\nThe winner runs 1500 - 1360 = <<1500-1360=140>>140 yards farther than the loser.\n#### 140",
+   "text": " Kelly's total distance is 34 * 40 = <<34*40=1360>>1360 yards.\nBlake runs 15 * 100 = <<15*100=1500>>1500 yards.\nThe winner runs 1500 - 1360 = <<1500-1360=140>>140 yards farther than the loser.\n#### 140",
+   "right": false
+  },
+  {
+   "question": 477,
+   "kept": " Bernice drove 325 kilometers for 4 days, so she drove 325*4 = <<325*4=1300>>1300 kilometers.\nThe remaining distance she needs to drive is 1955 - 1300 = <<1955-1300=655>>655 kilometers.\n#### 655",
+   "text": " Bernice drove 325 kilometers for 4 days, so she drove 325*4 = <<325*4=1300>>1300 kilometers in total.\nThe remaining distance she needs to drive is 1955 - 1300 = <<1955-1300=655>>655 kilometers.\n#### 655",
+   "right": true
+  },
+  {
+   "question": 553,
+   "kept": " The total area of the bedrooms is 4 * (20 * 12) = <<4*(20*12)=960>>960 square feet.\nThe living room is 5 times bigger than one bedroom, so it measures 20 * 12 * 5 = <<20*12*5=600>>600 square feet.\nThe total area of the bedrooms and the living room is 960 + 600 = <<960+600=1560>>1560 square feet.\nThe rest of the house is 1000 square feet.\nSo, the total area of the house is 1560 + 1000 = <<1560+1000=2560>>2560 square feet.\n#### 2560",
+   "text": " The total area of the 4 bedrooms is 4 * 20 * 12 = <<4*20*12=960>>960 square feet.\nThe living room is 5 times bigger than one bedroom, so it measures 20 * 12 * 5 = <<20*12*5=600>>600 square feet.\nThe total area of the bedrooms and living room is 960 + 600 = <<960+600=1560>>1560 square feet.\nThe remaining area is 1000 - 1560 = <<1000-1560=460>>460 square feet.\n#### 460",
+   "right": false
+  },
+  {
+   "question": 596,
+   "kept": " The probability of winning on the first ticket is 20% because 1 / (1 + 0.2) = 0.1\nThe probability of winning on the second ticket is 3 times the probability of winning on the first ticket because 3 * 0.1 = 0.3\nThe probability of both tickets being winners is the product of the individual probabilities because (0.1 * 0.3) = 0.03\nTo express this as a percentage, we multiply by 100 because 0.03 * 100 = 3%\n#### 3%",
+   "text": " The probability of both tickets being winners is the product of the probabilities of each individual ticket being a winner. So, the probability of both winning is 0.20 * 3 = <<0.20*3=0.60>>60%.\n#### 60",
+   "right": false
+  },
+  {
+   "question": 610,
+   "kept": " Janet earns $10/hour x 40 hours/week = $<<10*40=400>>400 per week from wages.\nShe also earns $15/hour x 40 hours/week = $<<15*40=600>>600 per week from tips.\nHer total weekly earnings are $400 + $600 = $<<400+600=1000>>1000.\nTo save 20% of the cost of a $10000 car, she needs to save $1000 x 20% = $<<1000*20/100=200>>200.\nTo save $200 at a rate of $1000 per week, she will need to work $200/$1000 = 2/7 weeks.\n#### 2/7",
+   "text": " Janet earns $10/hour x 40 hours/week = $<<10*40=400>>400 per week from wages.\nShe earns $15/hour x 40 hours/week = $<<15*40=600>>600 per week from tips.\nHer total weekly earnings are $400 + $60s = $<<400+600=1000>>1000.\nTo save 20% of $10,000, she needs to save $10,000 x 0.20 = $<<10000*0.20=2000>>2000.\nTo save $2000 in 40 weeks, she needs to save $2000/40 = $<<2000/40=50>>50 per week.\n#### 50",
+   "right": false
+  },
+  {
+   "question": 650,
+   "kept": " The total weight of the book is 4 pounds.\nThe cost of the shipping is 4 * $0.35 = $<<4*0.35=1.4>>1.4 per pound.\nThe distance to the distribution center is 20 miles.\nThe cost of the shipping for the distance is 20 * $0.08 = $<<20*0.08=1.6>>1.6\nThe total cost of the shipping is $1.4 + $1.6 = $<<1.4+1.6=3>>3\nThe amount Amazon will refund is 75% of $32 = $<<75/100*32=24>>24\nMilly will lose $32 - $24 = $<<32-24=8>>8.\n#### 8",
+   "text": " The total weight of the book is 4 pounds * 20 miles = <<4*20=80>>80 miles.\nThe cost of the miles is 80 miles * $0.08 = $<<80*0.08=6.40>>6.40.\nThe cost of the pounds is 4 pounds * $32 = $<<4*32=128>>128.\nThe total cost of the book is $32 + $6.40 = $<<32+6.40=38.40>>38.40.\nAmazon will only refund 75% of the book's purchase price, so Milly will lose 25% of $32, which is $32 * 0.25 = $<<32*0.25=8>>8.\nTherefore, Milly will lose a total of $8 + $38.40 = $<<8+38.40=46.40>>46.40.\n#### 46.40",
+   "right": false
+  },
+  {
+   "question": 731,
+   "kept": " Kylar wants to buy 16 glasses, and every second glass costs 60% of the price.\nSo, the cost of the first 16 glasses is 16*(5*0.60) = $<<16*(5*0.60)=96>>96.\nThe cost of the remaining 8 glasses is 8*(5*0.40) = $<<8*(5*0.40)=160>>160.\nTherefore, Kylar needs to pay a total of 96+160=<<96+160=256>>256 dollars for the glasses.\n#### 256",
+   "text": " First, let's find the cost of the glasses that are 60% of the price.\nFor every second glass, the price is $5, so the price of the 60% glasses is 5*0.6=<<5*0.6=3>>3.\nNow, let's calculate the cost of the glasses that are 20% of the price.\nFor the remaining 15 glasses, the price is 5*0.2=<<5*0.2=1>>1.\nSo, the cost of the 15 glasses that are 20% of the price is 15*1=<<15*1=15>>15 dollars.\nNow, let's calculate the cost of the 16 glasses that are 60% of the price.\nThe cost of these glasses is 16*3=<<16*3=48>>48 dollars.\nFinally, let's add the cost of the glasses that are 60% of the price and the cost of the glasses that are 20% of the price to find the total cost.\nThe total cost is 48+15=<<48+15=63",
+   "right": false
+  },
+  {
+   "question": 760,
+   "kept": " Tommy caught 17-6 = <<17-6=11>>11 fish.\nSince Tommy caught 3 more fish than Darren, Darren caught 11-3 = <<11-3=8>>8 fish.\n#### 8",
+   "text": " Darren caught 6 less than Naomi, so Darren caught 17-6 = <<17-6=11>>11 fish.\nTommy caught 3 more fish than Darren, so Tommy caught 11+3 = <<11+3=14>>14 fish.\n#### 14",
+   "right": true
+  },
+  {
+   "question": 805,
+   "kept": " Solomon bought 20 marbles from Johanna, so he has 20 + (2/5 * 20) = 20 + 8 = <<20+8=28>>28 marbles in total.\nSince each marble weighs 2kgs, the total weight of the marbles Solomon has in the store is 28 * 2 = <<28*2=56>>56kgs.\n#### 56",
+   "text": " First, let's find the number of marbles Johanna gave Solomon: 20 marbles * 2/5 = <<20*2/5=8>>8 marbles.\nNow, let's add the 20 marbles bought from Johanna to the 8 marbles from Johanna to get a total of 20 + 8 = <<20+8=28>>28 marbles.\nSince each marble weighs 2kgs, the total weight of the 28 marbles is 28 * 2 = <<28*2=56>>56 kg.\n#### 56",
+   "right": false
+  },
+  {
+   "question": 820,
+   "kept": " Eight years ago, Duncan was 60-8=<<60-8=52>>52 years old.\nAdam's age eight years ago was 52/2=<<52/2=26>>26 years old.\nIn 8 years, Adam will be 26+8=<<26+8=34>>34 years old.\n#### 34",
+   "text": " Eight years ago, Duncan was 60-2*Adam's age eight years ago = 60-2*Adam's age = 40-2*Adam's age.\nFour years ago, Adam's age was 40-2*Adam's age-4 = 40-2*Adam's age-4 = 36-2*Adam's age.\nSo, 4 years ago, Adam's age was 36-2*Adam's age = 36-2*Adam's age = 36.\nTherefore, Adam's age now is 36+4 = 40.\nIn 8 years, Adam will be 40+8 = 48 years old.\n#### 48",
+   "right": false
+  },
+  {
+   "question": 836,
+   "kept": " The first DVD has been played 356 times, so it has 1000 - 356 = <<1000-356=644>>644 times left.\nThe second DVD has been played 135 times, so it has 1000 - 135 = <<1000-135=865>>865 times left.\nTogether, both DVDs have 644 + 865 = <<644+865=1519>>1519 total times left before they break.\n#### 1519",
+   "text": " The first DVD has been played 356 times, so there are 1000 - 356 = <<1000-356=644>>644 times left on the first DVD.\nThe second DVD has been played 135 times, so there are 1000 - 135 = <<1000-135=865>>865 times left on the second DVD.\nTogether, both DVDs have been played 356 + 135 = <<356+135=491>>491 times.\nTherefore, both DVDs can be played a total of 644 + 865 = <<644+865=1519>>1519 times before they break.\n#### 1519",
+   "right": false
+  },
+  {
+   "question": 1013,
+   "kept": " Judy teaches 5 dance classes on weekdays * 5 days = <<5*5=25>>25 classes on weekdays.\nShe teaches 8 classes on Saturday.\nIn total, she teaches 25 + 8 = <<25+8=33>>33 classes in a week.\nEach class has 15 students, so she teaches 33 classes * 15 students per class = <<33*15=495>>495 students in a week.\nJudy charges $15.00 per student, so she makes 495 students * $15.00 per student = $<<495*15=7425>>7425 in 1 week.\n#### 7425",
+   "text": " Judy teaches 5 dance classes per day on weekdays, so she teaches 5 * 5 = <<5*5=25>>25 classes on weekdays.\nShe also teaches 8 classes on Saturday.\nIn total, she teaches 25 + 8 = <<25+8=33>>33 classes in a week.\nIf each class has 15 students, then she teaches 33 classes * 15 students per class = <<33*15=495>>495 students in a week.\nIf she charges $15.0 \"per student\", then she makes 495 students * $15.00 per student = $<<495*15=7425>>7425 in 1 week.\n#### 7425",
+   "right": true
+  },
+  {
+   "question": 1140,
+   "kept": " Leila spent 3 cucumbers * $2/cucumber = $<<3*2=6>>6 on cucumbers\nJack spent 5 tomatoes * $1/tomato = $<<5*1=5>>5 on tomatoes\nChase spent 1 head of lettuce * $3/lettuce = $<<1*3=3>>3 on lettuce\nAltogether, they spent $6 + $5 + $3 = $<<6+5+3=14>>14 to make a salad for the potluck.\n#### 14",
+   "text": " Leila spent 3 cucumbers * $2/cucumber = $<<3*2=6>>6 on cucumbers\nJack spent 5 tomatoes * $1/tomato = $<<5*1=5>>5 on tomatoes\nChase spent 1 head of lettuce * $3/lettuce = $<<1*3=3>>3 on lettuce\nAltogether, they spent $6 + $5 + $3 = $<<6+5+3=14>>14 to make the salad.\n#### 14",
+   "right": true
+  },
+  {
+   "question": 1237,
+   "kept": " Beatrice bought 6 packets with 8 pieces each, so she bought 6 * 8 = <<6*8=48>>48 colors from those packets.\nShe also bought 4 packets with 16 pieces each, so she bought 4 * 16 = <<4*16=64>>64 colors from those packets.\nIn total, Beatrice bought 48 + 64 = <<48+64=112>>112 colors of crayons.\n#### 112",
+   "text": " Beatrice bought 6 packets with 8 pieces each, so she bought 6 * 8 = <<6*8=48>>48 colors from those packets.\nShe also bought 4 packets with 16 pieces each, so she bought 4 * 16 = <<4*16=64>>64 colors from those packets.\nIn total, Beatrice bought 48 + 64 = <<48+64=112>>112 colors of crayons.\n#### 112",
+   "right": true
+  },
+  {
+   "question": 1248,
+   "kept": " Half of the letters in Indras' name is 6/2 = <<6/2=3>>3 letters.\nIndras' sister's name has 4 more letters than half of Indras' name, so it has 3+4 = <<3+4=7>>7 letters.\nIndras has 6 letters and her sister has 7 letters, so together they have 6+7 = <<6+7=13>>13 letters.\n#### 13",
+   "text": " Indras has 6 letters in her name.\nHalf of the letters in Indras' name is 6/2 = <<6/2=3>>3 letters.\nIndras' sister's name has 4 more letters than half of the letters in Indras' name, so her sister's name has 3+4 = <<3+4=7>>7 letters.\nTherefore, Indras and her sister's names have a total of 6+7 = <<6+7=13>>13 letters.\n#### 13",
+   "right": true
+  },
+  {
+   "question": 1292,
+   "kept": " The loan amount is 250,000 * 0.40 = $<<25000*0.40=100,000>>100,000\nJohn uses 100,000 * 0.60 = $<<100000*0.60=60,000>>60,000 to pay off his debts.\nTherefore, John has 100,000 - 60,000 = $<<100000-60000=40000>>40,000 leftover after paying off his debts.\n#### 40000",
+   "text": " John borrowed 40% of $250,000, which is 0.40*250,000 = $<<0.40*250000=100,000>>100,000.\nHe used 60% of that to pay off his debts, which is 0.60*100,000 = $<<0.60*100000=60,000>>60,000.\nAfter paying off his debts, John has $100,000 - $60,000 = $<<100000-60000=40000>>400,000 leftover.\n#### 40000",
+   "right": true
+  }
+ ]
+}

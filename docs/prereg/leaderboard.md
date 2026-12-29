@@ -153,3 +153,50 @@ exactly one space and digits, and it keeps a full stop at the end. 18,875 answer
 
 I found this table after the main numbers. It was not registered as a main number, only the label was.
 
+### Parts 2 to 4: what the cut answers were worth
+
+Run on 2026-12-28. Two of the five registered predictions missed.
+
+| | Predicted | Found | |
+|---|---|---|---|
+| Test 1: right answers against the fitted chance, five models | less than 10 points apart | 24.2% against 28.8%, **4.7 points too few** (interval 0.4 to 8.8) | held |
+| Gain on GSM8K, median model | 1 to 3 points | **2.15 points** | held |
+| Models that gain 5 points or more | 5% to 15% | **20.6%** (1,327 of 6,447) | **missed** |
+| Median change of rank | 50 to 150 places | **28 places** (drawn: 28 to 29) | **missed** |
+| Of the first 100, leave the first 100 | 10 to 30 | **20** (drawn: 17 to 24) | held |
+
+Test 1 held, so the estimates are published: `estimates.csv`, `places.csv` and `docs/index.html`.
+
+**Part 2.** Each model finished 48 of its cut answers. All 240 texts are in `results/leaderboard/finished/`.
+
+| Model, as a 4-bit copy | Right | Expected | Control: right before / now, same verdict, of 24 |
+|---|---|---|---|
+| `Phi-3-mini-4k-instruct` | 30 of 48 | 32.7 | 20 / 18, 16 |
+| `stablelm-2-zephyr-1_6b` | 17 of 48 | 17.1 | 9 / 10, 19 |
+| `h2o-danube2-1.8b-chat` | 7 of 48 | 11.2 | 9 / 7, 20 |
+| `Qwen1.5-1.8B-Chat` | 4 of 48 | 7.0 | 6 / 9, 19 |
+| `gemma-2b-it` | 0 of 48 | 1.3 | 4 / 0, 20 |
+| **All five** | **58 of 240** | **69.3** | **48 / 44, 94 of 120** |
+
+- **The estimates are probably a little too high.** All five models did worse than expected, and the interval leaves out zero. The copies are part of
+  it: they give the leaderboard's own verdict on only 94 of 120 uncut questions.
+- **The run with the original weights** on another machine is not finished. Four models have 28 of 192 right, where the fit expects 36.6, which is 4.5 points too few.
+  Those files are not in this repository, so this is a note and not a result.
+- **Small models only.** The best of the five scores 74.5%. For a large one there is one check, which I had seen before: `Meta-Llama-3-70B-Instruct` scored 85.4%, the
+  estimate is 90.6% and Abacus AI's rerun gave 90.9%.
+- **Test 3.** On 391,471 hidden answers the fit expects 38.48% right and 38.49% were right (AUC 0.937). It works on answers that were not cut.
+
+**Part 4.** 6,389 models have a row in the final table with the score that I counted and are not flagged. 13.9% of them move 100 places or more.
+
+- **The top barely changed.** Nine of the first ten stay in the first ten, and the first four keep their places. GSM8K is one of six tests, and the good models lost similar shares: 3.8% to 7.2% for the middle
+  80 of the first 100, against 1.7% to 18.6% for the middle 80% of all.
+- **Single models moved a lot.** `Yi-34B-Chat` goes from 31.9% to an estimated 52.7% on GSM8K, and from place 2,421 to 1,870.
+- **The longest jumps are the least certain.** `Walter-Mistral-7B` gains 80 points, and that rests on the one answer that was not cut.
+- The leaderboard's default view also hid merged and deleted models. They are included here.
+- The drawn intervals contain only the luck of single answers, not the error that test 1 found.
+
+### Part 1 again, on a second machine
+
+Repeated from the public sources: 7,052 of 7,054 models have exactly the same row as `models.csv`. The other two, `namanpundir/theus_concepttagger` and
+`L-R/LLmRa-2.7B`, differ only in how many answers are `none` and how many `unknown`, because that machine had another copy of the OPT tokenizer. The
+published table was not changed, and the second one is not in this repository.

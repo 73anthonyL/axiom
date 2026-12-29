@@ -1,0 +1,446 @@
+{
+ "model": "microsoft__Phi-3-mini-4k-instruct",
+ "source": "mlx/Phi-3-mini-4k-instruct-4bit",
+ "official score": 983,
+ "cut": 57,
+ "finished": 48,
+ "now right": 30,
+ "control": 24,
+ "control same verdict": 16,
+ "control right before": 20,
+ "control right now": 18,
+ "answers": [
+  {
+   "question": 17,
+   "kept": "First find Joan's age",
+   "text": "First find Joan's age: 20 years + 5 years = <<20+5=25>>25 years\nThen find Mary's age: 25 years - 2 years = <<25-2=23>>23 years\nThen find the sum of the ages of the three girls: 23 years + 25 years + 20 years = <<23+25+20=68>>68 years\n#### 68\n\n",
+   "right": true
+  },
+  {
+   "question": 20,
+   "kept": "Tatiana has a total of 7 + 5 = <<7+5=12>>12 hours for the weekend.\nShe spends 3 hours reading, so she has 12 - 3 = <<12-3=9>>9 hours left.\nShe spends 1/3 of the remaining time playing video games, which is 9 / 3 = <<9/3=3>>3 hours.\nSo, she has 9 - 3 = <<9-3=6>>6 hours left for playing soccer.\nTo find the percentage of time spent playing soccer, we divide the time spent playing soccer by the total time and multiply by 100",
+   "text": "Tatiana has a total of 7 + 5 = <<7+5=12>>12 hours for the weekend.\nShe spends 3 hours reading, so she has 12 - 3 = <<12-3=9>>9 hours left.\nShe spends 1/3 of the remaining time playing video games, which is 9 / 3 = <<9/3=3>>3 hours.\nSo, she has 9 - 3 = <<9-3=6>>6 hours left for playing soccer.\nTo find the percentage of time spent playing soccer, we divide the time spent playing soccer by the total time and multiply by 100: (6 / 12) * 100 = <<(6/12)*100=50>>50%.\n#### 50\n\n",
+   "right": true
+  },
+  {
+   "question": 31,
+   "kept": "First find the total number of jello cups Greg needs by multiplying the number of kids by the number of jello cups per kid",
+   "text": "First find the total number of jello cups Greg needs by multiplying the number of kids by the number of jello cups per kid: 30 kids * 4 jello cups/kid = <<30*4=120>>120 jello cups.\nThen find how many boxes of jello Greg needs by dividing the total number of jello cups by the number of jello cups per box: 120 jello cups / 10 jello cups/box = <<120/10=12>>12 boxes.\nThen find the total cost of the jello by multiplying the number of boxes by the cost per box: 12 boxes * $1.25/box = $<<12*1.25=15>>15.\n#### 15\n\n",
+   "right": true
+  },
+  {
+   "question": 88,
+   "kept": "First find the total number of branches Felix climbed by dividing the total amount of money he made by the cost per branch",
+   "text": "First find the total number of branches Felix climbed by dividing the total amount of money he made by the cost per branch: $105 / $0.25/branch = 420 branches.\nSince he worked 7 days a week, divide the total number of branches by 7 to find the average number of branches he climbed per day: 420 branches / 7 days = 60 branches/day.\n#### 60\n\n",
+   "right": true
+  },
+  {
+   "question": 95,
+   "kept": "To find the number of units, divide the total kilos by the kilos per unit",
+   "text": "To find the number of units, divide the total kilos by the kilos per unit: 850/50 = <<850/50=17>>17 units.\nTo find the cost, multiply the number of units by the cost per unit: 17*18 = $306\nThe answer is 306.\n\n",
+   "right": false
+  },
+  {
+   "question": 154,
+   "kept": "Let's use S to represent the number of strawberry cubes and B to represent the number of blueberry cubes. We know that B = 5S - 4 and S + B = 116. We can substitute the first equation into the second equation to get S + (5S - 4) = 116. Combining like terms, we get 6S - 4 = 116. Adding 4 to both sides, we get 6S = 120. Dividing both sides by 6, we get S = 20. Now we can substitute this value back into the first equation to find B",
+   "text": "Let's use S to represent the number of strawberry cubes and B to represent the number of blueberry cubes. We know that B = 5S - 4 and S + B = 116. We can substitute the first equation into the second equation to get S + (5S - 4) = 116. Combining like terms, we get 6S - 4 = 116. Adding 4 to both sides, we get 6S = 120. Dividing both sides by 6, we get S = 20. Now we can substitute this value back into the first equation to find B: B = 5(20) - 4 = 100 - 4 = 96. So Mary makes 96 blueberry cubes.\n#### 96\n\n",
+   "right": true
+  },
+  {
+   "question": 221,
+   "kept": "The oven is off by 468-450 = <<468-450=18>>18 degrees.\nTo find the percentage difference, divide the difference by the actual temperature",
+   "text": "The oven is off by 468-450 = <<468-450=18>>18 degrees.\nTo find the percentage difference, divide the difference by the actual temperature: 18/468 = 0.0385\nTo find the temperature she should set it at, multiply the recipe temperature by 1 minus the percentage difference: 520*(1-0.0385) = 500.56\n#### 500.56\n\n",
+   "right": false
+  },
+  {
+   "question": 223,
+   "kept": "First find the total labor cost",
+   "text": "First find the total labor cost: 2.25 hours * $35/hour = $<<2.25*35=78.75>>78.75\nThen add the cost of parts: $78.75 + $60 = $<<78.75+60=138.75>>138.75\nThen add the visit fee: $138.75 + $40 = $<<138.75+40=178.75>>178.75\nThe answer is $178.75.\n\n",
+   "right": false
+  },
+  {
+   "question": 251,
+   "kept": "Let F be the number of french fries in the pack.\nDave ate 14 french fries, so there were F - 14 fries left.\nThe seagull ate half the amount Dave ate, so there were (F - 14)/2 fries left.\nThe three pigeons ate 3 fries each, so there were (F - 14)/2 - 3*3 = (F - 14)/2 - 9 fries left.\nThe raccoon stole two thirds of the remaining fries, so there were (1/3)*((F - 14)/2 - 9) fries left.\nThe ants carried off one fry, so there were (1/3)*((F - 14)/2 - 9) - 1 fries left.\nWe know that there were 5 fries left, so we can set up the equation",
+   "text": "Let F be the number of french fries in the pack.\nDave ate 14 french fries, so there were F - 14 fries left.\nThe seagull ate half the amount Dave ate, so there were (F - 14)/2 fries left.\nThe three pigeons ate 3 fries each, so there were (F - 14)/2 - 3*3 = (F - 14)/2 - 9 fries left.\nThe raccoon stole two thirds of the remaining fries, so there were (1/3)*((F - 14)/2 - 9) fries left.\nThe ants carried off one fry, so there were (1/3)*((F - 14)/2 - 9) - 1 fries left.\nWe know that there were 5 fries left, so we can set up the equation: (1/3)*((F - 14)/2 - 9) - 1 = 5.\nMultiplying both sides by 3, we get: (F - 14)/2 -",
+   "right": false
+  },
+  {
+   "question": 257,
+   "kept": "First find the number of chocolate bars in each of Peter's boxes by dividing the total number of bars by the number of boxes",
+   "text": "First find the number of chocolate bars in each of Peter's boxes by dividing the total number of bars by the number of boxes: 64 bars / 4 boxes = <<64/4=16>>16 bars/box\nThen find the number of chocolate bars in each of Martha's boxes by dividing the total number of bars by the number of boxes: 56 bars / 7 boxes = <<56/7=8>>8 bars/box\nNow subtract the number of bars in Martha's boxes from the number of bars in Peter'sen boxes to find the difference: 16 bars/box - 8 bars/box = <<16-8=8>>8 bars/box\nThe answer is 8.\n#### 8\n\n",
+   "right": true
+  },
+  {
+   "question": 272,
+   "kept": "The combined length of the remoras is 2 remoras * 6 inches/remora = <<2*6=12>>12 inches.\nTo convert inches to feet, we divide by 12",
+   "text": "The combined length of the remoras is 2 remoras * 6 inches/remora = <<2*6=12>>12 inches.\nTo convert inches to feet, we divide by 12: 12 inches / 12 inches/foot = 1 foot.\nThe combined length of the remoras is 1 foot.\nThe shark's body length is 10 feet.\nTo find the percentage of the shark' equal to the remoras' length, we divide the remoras' length by the shark's length and multiply by 100: (1 foot / 10 feet) * 100 = <<1/10*100=10>>10%.\n#### 10\n\n",
+   "right": true
+  },
+  {
+   "question": 294,
+   "kept": "It will take Matthew 3 minutes/small hole * 30 small holes = <<3*30=90>>90 minutes to dig the small holes.\nIt will take Matthew 10 minutes/large hole * 15 large holes = <<10*15=150>>150 minutes to dig the large holes.\nIn total, it will take Matthew 90 minutes + 150 minutes = <<90+150=240>>240 minutes to dig all the holes.\nTo convert minutes to hours, we divide by 60",
+   "text": "It will take Matthew 3 minutes/small hole * 30 small holes = <<3*30=90>>90 minutes to dig the small holes.\nIt will take Matthew 10 minutes/large hole * 15 large holes = <<10*15=150>>150 minutes to dig the large holes.\nIn total, it will take Matthew 90 minutes + 150 minutes = <<90+150=240>>240 minutes to dig all the holes.\nTo convert minutes to hours, we divide by 60: 240 minutes / 60 = <<240/60=4>>4 hours.\n#### 4\n\n",
+   "right": true
+  },
+  {
+   "question": 313,
+   "kept": "First find the number of years that have passed since 2007",
+   "text": "First find the number of years that have passed since 2007: 2010 - 2007 = 3 years.\nThen multiply the depreciation rate by the number of years to find the total depreciation: 21% * 3 = 63%.\nThen multiply the depreciation rate by the original price to find the amount of depreciation: 63% * $20000 = $<<63*.01*20000=12600>>12600\nThen subtract the depreciation from the original price to find the price of the car in 2010: $20000 - $12600 = $<<20000-12600=7400>>7400.\n#### 7400\n\n",
+   "right": true
+  },
+  {
+   "question": 330,
+   "kept": "First find how much money Jessica sets aside for shoes each month",
+   "text": "First find how much money Jessica sets aside for shoes each month: $2,000.00 * 25% = $<<2000*25*.01=500>>500.00\nNow find how much money she sets aside in a year: $500.00/month * 12 months/year = $<<500*12=6000>>6000.00\nNow divide the amount of money she sets aside in a year by the cost of one pair of shoes to find how many pairs she can buy: $6000.00 / $1,000.00/pair = <<6000/1000=6>>6 pairs\n#### 6\n\n",
+   "right": true
+  },
+  {
+   "question": 351,
+   "kept": "First find the number of students who went out through exit A",
+   "text": "First find the number of students who went out through exit A: 1000 students * 30% = <<1000*.3=300>>300 students\nThen find the number of students who went out through exit B: 1000 students - 300 students = <<1000-300=700>>700 students\nThen multiply that number by 3/5 to find the number of students who went out through exit B: 700 students * 3/5 = <<700*3/5=420>>420 students\nThen subtract the number of students who went out through exits A and B to find the number of students who went out through exit C: 700 students - 300 students - 420 students = <<700-300-420=30>>30 students\nThe answer is 30\n\n",
+   "right": false
+  },
+  {
+   "question": 390,
+   "kept": "The total time to make the cake is 20 + 30 + 2 hours + 10 minutes = 250 minutes.\nThe latest time Jordan can start making the cake is 5",
+   "text": "The total time to make the cake is 20 + 30 + 2 hours + 10 minutes = 250 minutes.\nThe latest time Jordan can start making the cake is 5:00 pm - 250 minutes = 2:10 pm.\n#### 2:10 pm\n\n",
+   "right": true
+  },
+  {
+   "question": 439,
+   "kept": "First find the total amount of money John made by selling his lego sets",
+   "text": "First find the total amount of money John made by selling his lego sets: 13 sets * $15/set = $<<13*15=195>>195\nThen find the total cost of the video games: 8 games * $20/game = $<<8*20=160>>160\nThen find the total amount of money John spent on video games: $160 + $5 = $<<160+5=165>>165\nThen subtract the amount of money John spent on video games from the amount of money he made selling his lego sets to find the amount of money he has left: $195 - $165 = $<<195-165=30>>30\nThen divide the amount of money John has left by the cost of one lego set to find how many lego sets he can buy: $30 / $15/set = 2 sets\nJohn still has 13 - 2 = 11 lego sets left.\n#### 11\n\n",
+   "right": false
+  },
+  {
+   "question": 450,
+   "kept": "Peeling time",
+   "text": "Peeling time: 60 potatoes x 1.5 minutes = 90 minutes\nCutting time: 60 potatoes x 5 seconds = 300 seconds = 5 minutes\nIn total, it will take Billy 90 + 5 = 95 minutes.\n#### 95\n\n",
+   "right": true
+  },
+  {
+   "question": 489,
+   "kept": "Let's use P to represent the number of cards PJ has. Smendrick has 3P cards, and Becca has 3P + 12 cards.\nThe total number of cards is 341, so we can write the equation",
+   "text": "Let's use P to represent the number of cards PJ has. Smendrick has 3P cards, and Becca has 3P + 12 cards.\nThe total number of cards is 341, so we can write the equation: P + 3P + (3P + 12) = 341.\nCombining like terms, we get 7P + 12 = 341.\nSubtracting 12 from both sides, we get 7P = 329.\nDividing both sides by 7, we find P = 47.\nSince Becca has 3P + 12 cards, she has 3 * 47 + 12 = 153 cards.\n#### 153\n\n",
+   "right": true
+  },
+  {
+   "question": 512,
+   "kept": "At midday, 2/5 of the people had voted, which is 2/5 * 5000 = <<2/5*5000=2000>>2000 people.\nSo, there were 5000 - 2000 = <<5000-2000=3000>>3000 people left to vote.\nBy 16",
+   "text": "At midday, 2/5 of the people had voted, which is 2/5 * 5000 = <<2/5*5000=2000>>2000 people.\nSo, there were 5000 - 2000 = <<5000-2000=3000>>3000 people left to vote.\nBy 16:00, 2/3 of the remaining people had voted, which is 2/3 * 3000 = <<2/3*3000=2000>>2000 people.\nSo, 3000 - 2000 = <<3000-2000=1000>>1000 people had not voted by 16:00.\n#### 1000\n\n",
+   "right": true
+  },
+  {
+   "question": 588,
+   "kept": "The ratio of electric poles to electric wires is 1",
+   "text": "The ratio of electric poles to electric wires is 1:3, meaning for every 1 electric pole, 3 electric wires are needed.\nIf 3 electric wires are needed for every electric pole, then 45 electric wires will need 45 / 3 = <<45/3=15>>15 electric poles.\n#### 15\n\n",
+   "right": true
+  },
+  {
+   "question": 622,
+   "kept": "First find the total number of table legs",
+   "text": "First find the total number of table legs: 40 tables * 4 legs/table = <<40*4=160>>160 legs\nThen find the total number of table legs: 50 tables * 3 legs/table = <<50*3=150>>150 legs\nThen add the number of legs from both types of tables to find the total number of legs: 160 legs + 150 legs = <<160+150=310>>310 legs\n#### 310\n\n",
+   "right": true
+  },
+  {
+   "question": 631,
+   "kept": "Let x represent the number of carrot sticks\nCookies",
+   "text": "Let x represent the number of carrot sticks\nCookies: 1/2x + 2 = 5\n1/2x = 5-2\n1/2x = 3\nx = 3/(1/2)\nx = 3*2\nx = 6\nMatt has to eat 6 carrot sticks.\n#### 6\n\n",
+   "right": true
+  },
+  {
+   "question": 653,
+   "kept": "Let's represent the number of guests as x.\nFor the first venue, the cost is $200 + $5x.\nFor the second venue, the cost is $25x.\nTo find the number of guests necessary for the two venues to be equal in cost, we set the two costs equal to each other",
+   "text": "Let's represent the number of guests as x.\nFor the first venue, the cost is $200 + $5x.\nFor the second venue, the cost is $25x.\nTo find the number of guests necessary for the two venues to be equal in cost, we set the two costs equal to each other: $200 + $5x = $25x.\nSubtsracting $5x from both sides, we get $200 = $20x.\nDividing both sides by $20, we find x = 10.\nTherefore, there must be 10 guests for the two venues to be equal in cost.\n#### 10\n\n",
+   "right": true
+  },
+  {
+   "question": 669,
+   "kept": "First find the amount of the discount by multiplying the original price by the discount rate",
+   "text": "First find the amount of the discount by multiplying the original price by the discount rate: $40 * 25% = $<<40*25*.01=10>>10\nThen subtract the discount from the original price to find the final price: $40 - $10 = $<<40-10=30>>30\nThen subtract the final price from the amount Mike pays to find the difference: $50 - $30 = $<<50-30=20>>20\n#### 20\n\n",
+   "right": true
+  },
+  {
+   "question": 700,
+   "kept": "Vince worked for 11",
+   "text": "Vince worked for 11:00 PM - 8:00 AM = 15 hours\nIn 15 hours, he worked for 15*60 = 900 minutes\nHe staples 30 reports every 15 minutes, so in 900 minutes, he stapled 30*900/15 = 1800 reports\n#### 1800\n\n",
+   "right": false
+  },
+  {
+   "question": 748,
+   "kept": "James runs 12 miles/day * 5 days/week = <<12*5=60>>60 miles a week.\nTo find the number of hours he runs a week, divide the total miles by the miles per hour",
+   "text": "James runs 12 miles/day * 5 days/week = <<12*5=60>>60 miles a week.\nTo find the number of hours he runs a week, divide the total miles by the miles per hour: 60 miles / 10 miles/hour = <<60/10=6>>6 hours\n#### 6\n\n",
+   "right": true
+  },
+  {
+   "question": 752,
+   "kept": "First, we need to determine the distance Steve needs to travel. We know that there are 5280 feet in a mile, so Steve's distance is 3*5280 = 15840 feet.\nNext, we determine how long it takes Steve to travel this distance. We do this by dividing the distance by his speed",
+   "text": "First, we need to determine the distance Steve needs to travel. We know that there are 5280 feet in a mile, so Steve's distance is 3*5280 = 15840 feet.\nNext, we determine how long it takes Steve to travel this distance. We do this by dividing the distance by his speed: 15840/440 = 36 minutes.\nNow, we determine the distance Tim needs to travel. We know that there are 5280 feet in a mile, so Tim's distance is 2*5280 = 10560 feet.\nNext, we determine how long it takes Tim to travel this distance. We do this by dividing the distance by his speed: 10560/264 = 40 minutes.\nSince Steve finishes in 36 minutes and Tim finishes in 40 minutes, Steve will be waiting for 40-36 = 4 minutes.\n#### 4\n\n",
+   "right": true
+  },
+  {
+   "question": 754,
+   "kept": "First calculate the total cost of the cars by multiplying the number of cars by the cost per car",
+   "text": "First calculate the total cost of the cars by multiplying the number of cars by the cost per car: 12 cars * $20,000/car = $<<12*20000=240000>>240,000\nNow calculate the tax by multiplying the total cost of the cars by the tax rate: $240,000 * 10% = $<<240000*10*.01=24000>>24,000\nNow calculate the total registration cost by multiplying the number of cars by the registration cost per car: 12 cars * $1000/car = $<<12*1000=12000>>12,000\nNow add the cost of the cars, the tax, and the registration to find the total cost: $240,000 + $24,000 + $12,000 = $<<240000+24000+12000=276000>>276,0",
+   "right": false
+  },
+  {
+   "question": 766,
+   "kept": "First convert the height to inches",
+   "text": "First convert the height to inches: 20 feet x 12 inches/foot = <<20*12=240>>240 inches\nThen divide the desired height by the growth rate: 600 inches / 30 inches/day = <<600/30=20>>20 days\n#### 20\n\n",
+   "right": false
+  },
+  {
+   "question": 806,
+   "kept": "First find double Rob's time",
+   "text": "First find double Rob's time: 2 hours * 2 = <<2*2=4>>4 hours\nThen add 40 minutes to find Royce's time: 4 hours + 40 minutes = <<4+40=4.666666666666667>>4.666666666666667 hours\nConvert this time to minutes: 4.666666666666667 hours * 60 minutes/hour = <<4.666666666666667*60=280>>280 minutes.\n#### 280\n\n",
+   "right": true
+  },
+  {
+   "question": 908,
+   "kept": "Let's represent the number of camels as C and the number of dromedaries as D. We know that C + D = 180 (heads) and 2C + D = 304 (bumps).\nWe can solve this system of equations by subtracting the first equation from the second equation",
+   "text": "Let's represent the number of camels as C and the number of dromedaries as D. We know that C + D = 180 (heads) and 2C + D = 304 (bumps).\nWe can solve this system of equations by subtracting the first equation from the second equation: (2C + D) - (C + D) = 304 - 180, which simplifies to C = 124.\nSince we know the number of camels (C), we can substitute it back into the first equation to find the number of dromedaries: 124 + D = 180, which gives us D = 180 - 124 = 56.\nTherefore, there are 56 dromedaries in the herd.\n#### 56\n\n",
+   "right": true
+  },
+  {
+   "question": 958,
+   "kept": "First find the price Trinity sells the magazines for",
+   "text": "First find the price Trinity sells the magazines for: $72 * 11/8 = $<<72*11/8=108>>108\nNow subtract the cost of the magazines to find Trinity's profit: $108 - $72 = $<<108-72=36>>36\n#### 36\n\n",
+   "right": false
+  },
+  {
+   "question": 980,
+   "kept": "Let's assume Mico's age is M and Marco's age is C.\nWe know that M + C = 20.\nIn 10 years, Mico will be M + 10 years old and Marco will be C + 10 years old.\nThe sum of their ages in 10 years will be (M + 10) + (C + 10) = M + C + 20.\nSince we know that M + C = 20, we can substitute this into the equation",
+   "text": "Let's assume Mico's age is M and Marco's age is C.\nWe know that M + C = 20.\nIn 10 years, Mico will be M + 10 years old and Marco will be C + 10 years old.\nThe sum of their ages in 10 years will be (M + 10) + (C + 10) = M + C + 20.\nSince we know that M + C = 20, we can substitute this into the equation: M + C + 20 = 20 + 20 = 40.\nTherefore, the sum of their ages in 10 years will be 40.\n#### 40\n\n",
+   "right": true
+  },
+  {
+   "question": 1002,
+   "kept": "Ashley's internet connection speed is 20 kb per second.\nTo convert this to Mb per second, we divide by 1000",
+   "text": "Ashley's internet connection speed is 20 kb per second.\nTo convert this to Mb per second, we divide by 1000: 20 / 1000 = 0.02 Mb per second.\nTo convert this to Mb per hour, we multiply by the number of seconds in an hour: 0.02 Mb per second * 60 seconds per minute * 60 minutes per hour = 7.2 Mb per hour.\nAshley's internet connection speed is 7.2 Mb per hour.\n#### 7.2\n\n",
+   "right": false
+  },
+  {
+   "question": 1025,
+   "kept": "Marissa has walked 4+2=<<4+2=6>>6 miles in 2 hours so her average speed is 6/2=3 miles per hour\nShe wants her average speed to be 4 miles per hour and she has already walked 6 miles so she has 12-6=<<12-6=6>>6 miles left to walk\nTo have an average speed of 4 miles per hour, she needs to walk the remaining 6 miles in 6/4=1.5 hours\nSince she has already walked for 2 hours, she has 2+1.5=<<2+1.5=3.5>>3.5 hours to walk the remaining 6 miles\nTo find her speed for the remaining distance, divide the remaining distance by the remaining time",
+   "text": "Marissa has walked 4+2=<<4+2=6>>6 miles in 2 hours so her average speed is 6/2=3 miles per hour\nShe wants her average speed to be 4 miles per hour and she has already walked 6 miles so she has 12-6=<<12-6=6>>6 miles left to walk\nTo have an average speed of 4 miles per hour, she needs to walk the remaining 6 miles in 6/4=1.5 hours\nSince she has already walked for 2 hours, she has 2+1.5=<<2+1.5=3.5>>3.5 hours to walk the remaining 6 miles\nTo find her speed for the remaining distance, divide the remaining distance by the remaining time: 6 miles / 3.5 hours = 1.714 miles per hour\n#### 1.714\n\n",
+   "right": false
+  },
+  {
+   "question": 1050,
+   "kept": "The ratio of sugar to water is 7",
+   "text": "The ratio of sugar to water is 7:13, so the total ratio is 7+13 = <<7+13=20>>20\nThe total number of parts in the ratio is 20, and the total number of teaspoons used is 120.\nEach part of the ratio represents 120/20 = <<120/20=6>>6 teaspoons.\nThe number of teaspoons of sugar used is 7 parts * 6 teaspoons/part = <<7*6=42>>42 teaspoons.\n#### 42\n\n",
+   "right": true
+  },
+  {
+   "question": 1060,
+   "kept": "If 2 pumps of shampoo give 120 washings, then 1 pump of shampoo will give 120/2 = <<120/2=60>>60 washings.\nIf Jackie uses 1 pump per wash, then she will use 1 pump * 60 washings = <<1*60=60>>60 pumps of shampoo.\nThe cost of the jumbo bottle of shampoo is $24.00, so each pump of shampoo costs $24.00 / 60 pumps = $0.40 per pump.\nTo convert this to cents, we multiply by 100",
+   "text": "If 2 pumps of shampoo give 120 washings, then 1 pump of shampoo will give 120/2 = <<120/2=60>>60 washings.\nIf Jackie uses 1 pump per wash, then she will use 1 pump * 60 washings = <<1*60=60>>60 pumps of shampoo.\nThe cost of the jumbo bottle of shampoo is $24.00, so each pump of shampoo costs $24.00 / 60 pumps = $0.40 per pump.\nTo convert this to cents, we multiply by 100: $0.40 * 100 = <<0.40*100=40>>40 cents per pump.\n#### 40\n\n",
+   "right": false
+  },
+  {
+   "question": 1063,
+   "kept": "Let W be the age of Wilfred.\nThe total age of the children is 20, so we have the equation",
+   "text": "Let W be the age of Wilfred.\nThe total age of the children is 20, so we have the equation: 3 + 4 + W + 2W = 20\nCombining like terms, we get 3W + 7 = 20\nSubt0ttracting 7 from both sides, we get 3W = 13\nDividing both sides by 3, we get W = 13 / 3 = 4.33 (rounded to two decimal places)\nSo Wilfred is approximately 4.33 years old.\n#### 4.33\n\n",
+   "right": false
+  },
+  {
+   "question": 1081,
+   "kept": "The ratio of Darrell's age to Allen's age is 7",
+   "text": "The ratio of Darrell's age to Allen's age is 7:11, meaning that for every 7 years of Darrell's age, Allen is 11 years old.\nThe total ratio is 7+11=<<7+11=18>>18\nDarrell's age is 7/18 of the total age, meaning he is 7/18*162=<<7/18*162=63>>63 years old.\nAllen's age is 11/18 of the total age, meaning he is 11/18*162=<<11/18*162=101>>101 years old.\n10 years from now, Allen will be 101+10=<<101+10=111>>111 years old.\n#### 111\n\n",
+   "right": false
+  },
+  {
+   "question": 1106,
+   "kept": "First find the cost of a pack of chicken",
+   "text": "First find the cost of a pack of chicken: $10 / 5 packs = $<<10/5=2>>2/pack\nThen find the cost of a pack of strawberries: $4/pack\nThen find the cost of a pack of apples: $4 / 2 = $<<4/2=2>>2/pack\nThen find the total cost of the chicken: 6 packs * $2/pack = $<<6*2=12>>12\nThen find the total cost of the strawberries: 3 packs * $4/pack = $<<3*4=12>>12\nThen find the total cost of the apples: 7 packs * $2/pack = $<<7*2=14>>14\nThen find the total cost of all the items: $10 + $12 + $12 + $14 = $<<10+12+12+14=48>>48\nThen subtract the total cost of the items from Kelly's budget to find how much money she has left: $65 - $48 = $<<",
+   "right": false
+  },
+  {
+   "question": 1115,
+   "kept": "The ratio of men to women is 5",
+   "text": "The ratio of men to women is 5:9, so the total ratio is 5+9=<<5+9=14>>14.\nThe number of women on the bus is 9/14 * 84 = <<9/14*84=54>>54.\nAfter 20 women alight, 54 - 20 = <<54-20=34>>34 women remain on the bus.\n#### 34\n\n",
+   "right": true
+  },
+  {
+   "question": 1157,
+   "kept": "First we find the total revenue by multiplying the price per glass by the number of glasses",
+   "text": "First we find the total revenue by multiplying the price per glass by the number of glasses: $0.50 x 20 = $10 per gallon\nWe then find the cost per gallon by adding the cost of the lemons and sugar: $3 + $2 = $5 per gallon\nWe divide the profit by the revenue per gallon to find the number of gallons they made: $25 / $10 = 2.5 gallons\nWe multiply the cost per gallon by the number of gallons to find the total cost: $5 x 2.5 = $12.50\nWe subtract the profit from the total cost to find the cost of the lemons: $12.50 - $25 = $12.50\n#### 12.50\n\n",
+   "right": false
+  },
+  {
+   "question": 1185,
+   "kept": "One-fourth of the plants are indoor plants, so there are 100/4 = <<100/4=25>>25 indoor plants.\nThere are 100 - 25 = <<100-25=75>>75 plants that are not indoor plants.\nTwo-thirds of the remaining plants are outdoor plants, so there are 75 * 2/3 = <<75*2/3=50>>50 outdoor plants.\nThe rest of the plants are flowering plants, so there are 75 - 50 = <<75-50=25>>25 flowering plants.\nTo find the percentage of flowering plants, we divide the number of flowering plants by the total number of plants and multiply by 100",
+   "text": "One-fourth of the plants are indoor plants, so there are 100/4 = <<100/4=25>>25 indoor plants.\nThere are 100 - 25 = <<100-25=75>>75 plants that are not indoor plants.\nTwo-thirds of the remaining plants are outdoor plants, so there are 75 * 2/3 = <<75*2/3=50>>50 outdoor plants.\nThe rest of the plants are flowering plants, so there are 75 - 50 = <<75-50=25>>25 flowering plants.\nTo find the percentage of flowering plants, we divide the number of flowering plants by the total number of plants and multiply by 100: 25/100 * 100 = <<25/100*100=25>>25%\n#### 25\n\n",
+   "right": true
+  },
+  {
+   "question": 1192,
+   "kept": "The candle burns for 5",
+   "text": "The candle burns for 5:00 PM - 1:00 PM = <<5-1=4>>4 hours\nThe candle will melt by 4 hours * 2 centimeters per hour = <<4*2=8>>8 centimeters\n#### 8\n\n",
+   "right": true
+  },
+  {
+   "question": 1221,
+   "kept": "Susan works for 11-8=<<11-8=3>>3 hours\nConvert hours to minutes",
+   "text": "Susan works for 11-8=<<11-8=3>>3 hours\nConvert hours to minutes: 3*60=<<3*60=180>>180 minutes\nSusan pauses for 30 minutes, so she works for 180-30=<<180-30=150>>150 minutes\nSusan earns $5 every 10 minutes, so she earns 150/10*$5=$<<150/10*5=75>>75\n#### 75\n\n",
+   "right": true
+  },
+  {
+   "question": 1224,
+   "kept": "Let's assume the number of large stuffed animals sold is L and the number of small stuffed animals sold is S.\nWe know that S = 2L and the price of a small stuffed animal is $4.\nThe price of a large stuffed animal is 3 * $4 = $12.\nThe total earnings from the small stuffed animals is S * $4 and the total earnings from the large stuffed animals is L * $12.\nWe are given that the total earnings is $120, so we can write the equation",
+   "text": "Let's assume the number of large stuffed animals sold is L and the number of small stuffed animals sold is S.\nWe know that S = 2L and the price of a small stuffed animal is $4.\nThe price of a large stuffed animal is 3 * $4 = $12.\nThe total earnings from the small stuffed animals is S * $4 and the total earnings from the large stuffed animals is L * $12.\nWe are given that the total earnings is $120, so we can write the equation:\nS * $4 + L * $12 = $120\nSubstituting S = 2L into the equation, we get:\n2L * $4 + L * $12 = $120\nSimplifying the equation, we get:\n8L + 12L = $120\nCombining like terms, we get:\n20L = $120\nDividing both sides by 20, we get:\nL = $120 / 20 = 6\nSince S = 2L, we can calculate S",
+   "right": false
+  },
+  {
+   "question": 1312,
+   "kept": "First find Ann's brother's age by multiplying Ann's age by 2",
+   "text": "First find Ann's brother's age by multiplying Ann's age by 2: 9 years * 2 = <<9*2=18>>18 years\nThen add 3 years to find her brother's age in 3 years: 18 years + 3 years = <<18+3=21>>21 years\n#### 21\n\n",
+   "right": true
+  },
+  {
+   "question": 138,
+   "kept": "The Dachshund weighs 10 * 2 = <<10*2=20>>20 pounds.\nThe Papillon weighs 20 / 4 = <<20/4=5>>5 pounds.\nThe Mastiff weighs 5 * 44 = <<5*44=220>>220 pounds.\n#### 220\n\n",
+   "text": "The Dachshund weighed 10 x 2 = <<10*2=20>>20 pounds.\nThe Papillon weighed 20 / 4 = <<20/4=5>>5 pounds.\nThe Mastiff weighed 5 x 44 = <<5*44=220>>220 pounds.\n#### 220\n\n",
+   "right": true
+  },
+  {
+   "question": 175,
+   "kept": "On Monday Alice counts 3 clouds.\nOn Tuesday she counts double the number of clouds as Monday, so she counts 3*2= <<3*2=6>>6 clouds.\nOn Wednesday she counts double the number of clouds as Tuesday, so she counts 6*2= <<6*2=12>>12 clouds.\nOn Thursday she counts double the number of clouds as Wednesday, so she counts 12*2= <<12*2=24>>24 clouds.\nOn Friday she counts double the number of clouds as Thursday, so she counts 24*2= <<24*2=48>>48 clouds.\nIn total across all five days, Alice counts 3+6+12+24+48= <<3+6+12+24+48=93>>93 clouds.\n#### 93\n\n",
+   "text": "On Tuesday Alice sees 3*2= <<3*2=6>>6 puffs of clouds.\nOn Wednesday she sees 6*2= <<6*2=12>>12 puffs of clouds.\nOn Thursday she sees 12*2= <<12*2=24>>24 puffs of clouds.\nOn Friday she sees 24*2= <<24*2=48>>48 puffs of clouds.\nIn total she sees 3+6+12+24+48= <<3+6+12+24+48=93>>93 puffs of clouds.\nThe answer is 93.\n\n",
+   "right": false
+  },
+  {
+   "question": 198,
+   "kept": "Each group needs 2 minutes to get on stage + 6 minutes to perform + 2 minutes to exit the stage = <<2+6+2=10>>10 minutes per group.\nThe concert will be 2 hours, which is 2*60 = <<2*60=120>>120 minutes.\nThe intermission will be 10 minutes, so the total time for performances and intermission is 120 - 10 = <<120-10=110>>110 minutes.\nThe number of groups that can perform is 110 minutes / 10 minutes per group = <<110/10=11>>11 groups.\n#### 11\n\n",
+   "text": "Each group will need 2 + 6 + 2 = 10 minutes to perform.\nThe concert will last 2 hours, which is 2*60 = <<2*60=120>>120 minutes.\nThe intermission will take 10 minutes.\nThus, the groups will need 120 - 10 = <<120-10=110>>110 minutes to perform.\nEach group will need 10 minutes to perform, so 110 / 10 = <<110/10=11>>11 groups can perform.\n#### 11\n\n",
+   "right": true
+  },
+  {
+   "question": 239,
+   "kept": "Mulan has $40 + $100 = $140\nShe spends $30 + $30 = $60 on jeans\nShe spends $20 on a bag\nIn total, Mulan spends $60 + $20 = $80\nShe has $140 - $80 = $60 left\n#### 60\n\n",
+   "text": "Mulan's father gave her $100 + $40 = $140\nShe spends $30 + $30 + $20 = $80 on the two pairs of jeans and the bag.\nMulan has $140 - $80 = $60 left.\n#### 60\n\n",
+   "right": true
+  },
+  {
+   "question": 276,
+   "kept": "Two years ago, Liam was 16 - 2 = <<16-2=14>>14 years old.\nAt that time, Liam's age was twice the age of Vince, so Vince was 14 / 2 = <<14/2=7>>7 years old.\nNow, Vince is 7 + 2 = <<7+2=9>>9 years old.\n#### 9\n\n",
+   "text": "Two years ago, Liam was 16 - 2 = <<16-2=14>>14 years old.\nTwo years ago, Vince's age was 14 / 2 = <<14/2=7>>7 years old.\nVince is 7 + 2 = <<7+2=9>>9 years old now.\n#### 9\n\n",
+   "right": true
+  },
+  {
+   "question": 315,
+   "kept": "3 times the cost of her shoes is 3*$80 = $<<3*80=240>>240\nHer handbag cost $20 less than 3 times the cost of her shoes, so her handbag cost $240-$20 = $<<240-20=220>>220\n#### 220\n\n",
+   "text": "\n\n\n",
+   "right": false
+  },
+  {
+   "question": 424,
+   "kept": "On the second day, Sloane counted 100 + 50 = <<100+50=150>>150 customers.\nThe total number of customers by the third day was 500, so on the third day, Sloane counted 500 - 150 = <<500-150=350>>350 customers.\n#### 350\n\n",
+   "text": "On the first day, Sloane counted 100 customers.\nOn the second day, she counted 100 + 50 = <<100+50=150>>150 customers.\nOn the third day, she counted 500 - (100 + 150) = <<500-(100+150)=250>>250 customers.\n#### 250\n\n",
+   "right": true
+  },
+  {
+   "question": 490,
+   "kept": "The 10 people donate 10*5 = <<10*5=50>>50 boxes\nThey have 10+50 = <<10+50=60>>60 boxes\nThey can fit 2 boxes per table so they can fit 60/2 = <<60/2=30>>30 tables\nThey already have 15 tables so they need 30-15 = <<30-15=15>>15 new tables\n#### 15\n\n",
+   "text": "The 10 people donate 5 boxes each so they donate 10*5 = <<10*5=50>>50 boxes\nThey already have 10 boxes so they have 50+10 = <<50+10=60>>60 boxes\nThey can fit 2 boxes per table so they need 60/2 = <<60/2=30>>30 tables\nThey already have 15 tables so they need 30-15 = <<30-15=15>>15 new tables\n#### 15\n\n",
+   "right": true
+  },
+  {
+   "question": 528,
+   "kept": "Dean gave 1/5 * 30 = <<1/5*30=6>>6 marbles to Jamie.\nAfter giving 6 marbles to Jamie, Dean has 30 - 6 = <<30-6=24>>24 marbles left.\nDean then gave 10 marbles to Donald, so he has 24 - 10 = <<24-10=14>>14 marbles left.\n#### 14\n\n",
+   "text": "Dean gave 1/5 of his marbles to Jamie, so he gave 30/5 = 6 marbles to Jamie.\nHe also gave 10 marbles to Donald.\nIn total, he gave 6+10 = 16 marbles.\nHe started with 30 marbles, so he has 30-16 = 14 marbles left.\n#### 14\n\n",
+   "right": true
+  },
+  {
+   "question": 540,
+   "kept": "Sally's bank account increased by $420 - $200 = $<<420-200=220>>220\nHer wage should have been $300, but her bank account only increased by $220, so $300 - $220 = $<<300-220=80>>80 were withheld from her wage.\n#### 80\n\n",
+   "text": "Sally's bank account increased by $420 - $200 = <<420-200=220>>220.\nSally's wage was withheld by $300 - $220 = <<300-220=80>>80.\n#### 80\n\n",
+   "right": true
+  },
+  {
+   "question": 642,
+   "kept": "The choir will sing \"Deck the Halls\" twice, which is 2 * 150 = <<2*150=300>>300 seconds\nThey will also sing \"Jingle Bells\" once, which is 240 seconds\nIn total, they will be caroling for 300 + 240 = <<300+240=540>>540 seconds\n#### 540\n\n",
+   "text": "The choir plans to sing \"Deck the Halls\" twice, which is 150 seconds * 2 = <<150*2=300>>300 seconds.\nThey also plan to sing \"Jingle Bells\" once, which is 240 seconds long.\nIn total, they will be caroling for 300 seconds + 240 seconds = <<300+240=540>>540 seconds.\nSince there are 60 seconds in a minute, they will be caroling for 540 seconds / 60 = <<540/60=9>>9 minutes.\n#### 9\n\n",
+   "right": false
+  },
+  {
+   "question": 664,
+   "kept": "Audrey got 70*0.6=<<70*0.6=42>>42 questions correct on the first test.\nShe needs to get 70*0.7=<<70*0.7=49>>49 questions correct in total.\nSo she needs to get 49-42=<<49-42=7>>7 questions correct on the second test.\n#### 7\n\n",
+   "text": "She needs to get 70% of the total questions correct to move on to the 7th grade. The total number of questions is 70 + 40 = <<70+40=110>>110.\n70% of 110 is 0.70 * 110 = <<0.70*110=77>>77.\nOn the first test, she got 60% of 70 questions correct, which is 0.60 * 70 = <<0.60*70=42>>42.\nShe needs to get 77 - 42 = <<77-42=35>>35 questions correct on the second test.\n#### 35\n\n",
+   "right": true
+  },
+  {
+   "question": 705,
+   "kept": "Every two months the price increases by 20/100*20=$<<20/100*20=4>>4\nAfter 36 months there would be 36/2=<<36/2=18>>18 two month periods\nSo the price would increase 18*4=$<<18*4=72>>72\nThat means the price would be 20+72=$<<20+72=92>>92\n#### 92\n\n",
+   "text": "\nAfter 2 months, the price increases by 20% of $20, which is 20*0.2=$<<20*0.2=4>>4\nSo the price after 2 months is $20+$4=$<<20+4=24>>24\nAfter 4 months, the price increases by 20% of $20, which is 20*0.2=$<<20*0.2=4>>4\nSo the price after 4 months is $24+$4=$<<24+4=28>>28\nAfter 6 months, the price increases by 20% of $20, which is 20*0.2=$<<20*0.2=4>>4\nSo the price after 6 months is $28+$4=$<<28+4=32>>32\nAfter 8 months, the price increases by 20% of $20, which is 20*0.2=$<<20*0.2=4>>4\nSo the price after 8 months is $32+$4=$<<32",
+   "right": false
+  },
+  {
+   "question": 716,
+   "kept": "Walter collected $500 + $1500 = $<<500+1500=2000>>2000\nHis friend is going to give him $200, so Walter has collected $2000 + $200 = $<<2000+200=2200>>2200\nHis lawyer is going to donate three times as much as everyone else, so his lawyer is going to donate $2200 * 3 = $<<2200*3=6600>>6600\n#### 6600\n\n",
+   "text": "\nWalter collected $500 from his neighbors and $1500 from the online fund, so he collected a total of $500 + $1500 = $<<500+1500=2000>>2000.\nHis lawyer offers to donate three times as much as everyone else, so the lawyer will donate 3 * $2000 = $<<3*2000=6000>>6000.\nWalter's lawyer is going to contribute $6000.\n#### 6000\n\n",
+   "right": false
+  },
+  {
+   "question": 732,
+   "kept": "Emma is 16 years older than Mia, so Emma is 40 + 16 = <<40+16=56>>56 years old.\nThe average of their ages is (40 + 56) / 2 = <<(40+56)/2=48>>48\n#### 48\n\n",
+   "text": "If Mia is 40 years old and 16 years younger than Emma, then Emma is 40 + 16 = <<40+16=56>>56 years old.\nThe sum of their ages is 40 + 56 = <<40+56=96>>96\nThe average of their ages is 96 / 2 = <<96/2=48>>48\n#### 48\n\n",
+   "right": true
+  },
+  {
+   "question": 733,
+   "kept": "The total cost of candies of type A is 7 * $0.5 = $<<7*0.5=3.5>>3.5\nThe total cost of candies of type B is 10 * $0.75 = $<<10*0.75=7.5>>7.5\nThe total cost of all candies is $3.5 + $7.5 = $<<3.5+7.5=11>>11\nAdam paid $15, so his change is $15 - $11 = $<<15-11=4>>4\n#### 4\n\n",
+   "text": "The cost of 7 candies of type A is 7*$0.5=$<<7*0.5=3.5>>3.5.\nThe cost of 10 candies of type B is 10*$0.75=$<<10*0.75=7.5>>7.5.\nThe total cost of the candies is $3.5 + $7.5 = $<<3.5+7.5=11>>11.\nAdam paid $15, so he received $15 - $11 = $<<15-11=4>>4 in change.\n#### 4\n\n",
+   "right": true
+  },
+  {
+   "question": 985,
+   "kept": "Colby completes 50 - 10 = <<50-10=40>>40 packages per hour.\nHe completes 40 packages/hour * $0.20/package = $<<40*0.20=8>>8 per hour.\nIn a typical eight-hour workday, he earns $8/hour * 8 hours/day = $<<8*8=64>>64.\n#### 64\n\n",
+   "text": "\nColby completes 50 - 10 = <<50-10=40>>40 packages per hour.\nIn an eight-hour workday, he completes 40 packages/hour * 8 hours = <<40*8=320>>320 packages.\nHis earnings for the day are 320 packages * $0s/package = $<<320*0.20=64>>64.\nColby earns $64 in a typical eight-hour workday.\n#### 64\n\n",
+   "right": true
+  },
+  {
+   "question": 1082,
+   "kept": "The fog bank covers 3 miles in 10 minutes, so it will take 10/3 minutes to cover 1 mile.\nTo cover the whole city, it will take 10/3 * 42 = <<10/3*42=140>>140 minutes.\n#### 140\n\n",
+   "text": "The city is 42 miles across.\nIt takes 10 minutes to cover 3 miles.\nThe number of 3-mile segments in 42 miles is 42 miles / 3 miles = <<42/3=14>>14 segments.\nIt will take 14 segments * 10 minutes per segment = <<14*10=140>>140 minutes.\nThe fog bank will take 140 minutes to cover the whole city.\n#### 140\n\n",
+   "right": true
+  },
+  {
+   "question": 1090,
+   "kept": "4 times the number of coffee mugs in the teacher's lounge is 4x.\nEight more than four times the number of coffee mugs in the teacher's lounge is 4x+8.\nWe can set up the equation 4x+8=40.\nSubtracting 8 from both sides gives 4x=32.\nDividing both sides by 4 gives x=8.\nThere are 8 coffee mugs in the teacher's lounge.\n#### 8\n\n",
+   "text": "Let's represent the number of coffee mugs in the teacher's lounge as x.\nAccording to the given information, 4 times the number of coffee mugs plus 8 is equal to 40.\nSo, 4x + 8 = 40.\nSubtracting 8 from both sides of the equation, we get 4x = 32.\nDividing both sides by 4, we find x = 8.\nTherefore, there are 8 coffee mugs in the teacher's lounge.\n#### 8\n\n",
+   "right": true
+  },
+  {
+   "question": 1123,
+   "kept": "Sophia's car can travel 100 miles on 4 gallons of gas, so it can travel 100/4 = 25 miles per gallon.\nHer car's tank holds 12 gallons of gas, so it can travel 25*12 = <<25*12=300>>300 miles on a single tank of gas.\n#### 300\n\n",
+   "text": "Sophia's car can go 12 gallons * 100 miles / 4 gallons = <<12*100/4=300>>300 miles on a single tank of gas.\n#### 300\n\n",
+   "right": true
+  },
+  {
+   "question": 1203,
+   "kept": "Carlos will pay $30/hour * 3 hours = $<<30*3=90>>90 for the canoe rental.\nBenji will pay $18/hour * 5 hours = $<<18*5=90>>90 for the raft rental.\nTogether, they will pay $90 + $90 = $<<90+90=180>>180 for their rentals.\n#### 180\n\n",
+   "text": "Carlos will pay $30/hour * 3 hours = $<<30*3=90>>90 for the canoe.\nBenji will pay $18/hour * 5 hours = $<<18*5=90>>90 for the raft.\nTogether, they will pay $90 + $90 = $<<90+90=180>>180 for their rentals.\n#### 180\n\n",
+   "right": true
+  },
+  {
+   "question": 1213,
+   "kept": "If Isaias plans to sell 3/5 of the 300 chickens, he plans to sell 3/5*300 = <<3/5*300=180>>180 chickens.\nIf he wants to make a profit of $2000, and he sells each chicken for $50, then he needs to make $2000/$50 = <<2000/50=40>>40 sales.\nIf he plans to make 40 sales by selling 180 chickens, then he bought each chicken for $50/40 = $<<50/40=1.25>>1.25\nIsaias bought each chicken for $1.25\n#### 1.25\n\n",
+   "text": "Isaias plans to sell 3/5 of his 300 chickens, which is 3/5*300 = <<3/5*300=180>>180 chickens.\nIf he sells each chicken for $50, he will earn 180*$50 = $<<180*50=9000>>9000.\nTo make a profit of $2000, Isaias must have spent $9000-$2000 = $<<9000-2000=7000>>7000 on the chickens he took to the market.\n#### 7000\n\n",
+   "right": true
+  },
+  {
+   "question": 1220,
+   "kept": "The cost of the apples is 3 * $1.50 = $<<3*1.50=4.50>>4.50\nThe cost of the oranges is 5 * $0.80 = $<<5*0.80=4.00>>4.00\nThe cost of the peaches is 6 * $0.75 = $<<6*0.75=4.50>>4.50\nThe total cost of all the fruit is $4.50 + $4.00 + $4.50 = $<<4.50+4+4.50=13.00>>13.00\nVerna gave $20, so her change is $20 - $13.00 = $<<20-13=7.00>>7.00\n#### 7\n\n",
+   "text": "The cost of the apples is 3 * $1.50 = $<<3*1.50=4.50>>4.50.\nThe cost of the oranges is 5 * $0.80 = $<<5*0.80=4.00>>4.00.\nThe cost of the peaches is 6 * $0.75 = $<<6*0.75=4.50>>4.50.\nThe total cost of the fruit is $4.50 + $4.00 + $4.50 = $<<4.50+4.00+4.50=13.00>>13.00.\nVerna gave $20, so her change is $20 - $13 = $<<20-13=7>>7.00.\n#### 7\n\n",
+   "right": true
+  },
+  {
+   "question": 1258,
+   "kept": "One red car costs $4, so 5 red cars cost 5*4 = $<<5*4=20>>20\nOne action figure costs $5, so 3 action figures cost 3*5 = $<<3*5=15>>15\nThe doll costs as much as 3 action figures and one red car, so the doll costs 15+4 = $<<15+4=19>>19\nThe total cost of all the toys is 20+15+19 = $<<20+15+19=54>>54\n#### 54\n\n",
+   "text": "The doll costs 3*5 = $<<3*5=15>>15\nOne red car costs 4 dollars\nThe total cost of the red cars is 5*4 = $<<5*4=20>>20\nThe total cost of the action figures is 3*5 = $<<3*5=15>>15\nThe total cost of all the toys is 15+15+15 = $<<15+15+15=45>>45\n#### 45\n\n",
+   "right": false
+  }
+ ]
+}

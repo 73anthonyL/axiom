@@ -1,0 +1,86 @@
+{
+ "models": 6389,
+ "median change of rank": {
+  "estimate": 28.0,
+  "drawn, 95%": [
+   28.0,
+   29.0
+  ]
+ },
+ "% that move 100 places or more": {
+  "estimate": 13.9,
+  "drawn, 95%": [
+   13.6,
+   14.2
+  ]
+ },
+ "leave the first 100": {
+  "estimate": 20,
+  "drawn, 95%": [
+   17.0,
+   24.0
+  ]
+ },
+ "first ten after": [
+  {
+   "model": "SF-Foundation__Ein-70B-v2",
+   "place before": 1,
+   "average": 81.29,
+   "estimate": 82.26
+  },
+  {
+   "model": "freewheelin__free-evo-qwen72b-v0.8",
+   "place before": 2,
+   "average": 81.28,
+   "estimate": 82.25
+  },
+  {
+   "model": "freewheelin__free-evo-qwen72b-v0.8-re",
+   "place before": 3,
+   "average": 81.28,
+   "estimate": 82.25
+  },
+  {
+   "model": "davidkim205__Rhea-72b-v0.5",
+   "place before": 4,
+   "average": 81.22,
+   "estimate": 82.16
+  },
+  {
+   "model": "MTSAIR__MultiVerse_70B",
+   "place before": 6,
+   "average": 80.98,
+   "estimate": 81.84
+  },
+  {
+   "model": "davidkim205__Rhea-72b-v0.2",
+   "place before": 7,
+   "average": 80.95,
+   "estimate": 81.75
+  },
+  {
+   "model": "davidkim205__Rhea-72b-v0.4",
+   "place before": 5,
+   "average": 81.09,
+   "estimate": 81.69
+  },
+  {
+   "model": "davidkim205__Rhea-72b-v0.3",
+   "place before": 8,
+   "average": 80.85,
+   "estimate": 81.37
+  },
+  {
+   "model": "SF-Foundation__Ein-72B-v0.11",
+   "place before": 9,
+   "average": 80.81,
+   "estimate": 81.35
+  },
+  {
+   "model": "binbi__Ein-72B-v0.1",
+   "place before": 11,
+   "average": 80.79,
+   "estimate": 81.27
+  }
+ ]
+}

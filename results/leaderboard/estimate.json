@@ -1,0 +1,95 @@
+{
+ "test 1, finished answers": {
+  "models": {
+   "Qwen__Qwen1.5-1.8B-Chat": {
+    "finished": 48,
+    "right": 4,
+    "right %": 8.3,
+    "expected %": 14.7,
+    "control": [
+     24,
+     6,
+     9,
+     19
+    ]
+   },
+   "google__gemma-2b-it": {
+    "finished": 48,
+    "right": 0,
+    "right %": 0.0,
+    "expected %": 2.7,
+    "control": [
+     24,
+     4,
+     0,
+     20
+    ]
+   },
+   "h2oai__h2o-danube2-1.8b-chat": {
+    "finished": 48,
+    "right": 7,
+    "right %": 14.6,
+    "expected %": 23.2,
+    "control": [
+     24,
+     9,
+     7,
+     20
+    ]
+   },
+   "microsoft__Phi-3-mini-4k-instruct": {
+    "finished": 48,
+    "right": 30,
+    "right %": 62.5,
+    "expected %": 68.0,
+    "control": [
+     24,
+     20,
+     18,
+     16
+    ]
+   },
+   "stabilityai__stablelm-2-zephyr-1_6b": {
+    "finished": 48,
+    "right": 17,
+    "right %": 35.4,
+    "expected %": 35.6,
+    "control": [
+     24,
+     9,
+     10,
+     19
+    ]
+   }
+  },
+  "answers": 240,
+  "right %": 24.2,
+  "expected %": 28.8,
+  "difference": -4.7,
+  "interval": [
+   -8.8,
+   -0.4
+  ]
+ },
+ "test 2, Llama-3-70B-Instruct": {
+  "score": 85.4,
+  "estimate": 90.6,
+  "rerun by Abacus AI": 90.9
+ },
+ "test 3, hidden answers": {
+  "answers": 391471,
+  "right %": 38.49,
+  "expected %": 38.48,
+  "AUC": 0.937
+ },
+ "models": 6447,
+ "gain": {
+  "median": 2.15,
+  "5 points or more": [
+   1327,
+   20.6
+  ],
+  "10 points or more": 277,
+  "largest": 80.9
+ }
+}

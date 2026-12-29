@@ -8,7 +8,8 @@ axiom answers in that order, and only accuses the paper when nothing else explai
 The benchmark's own grader can be wrong too. `axiom-graders`, a command and a
 [GitHub Action](docs/graders.md#as-a-check-of-pull-requests), tests graders without a language model. It found that
 [8.6% of the questions of NQ-Open](#is-the-benchmarks-grader-right) can never be marked right in lm-evaluation-harness.
-And [8.5 million saved answers](#how-much-damage-can-one-grading-bug-do) show what one such bug did to a public leaderboard.
+And [8.5 million saved answers](#how-much-damage-can-one-grading-bug-do) show what one such bug did to a public leaderboard:
+an estimated 20 of its first 100 models would not have been there.
 
 | Step | What happens | Verdict if it explains the miss |
 |---|---|---|
@@ -182,8 +183,23 @@ published the tokens of every answer, and the ":" is still in them.
 | Answers where my copy of the grader gives the leaderboard's verdict | 100% |
 | Models that lost at least one point because a right answer was written as `####5` or `#### $5` | 246 |
 
-One of those went from 53.3% to 1.0% for a missing space. The rules and a prediction were committed before the main run.
-A cut answer is a lost chance, not always a lost point: [docs/prereg/leaderboard.md](docs/prereg/leaderboard.md).
+One of those went from 53.3% to 1.0% for a missing space.
+
+**What were the cut answers worth?** A cut answer is a lost chance, not always a lost point. A Rasch model, the usual one for exams, was
+fitted on the answers that were not cut and gives every cut answer its chance of being right.
+
+| Estimate | |
+|---|---|
+| Points lost on GSM8K, typical model | **2.15** |
+| Models that lost 5 points or more | 20.6% |
+| Change of place on the whole leaderboard, typical model | 28 of 6,389 |
+| Models of the first 100 that leave the first 100 | **20** (17 to 24) |
+
+To test it, five small models finished 240 of their cut answers on a laptop. 24.2% were right and the estimate expected 28.8%, so it is probably a
+little too high. The registered limit was 10 points. Two of my five predictions missed: I expected fewer models to lose 5 points, and larger
+changes of place. Rules, predictions and results: [docs/prereg/leaderboard.md](docs/prereg/leaderboard.md).
+
+To look up a model, open [docs/index.html](docs/index.html) in a browser after cloning.
 
 ## What it cannot do
 

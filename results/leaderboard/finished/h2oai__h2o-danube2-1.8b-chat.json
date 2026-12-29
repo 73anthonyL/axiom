@@ -1,0 +1,446 @@
+{
+ "model": "h2oai__h2o-danube2-1.8b-chat",
+ "source": "mlx/h2o-danube2-1.8b-chat-4bit",
+ "official score": 380,
+ "cut": 172,
+ "finished": 48,
+ "now right": 7,
+ "control": 24,
+ "control same verdict": 20,
+ "control right before": 9,
+ "control right now": 7,
+ "answers": [
+  {
+   "question": 2,
+   "kept": "First, let's find out how much weight the delivery truck alone can carry. We know that the combined weight of the truck and the empty truck is 3755 pounds. So, the weight of the empty truck is 3755 pounds - 15 pounds (the weight of each box) = 3740 pounds.\n\nNow, we need to find out how many boxes can be loaded onto the truck without exceeding the bridge's weight limit of 5000 pounds. To do this, we divide the bridge's weight limit by the weight of the empty truck",
+   "text": "First, let's find out how much weight the delivery truck alone can carry. We know that the combined weight of the truck and the empty truck is 3755 pounds. So, the weight of the empty truck is 3755 pounds - 15 pounds (the weight of each box) = 3740 pounds.\n\nNow, we need to find out how many boxes can be loaded onto the truck without exceeding the bridge's weight limit of 5000 pounds. To do this, we divide the bridge's weight limit by the weight of the empty truck:\n\n5000 pounds / 3740 pounds = 1.375\n\nSince the number of boxes cannot be a fraction, we round down to the nearest whole number. Therefore, the maximum number of boxes that can be loaded onto the truck without exceeding the bridge's weight limit is 1.\n\n#### 1\n\n",
+   "right": false
+  },
+  {
+   "question": 37,
+   "kept": "First find the cost of the haircut",
+   "text": "First find the cost of the haircut: $30/inch * 8 inches = $<<30*8=240>>240\nThen find the cost of the color: $40/color * 1 color = $<<40*1=40>>40\nThen add the cost of the haircut and color to find the total cost: $240 + $40 = $<<240+40=280>>280\n#### 280",
+   "right": false
+  },
+  {
+   "question": 92,
+   "kept": "The value of the house increased by 150% which means the house is now worth $80,000 + ($80,000 * 150%) = $80,000 + $120,000 = $200,000\nJosh put in $50,000 in repairs so his total investment is $80,000 + $50,000 = $130,000\nTo find his profit we subtract his investment from the increased value",
+   "text": "The value of the house increased by 150% which means the house is now worth $80,000 + ($80,000 * 150%) = $80,000 + $120,000 = $200,000\nJosh put in $50,000 in repairs so his total investment is $80,000 + $50,000 = $130,000\nTo find his profit we subtract his investment from the increased value: $200,000 - $130,000 = $<<200000-130000=70000>>70,000\n#### 70000\n\n",
+   "right": true
+  },
+  {
+   "question": 122,
+   "kept": "First convert the kitchen floor area into square feet",
+   "text": "First convert the kitchen floor area into square feet: 200 SqFt * 12.0764 = 2440.12\nThen multiply the area of the kitchen floor by the cost per square foot: 2440.12 * 12 = $29,962.24\n#### 29962.24",
+   "right": false
+  },
+  {
+   "question": 142,
+   "kept": "If it takes Wayne four minutes to be driven to the theater, then the time it takes Bernadette to be driven to the theater is 4 * 4 = <<4*4=16>>16 minutes.\nSince Wayne is staying at a hotel close to the premiere theater, he will take 4 minutes to travel there.\nBernadette is staying at her high-rise apartment, so it will take her 16 minutes to travel to the theater.\nTo determine how much earlier Bernadette should leave than Wayne, we need to find out when they will both arrive at the theater.\nIf Wayne takes 4 minutes to travel to the theater, he will arrive 4 minutes after leaving the hotel.\nIf Bernadette takes 16 minutes to travel to the theater, she will arrive 16 minutes after leaving her apartment.\nTo find out how much earlier Bernadette should leave, we subtract the time she will arrive from the time Wayne will arrive",
+   "text": "If it takes Wayne four minutes to be driven to the theater, then the time it takes Bernadette to be driven to the theater is 4 * 4 = <<4*4=16>>16 minutes.\nSince Wayne is staying at a hotel close to the premiere theater, he will take 4 minutes to travel there.\nBernadette is staying at her high-rise apartment, so it will take her 16 minutes to travel to the theater.\nTo determine how much earlier Bernadette should leave than Wayne, we need to find out when they will both arrive at the theater.\nIf Wayne takes 4 minutes to travel to the theater, he will arrive 4 minutes after leaving the hotel.\nIf Bernadette takes 16 minutes to travel to the theater, she will arrive 16 minutes after leaving her apartment.\nTo find out how much earlier Bernadette should leave, we subtract the time she will arrive from the time Wayne will arrive: 4 - 16 = -12 minutes.\nSince we can't have a negative time, we take the absolute value of the difference: |-12| = 12 minutes.\nTherefore, Bern",
+   "right": false
+  },
+  {
+   "question": 160,
+   "kept": "Adam needs to grow 4 feet - 40 inches = <<4*12-40=36>>36 inches to reach the minimum height. To convert inches to feet, divide by 12",
+   "text": "Adam needs to grow 4 feet - 40 inches = <<4*12-40=36>>36 inches to reach the minimum height. To convert inches to feet, divide by 12: 36 / 12 = <<36/12=3>>3 feet. So, it will take 36 / 3 = <<36/3=12>>12 years for Adam to grow 4 feet.\n#### 12",
+   "right": false
+  },
+  {
+   "question": 212,
+   "kept": "First convert the lengths of the two movies to minutes",
+   "text": "First convert the lengths of the two movies to minutes:\nThe first movie is 1.3 * 60 = 81 minutes long.\nThe second movie is 2.5 * 60 = 150 minutes long.\nThe total length of the two movies is 81 + 150 = <<81+150=231>>231 minutes.\nThe answer is 231 minutes.\n#### 231",
+   "right": false
+  },
+  {
+   "question": 225,
+   "kept": "First convert the amount of power Ada's new device uses per day into kilowatts by dividing 2 kilowatts by 1000",
+   "text": "First convert the amount of power Ada's new device uses per day into kilowatts by dividing 2 kilowatts by 1000: 2 kilowatts / 1000 = 0.02 kilowatts.\nNow add the device's power to Ada's original power to find the total power she uses per day: 12 kilowatts + 0.02 kilowatts = 12.02 kilowatts.\nNow multiply the total power per day by the number of days in a week to express the total weekly power in kilowatts: 12.02 kilowatts/day * 7 days/week = 84.24 kilowatts/week.\nNow multiply Ada's weekly power by the cost per kilowatt-hour to find the cost of her electric bill: 84.24 kilowatts/week * $1.50/kilowatt-hour = $125.64/week.\nNow subtract Ada's original weekly electric bill from her new weekly electric bill to find the difference: $125.64",
+   "right": false
+  },
+  {
+   "question": 227,
+   "kept": "Let's assume the original price of the tattered jeans is T dollars.\nThe price of the jogger jeans is T-$6.\nCole saved 1/3 of the total savings from the jogger jeans, which is (T-$6)/3 = ($T-$6)/3 = T/3 - $2.\nHe also saved the rest of the total savings, which is 2/3 of the total savings, from the tattered jeans, which is (T) * 2/3 = T/3.\nSo we know that T/3 - $2 = T/3 = T/3 * 3/2 = $T/9.\nWe can set up an equation to solve for T",
+   "text": "Let's assume the original price of the tattered jeans is T dollars.\nThe price of the jogger jeans is T-$6.\nCole saved 1/3 of the total savings from the jogger jeans, which is (T-$6)/3 = ($T-$6)/3 = T/3 - $2.\nHe also saved the rest of the total savings, which is 2/3 of the total savings, from the tattered jeans, which is (T) * 2/3 = T/3.\nSo we know that T/3 - $2 = T/3 = T/3 * 3/2 = $T/9.\nWe can set up an equation to solve for T: T - $2 = $T/9.\nMultiplying both sides of the equation by 9, we get 9T - 18 = T.\nSubtracting T from both sides, we get 8T - 18 = 0.\nAdding 18 to both sides, we get 8T = 18.\nDividing both sides by 8, we get T = 2.\nSo the original price of the",
+   "right": false
+  },
+  {
+   "question": 298,
+   "kept": "First find the total number of fruits in the clusters",
+   "text": "First find the total number of fruits in the clusters: 6 clusters * 20 fruits/cluster = 120 fruits\nThen add the number of fruits on the bushes to find the total: 120 fruits + 67 fruits = <<120+67=187>>187 fruits\n#### 187\n\n",
+   "right": true
+  },
+  {
+   "question": 321,
+   "kept": "First find the distance John drives to work and back each day by multiply the one way distance by two",
+   "text": "First find the distance John drives to work and back each day by multiply the one way distance by two: 30 miles * 2 = 60 miles. Then multiply that value by the number of days he works in a week: 60 miles * 5 days = <<60*5=300>>300 miles. Then multiply the number of miles driven each week by the number of weeks in a year to find the total number of miles driven in a year: 300 miles * 52 weeks = <<300*52=15600>>15600 miles. Multiply the number of miles driven each week by the cost per mile to find the cost of the miles driven each week: 15600 miles * $2 per mile = $<<15600*2=31200>>31200. Multiply the number of weeks in a year by the cost per week to find the total cost of the driving service: $31200 * 52 weeks = $<<31200*52=156800>>156",
+   "right": false
+  },
+  {
+   "question": 401,
+   "kept": "Total people at the party",
+   "text": "Total people at the party: 25 men + 15 women = 40 people\nTotal people at the party: 40 people\n1/4 of the total people left: 40/4 = 10 people\n10 people left the party: 25-10 = 15 people\n15 people stayed at the party: 22 men + 15 women = 37 people\n15 women left the party: 15 women - 10 women = 5 women\n#### 5\n\n",
+   "right": false
+  },
+  {
+   "question": 427,
+   "kept": "Total number of fruits in the basket is 25. There is 1 bad orange but 20% of (25-1) = 24 oranges are grown. So, 24*(20/100) = 4.8 oranges are unripe. Sour oranges are 2(24/100) = 4.8. Good oranges are 25 - 4.8 - 4.8 - 24 = 1.2. Hence, there are 1.2*5 = <<1.2*5=6>>6 good oranges.\n\n### 10.1.1",
+   "text": "Total number of fruits in the basket is 25. There is 1 bad orange but 20% of (25-1) = 24 oranges are grown. So, 24*(20/100) = 4.8 oranges are unripe. Sour oranges are 2(24/100) = 4.8. Good oranges are 25 - 4.8 - 4.8 - 24 = 1.2. Hence, there are 1.2*5 = <<1.2*5=6>>6 good oranges.\n\n### 10.1.1: How Many Pencils?\n\n1. A store has 100 pencils. 20% of them are defective. How many pencils are defective?\n\n1. 20\n2. 40\n3. 60\n4. 80\n\n#### 20\n\n1. A store has 100 pencils. 20% of them are defective. How many pencils are defective?\n\n1",
+   "right": false
+  },
+  {
+   "question": 466,
+   "kept": "Let's assume the number of pencils in the box is P. Since there are 4 pencils missing, then P - 4 represents the actual number of pencils in the box.\nWe know that P - 4 = 20 (since there are 20 pencils in the box).\nAdding 4 to both sides of the equation, we get P = 20 + 4 = <<20+4=24>>24.\nNow, let's find out how many pairs of pencils are in the box. A pair consists of 2 pencils.\nTo find the number of pairs, we divide the total number of pencils by 2",
+   "text": "Let's assume the number of pencils in the box is P. Since there are 4 pencils missing, then P - 4 represents the actual number of pencils in the box.\nWe know that P - 4 = 20 (since there are 20 pencils in the box).\nAdding 4 to both sides of the equation, we get P = 20 + 4 = <<20+4=24>>24.\nNow, let's find out how many pairs of pencils are in the box. A pair consists of 2 pencils.\nTo find the number of pairs, we divide the total number of pencils by 2: 24 / 2 = 12.\nTherefore, there are 12 pairs of pencils in the box.\n#### 12\n\n",
+   "right": false
+  },
+  {
+   "question": 483,
+   "kept": "Let's assume the number of sheep on Lee's farm is S and the number of geese is G. We know that each sheep has 1 leg and each goose has 2 legs, so we can set up the following equations based on the given information",
+   "text": "Let's assume the number of sheep on Lee's farm is S and the number of geese is G. We know that each sheep has 1 leg and each goose has 2 legs, so we can set up the following equations based on the given information:\nS + G = 70 (total number of animal legs)\nS + G = 20 (total number of animal heads)\nWe can solve this system of equations by subtracting the first equation from the second equation to eliminate G:\n(20 - 70) * (S + G) = -70\n-50 * (S + G) = -70\nS + G = 50\nSo, the number of sheep on Lee's farm is S = 50 - G.\nSince each sheep has 1 leg, the total number of sheep legs is equal to the number of sheep:\n50S = 70\nS = 70/50\nS = 1.4\nSince the number of sheep cannot be a fraction, we know that G must be 50 - 1.4 = 48.5.\nSo, the number of",
+   "right": false
+  },
+  {
+   "question": 512,
+   "kept": "At 8",
+   "text": "At 8:00, 5000 people lined up.\n5000 * 2/5 = 2000 people voted by midday.\nSo, 5000 - 2000 = 3000 people remained.\n2/3 of the remaining people voted, so 2/3 * 3000 = 2000 people voted.\nTherefore, 3000 - 2000 = 1000 people did not vote by 16:00.\n#### 1000\n\n",
+   "right": true
+  },
+  {
+   "question": 556,
+   "kept": "Let's call the smallest angle x degrees. Then the two angles are x + 2 degrees and 3x degrees. The sum of these three angles is 180 degrees.\nWe can write an equation to represent this",
+   "text": "Let's call the smallest angle x degrees. Then the two angles are x + 2 degrees and 3x degrees. The sum of these three angles is 180 degrees.\nWe can write an equation to represent this: x + (x + 2) + (3x) = 180\nCombining like terms, we get 5x + 2 = 180\nSubtracting 2 from both sides, we get 5x = 178\nDividing both sides by 5, we get x = 37.2\nThe largest angle is 37.2 degrees x 2 = 74.4 degrees.\n#### 74.4\n\n",
+   "right": false
+  },
+  {
+   "question": 594,
+   "kept": "First find the total number of legs of the spiders",
+   "text": "First find the total number of legs of the spiders: 80 spiders * 8 legs / spider = 640 legs\nThen find the total number of legs of the insects: 90 insects * 6 legs / insect = 540 legs\nThen find the total number of legs of the mutant invertebrates: 3 mutant invertebrates * 10 legs / mutant invertebrate = 30 legs\nThen add each number to find the total number of legs: 640 legs + 540 legs + 30 legs = 1010 legs\n#### 1010",
+   "right": false
+  },
+  {
+   "question": 602,
+   "kept": "First find the number of hours spent with patients",
+   "text": "First find the number of hours spent with patients: 500 people * 24 minutes / hour = <<500*24/60=120>>120 hours\nThen multiply that by the number of hours per visit to find the total number of hours spent with patients: 120 hours * 500 people = <<120*500=60000>>6000 hours\nThen multiply the number of hours per visit by the number of visits per day to find the total number of hospital charges: 6000 hours * $150/hour = $<<6000*150=900000>>900,000\nThen multiply the total number of patients by the hospital's profit per visit to find the total profit: 500 patients * $900,000 profit/patient = $<<500*900000=450000000>>450,000,000\n#### 450000000",
+   "right": false
+  },
+  {
+   "question": 606,
+   "kept": "First find the number of points Amy earns from the true/false questions",
+   "text": "First find the number of points Amy earns from the true/false questions: 20 questions * 90% = 18 points\nThen find the number of points Amy earns from the multiple-choice questions: 10 questions * 1 point/question = <<10*1=10>>10 points\nThen find the number of points Amy earns from the long-answer questions: 5 questions * 5 points/question = <<5*5=25>>25 points\nThen add up the number of points Amy earns from each type of question to find her total score: 10 points + 18 points + 25 points = <<10+18+25=53>>53 points\n#### 53",
+   "right": false
+  },
+  {
+   "question": 621,
+   "kept": "First, let's calculate the cost of the croissants",
+   "text": "First, let's calculate the cost of the croissants: 5 croissants * $3.00 per croissant = $15.00\nNext, let's calculate the cost of the cinnamon rolls: 4 cinnamon rolls * $2.50 per cinnamon roll = $10.00\nThen, let's calculate the cost of the mini quiches: 3 mini quiches * $4.00 per mini quiche = $12.00\nNow, let's calculate the cost of the blueberry muffins: 13 muffins * $1.00 per muffin = $13.00\nFinally, let's calculate the total cost of the purchase: $15.00 (croissants) + $10.00 (cinnamon rolls) + $12.00 (mini quiches) + $13.00 (blueberry muffins) = $50.00\nSince Marcus's purchase is $50.00, and he has a 10% discount because of his loyalty card, we can",
+   "right": false
+  },
+  {
+   "question": 623,
+   "kept": "First, let's determine the total number of stuffed animals Bubbles currently owns. She has",
+   "text": "First, let's determine the total number of stuffed animals Bubbles currently owns. She has:\n\n3 stuffed puppies x 4 = 12 stuffed puppies\n5 stuffed koalas x 4 = 20 stuffed koalas\n2 stuffed zebras x 4 = 8 stuffed zebras\n4 stuffed frogs x 4 = 16 stuffed frogs\n\nAdding these up, Bubbles has a total of 12 + 20 + 8 + 16 = 56 stuffed animals.\n\nNow, let's determine the total number of stuffed animals Bubbles wants to buy. She wants 30% of her total to be goats. To find out how many goats she needs, we can set up the equation:\n\n0.30 * 56 = 16.8 goats\n\nSince Bubbles can't buy a fraction of a goat, she'll need to buy 17 goats.\n\nNow, let's determine the total number of stuffed animals she needs to buy. She needs 17 goats, so she needs 17 goats x ",
+   "right": false
+  },
+  {
+   "question": 625,
+   "kept": "First, let's calculate the total amount Janeth owes after returning the loan with an additional 10%.\n\nThe original loan amount is $2000.\nAdditional amount to return is 10% of $2000, which is 0.10 * $2000 = $200.\nSo, the total amount Janeth owes is $2000 + $200 = $2200.\n\nNow, let's calculate the monthly payment. Janeth pays $165 every month for 12 months.\nTotal payments made over 12 months = $165 * 12 = $2000.\n\nTo find out the remaining balance, subtract the total payments made from the total amount owed",
+   "text": "First, let's calculate the total amount Janeth owes after returning the loan with an additional 10%.\n\nThe original loan amount is $2000.\nAdditional amount to return is 10% of $2000, which is 0.10 * $2000 = $200.\nSo, the total amount Janeth owes is $2000 + $200 = $2200.\n\nNow, let's calculate the monthly payment. Janeth pays $165 every month for 12 months.\nTotal payments made over 12 months = $165 * 12 = $2000.\n\nTo find out the remaining balance, subtract the total payments made from the total amount owed:\nRemaining balance = Total amount owed - Total payments made\nRemaining balance = $2200 - $2000\nRemaining balance = $200\n\nSo, Janeth's remaining balance after 12 months is $200.",
+   "right": false
+  },
+  {
+   "question": 677,
+   "kept": "First, let's add up all the pets Melissa needs to groom this week",
+   "text": "First, let's add up all the pets Melissa needs to groom this week: 8 dogs + 5 cats + 3 birds + 12 horses = 26 pets\nNow, let's divide this number by the number of days in the week: 26 pets / 7 days = 3.857 pets/day\nSince we can't have a fraction of a pet, we'll round down to 3 pets per day.\nNow, let's calculate the total number of animals she'll groom each day: 3 pets/day * 7 days/week = 21 animals/week\n#### 21\n\n",
+   "right": false
+  },
+  {
+   "question": 687,
+   "kept": "First we find how many fish have red stripes by multiplying the total number of fish by one-third",
+   "text": "First we find how many fish have red stripes by multiplying the total number of fish by one-third: 66 * 1/3 = <<66*1/3=22>>22 fish.\nThen we find the number of fish that do not have red stripes by subtracting this number from the total number of fish: 66 - 22 = <<66-22=44>>44 fish.\nNext we find how many fish have blue stripes by multiplying the number of remaining fish by five: 44 * 5/11 = <<44*5/11=20>>20 fish.\nThen we find the number of fish that have red and blue stripes by adding the number of fish with red stripes and the number of fish with blue stripes: 22 + 20 = <<22+20=42>>42 fish.\n#### 42",
+   "right": true
+  },
+  {
+   "question": 740,
+   "kept": "First, let's add up the number of seashells that Tom, Nancy, and Benny found",
+   "text": "First, let's add up the number of seashells that Tom, Nancy, and Benny found: 214 + 432 + 86 = <<214+432+86=742>>742\nNow, let's subtract the number of cracked seashells: 742 - 67 = <<742-67=675>>675\nSo, Tom, Nancy, and Benny found a total of 675 good seashells.\n#### 675\n\n",
+   "right": false
+  },
+  {
+   "question": 766,
+   "kept": "Since 1 foot equals 12 inches, then 20 feet equals 20 * 12 = 240 inches. Now we need to figure out how many days it takes for the bamboo to grow 600 inches. We set up the proportion",
+   "text": "Since 1 foot equals 12 inches, then 20 feet equals 20 * 12 = 240 inches. Now we need to figure out how many days it takes for the bamboo to grow 600 inches. We set up the proportion: 240 inches / 600 inches = 1 / x days. Now we solve for x. 1 / x = 1 / 600. Multiplying both sides by 600, we get: x = 600. So it will take 600 days for the bamboo to grow 600 inches.\n#### 600",
+   "right": false
+  },
+  {
+   "question": 774,
+   "kept": "First find the total commission from New York Times sales",
+   "text": "First find the total commission from New York Times sales: 6 copies * 10% commission/copy = 6 * 0.1 = 0.6\nThen find the total commission from Wall Street Journal sales: 10 copies * 8% commission/copy = 10 * 0.08 = $8\nThen add the two amounts of commission to find Cayley's total commission: 0.6 + 8 = $<<0.6+8=8.6>>8.6\n#### 8.6\n\n",
+   "right": false
+  },
+  {
+   "question": 794,
+   "kept": "Let's first find out what percentage of the cost Madeline pays. Since Madeline and Keenan split the cost equally, Madeline pays 50% of the total cost.\n\nLet x be the total cost of groceries. Then Madeline pays 0.5x dollars.\n\nAccording to the problem, the sum of their payments is $400. So we can write the equation",
+   "text": "Let's first find out what percentage of the cost Madeline pays. Since Madeline and Keenan split the cost equally, Madeline pays 50% of the total cost.\n\nLet x be the total cost of groceries. Then Madeline pays 0.5x dollars.\n\nAccording to the problem, the sum of their payments is $400. So we can write the equation:\n\n60% of x (Madeline's payment) + 0.5x (Keenan's payment) = $400\n\nConverting 60% to decimal form, we get 0.6. So the equation becomes:\n\n0.6x + 0.5x = $400\n\nCombining like terms, we get:\n\n1.1x = $400\n\nNow, we solve for x by dividing both sides of the equation by 1.1:\n\nx = $400 / 1.1\n\nx \u2248 $371.76\n\nSo, the total cost of groceries is approximately $371.76.\n\nNow",
+   "right": false
+  },
+  {
+   "question": 828,
+   "kept": "Lauren saves 20% of her $100,000 salary, or $100,000 * .2 = $20,000 per year. Lauren's goal is to save 20% of her current salary for 20 years, so she needs to save $100,000 * (0.2) * 20 = $600,000 over that time. Lauren currently lives on 100% of her salary, but she wants to cut expenses by 40%, which means she wants to retire on 60% of her current salary. To find out how much she needs to save, we subtract her current expenses from her desired retirement income",
+   "text": "Lauren saves 20% of her $100,000 salary, or $100,000 * .2 = $20,000 per year. Lauren's goal is to save 20% of her current salary for 20 years, so she needs to save $100,000 * (0.2) * 20 = $600,000 over that time. Lauren currently lives on 100% of her salary, but she wants to cut expenses by 40%, which means she wants to retire on 60% of her current salary. To find out how much she needs to save, we subtract her current expenses from her desired retirement income: $600,000 - $100,000 * 0.6 = $500,000. Lauren needs to save $500,000 because she wants to live on 60% of her current salary. Lauren needs to save $500,000 because 500,000 is the same as 0.6 * 100,00",
+   "right": false
+  },
+  {
+   "question": 837,
+   "kept": "First find the total number of eggs Rozanne starts with",
+   "text": "First find the total number of eggs Rozanne starts with: 4 dozen eggs * 12 eggs/dozen = <<4*12=48>>48 eggs\nThen add the loose eggs to get the total number of eggs: 48 eggs + 2 eggs = <<48+2=50>>50 eggs\nNow divide the total number of eggs by the number of eggs per glass to find the number of glasses: 50 eggs / 5 glasses/egg = <<50/5=10>>10 glasses\nNow divide the total number of eggs by the number of eggs per glass to find the number of trays she needs to make: 50 eggs / 5 glasses/tray = <<50/5=10>>10 trays\n#### 10\n\n",
+   "right": false
+  },
+  {
+   "question": 863,
+   "kept": "First find the cost of the stock with the lowest price after the increase",
+   "text": "First find the cost of the stock with the lowest price after the increase: $8 * 1.5 = $<<8*1.5=12>>12 per share\nThen add that to the cost of the stock with the higher price: $8 * 1 = $8\nThen find the total cost of the stock before the decrease: $12 * 8 = $<<12*8=96>>96\nThen find the total cost of the stock after the decrease: $96 - $80 = $<<96-80=16>>16\n#### 16\n\n",
+   "right": false
+  },
+  {
+   "question": 880,
+   "kept": "Let's set up a proportion to find out how many popsicles each person has.\nLet B represent the number of popsicles that Betty has.\nSince the ratio of popsicles that Betty and Sam have is 5",
+   "text": "Let's set up a proportion to find out how many popsicles each person has.\nLet B represent the number of popsicles that Betty has.\nSince the ratio of popsicles that Betty and Sam have is 5:6, we can write 5/6 as 10/12.\nSo the proportion is 5/12 = B/165.\nCross-multiplying, we get B = 165 * 10/12 = 150.\nSam has 150 - 50 = 100 more popsicles than Betty.\n#### 100\n\n",
+   "right": false
+  },
+  {
+   "question": 906,
+   "kept": "First find the cost of 1 liter of juice",
+   "text": "First find the cost of 1 liter of juice: $3/kg * 5 kg/1 = $<<3*5=15>>15/liter\nThen multiply the cost per liter by the number of liters to find the cost of 4 liters: $15/liter * 4 liters = $<<15*4=60>>60\n#### 60",
+   "right": true
+  },
+  {
+   "question": 908,
+   "kept": "Let's represent the number of dromedaries as \"x\"\nEach dromedary has one bump, so the total number of bumps is x + 304\nSince each camel has two humps, the total number of humps is 2 * (180 - x)\nWe know that the total number of bumps is equal to the total number of humps, so we can set up an equation",
+   "text": "Let's represent the number of dromedaries as \"x\"\nEach dromedary has one bump, so the total number of bumps is x + 304\nSince each camel has two humps, the total number of humps is 2 * (180 - x)\nWe know that the total number of bumps is equal to the total number of humps, so we can set up an equation: x + 304 = 2 * (180 - 2x)\nSimplifying the equation, we get: 304 + 2x = 360 - 2x\nAdding 2x to both sides, we get: 304 = 360 - x\nSubtracting 360 from both sides, we get: -66 = -x\nDividing both sides by -1, we get: x = 66\nTherefore, the number of dromedaries is x + 304 - 2x = 304 - 66 = <<304-66=238>>238\n#### 238",
+   "right": false
+  },
+  {
+   "question": 915,
+   "kept": "Let\u2019s assume the original length of the dress is L cm.\nShania extended the dress by 50% of its original length, so the new length is 1.5L cm.\nShe also added 20cm to the bottom of the dress with a lace trim, so the final length is 1.5L + 20 cm = 1.5L + 20 cm = 140 cm.\nWe can set up an equation to solve for L",
+   "text": "Let\u2019s assume the original length of the dress is L cm.\nShania extended the dress by 50% of its original length, so the new length is 1.5L cm.\nShe also added 20cm to the bottom of the dress with a lace trim, so the final length is 1.5L + 20 cm = 1.5L + 20 cm = 140 cm.\nWe can set up an equation to solve for L: 1.5L + 20 = 140.\nSubtracting 20 from both sides, we get: 1.5L = 120.\nDividing both sides by 1.5, we get: L = 80.\nSo the original length of the dress was 80 cm.\n#### 80\n\n",
+   "right": true
+  },
+  {
+   "question": 939,
+   "kept": "First, let's find out how much water is used for industrial purposes. 80% of 40% of the water is used for industrial purposes",
+   "text": "First, let's find out how much water is used for industrial purposes. 80% of 40% of the water is used for industrial purposes:\n\n0.8 * 0.4 * 100% = 32%\n\nSo, 32% of the total water is used for industrial purposes.\n\nNow, let's find out how much water is left for non-industrial purposes. 100% - 32% = 68%\n\nTo find out what percent of the river's total water is used by the city for non-industrial purposes, we need to calculate 68% of the total water.\n\n68% of 100% = 68/100 * 100% = 68%\n\nSo, 68% of the river's total water is used by the city for non-industrial purposes.\n\n#### 68%\n\n",
+   "right": false
+  },
+  {
+   "question": 940,
+   "kept": "First find the total amount of money she spent at the movies",
+   "text": "First find the total amount of money she spent at the movies: $216 / 3 = $<<216/3=72>>72\nThen divide that amount by the number of tickets to find the average price per ticket: $72 / 9 = $<<72/9=8>>8\n#### 8",
+   "right": true
+  },
+  {
+   "question": 954,
+   "kept": "To solve this problem we need to determine the value of x, which represents the number of logs Carson needs to burn.\nLet's break down the information given",
+   "text": "To solve this problem we need to determine the value of x, which represents the number of logs Carson needs to burn.\nLet's break down the information given:\nTemperature during the day: 45 degrees\nTemperature during the night: 33 degrees\nNumber of degrees the temperature drops per log: 5 degrees\nNumber of logs Carson burns: x\nWe can set up the equation as follows:\nNumber of degrees the temperature drops per log * Number of logs = Temperature difference between day and night\n5 degrees * x = 45 degrees - 33 degrees\n5x = 12\nTo solve for x, we divide both sides of the equation by 5:\nx = 12 / 5\nx = 2.4\nThe value of x is 2.4.\n#### 2.4\n\n",
+   "right": false
+  },
+  {
+   "question": 963,
+   "kept": "First find how much the comic books weigh in total",
+   "text": "First find how much the comic books weigh in total: 15 pounds * 1/4 pound/comic = <<15*1/4=3>>3 pounds\nThen divide the total weight the comic books remove by the weight per comic book to find the number of comic books removed: 3 pounds / 1/4 pound/comic = <<3/1/4=9>>9 comics\nNext find the weight the toys remove by multiplying the weight per toy by the number of toys: 1/2 pound/toy * 30 toys = 15 pounds\n#### 30\n\n",
+   "right": false
+  },
+  {
+   "question": 1042,
+   "kept": "Let's assume the number of fish in the first aquarium is F1 and the number of fish in the second aquarium is F2.\nAccording to the problem, the difference between the number of snails in the two aquariums is twice the amount of fish in both aquariums. So we can write the equation",
+   "text": "Let's assume the number of fish in the first aquarium is F1 and the number of fish in the second aquarium is F2.\nAccording to the problem, the difference between the number of snails in the two aquariums is twice the amount of fish in both aquariums. So we can write the equation: 32 - 4 = 2(F1 - F2)\nSimplifying the equation, we get: 28 = 2(F1 - F2)\nDividing both sides by 2, we get: 14 = F1 - F2\nNow, we know that both aquariums have the same number of fish in them. So, F1 = F2\nSubstituting F1 = F2 into the equation, we get: 14 = F2 = F2\nThis equation tells us that there are 14 fish in each aquarium.\n#### 14\n\n",
+   "right": false
+  },
+  {
+   "question": 1060,
+   "kept": "If 2 pumps are used per 120 washings, then 1 pump is used for 60 washings.\nSince 1 pump yields 120 washings, 2 pumps would yield 240 washings (because 120*2 = 240).\nTo find the cost of 240 washings, we multiply the number of pumps by the cost per pump",
+   "text": "If 2 pumps are used per 120 washings, then 1 pump is used for 60 washings.\nSince 1 pump yields 120 washings, 2 pumps would yield 240 washings (because 120*2 = 240).\nTo find the cost of 240 washings, we multiply the number of pumps by the cost per pump: 240 * $0.10 = $<<240*0.10=24>>24\nTo find the cost per pump, we divide the total cost by the number of pumps: $24 / 2 = $<<24/2=12>>12\n#### 12\n\n",
+   "right": false
+  },
+  {
+   "question": 1102,
+   "kept": "First find the number of emails Robyn doesn't send to work",
+   "text": "First find the number of emails Robyn doesn't send to work: 16 - 7 = <<16-7=9>>9 emails\nThen find the number of emails she doesn't send to family: 9 / 3 = <<9/3=3>>3 emails\nThen find the number of emails she sends to her boyfriend: 16 - 3 - 9 = <<16-3-9=6>>6 emails\n#### 6\n\n",
+   "right": false
+  },
+  {
+   "question": 1151,
+   "kept": "Let's assume the number of states in the USA is x\nHalf the number of states in the USA is x/2\nIndia has 4 more than half the number of states in the USA, which is (x/2) + 4\nThe total number of states in both countries is x + (x/2 + 4) = (3x/2 + 8)\nWe need to find the value of 3x/2, so we can set up an equation",
+   "text": "Let's assume the number of states in the USA is x\nHalf the number of states in the USA is x/2\nIndia has 4 more than half the number of states in the USA, which is (x/2) + 4\nThe total number of states in both countries is x + (x/2 + 4) = (3x/2 + 8)\nWe need to find the value of 3x/2, so we can set up an equation: 3x/2 = 30\nTo solve for x, we can multiply both sides of the equation by 2/3: x/2 = 20\nMultiplying both sides by 2, we get x = 40\nNow we can find the total number of states in both countries: 40 + 40 = 80\n#### 80\n\n",
+   "right": false
+  },
+  {
+   "question": 1178,
+   "kept": "First find the size of each piece of fabric",
+   "text": "First find the size of each piece of fabric: 6 feet * 8 feet = <<6*8=48>>48 square feet\nThen multiply the size of each piece by the number of pieces Jim has to order: 2 pieces * 48 square feet per piece = <<2*48=96>>96 square feet\nThen multiply the size of each piece by the number of pieces Jim has to order to find the total square footage: 2 pieces * 96 square feet per piece = <<2*96=192>>192 square feet\n#### 192",
+   "right": false
+  },
+  {
+   "question": 1185,
+   "kept": "First find the number of plants that are either indoor or outdoor",
+   "text": "First find the number of plants that are either indoor or outdoor: 100 - 100/4 = 100/4 = 25 plants\nNext find the number of plants that are remaining after removing the indoor and outdoor plants: 100 - 25 = 75 plants\nThen find the number of plants that are flowering plants by dividing the number of remaining plants by the number of remaining plants and multiplying by 100% to get a percentage: 75/100 * 100% = 75%\n#### 75",
+   "right": false
+  },
+  {
+   "question": 1212,
+   "kept": "Let's break down this problem step by step",
+   "text": "Let's break down this problem step by step:\n\n1. At 10:00, 50 people entered the restaurant.\n2. 40 more people entered the restaurant at around 10:00, so there were 50 + 40 = 90 people.\n3. Twice the number of people who entered at 10:00 came in, so 2 * 40 = 80 people.\n4. The number of people who entered at 10:00 was 50, and twice that number came in, so 2 * 50 = 100 people.\n5. The total number of people who entered the restaurant at 10:00 was 50 + 100 = 150 people.\n6. By evening, an additional 3 times as many people as the number that came in first had entered the restaurant, so 3 * 50 = 150 people.\n7. The total number of people who entered the restaurant by evening was 150 (from the first 50 people) + 150 (from the 1",
+   "right": false
+  },
+  {
+   "question": 1277,
+   "kept": "The sum of Gerald's ratio numbers is 3+2 = 5 parts. Since 1 part represents $100, then 5 parts represent $100 * 5 = $<<100*5=500>>500. Since Gerald spent $10, then he should have $500-$10 = $<<500-10=490>>490 left.\n\n### Practice questions\n\nWhich of these fractions is greater",
+   "text": "The sum of Gerald's ratio numbers is 3+2 = 5 parts. Since 1 part represents $100, then 5 parts represent $100 * 5 = $<<100*5=500>>500. Since Gerald spent $10, then he should have $500-$10 = $<<500-10=490>>490 left.\n\n### Practice questions\n\nWhich of these fractions is greater: 1/4 or 1/5?\n\n1/4\n\nWhich of these fractions is greater: 1/2 or 1/3?\n\n1/3\n\nWhich of these fractions is greater: 1/4 or 1/6?\n\n1/6\n\nWhich of these fractions is greater: 1/2 or 1/3?\n\n1/3\n\nWhich of these fractions is greater: 1/4 or 1/5?\n\n1/4\n\nWhich of these fractions is greater: 1/2 or 1/6?\n\n1/6\n\nWhich of these",
+   "right": false
+  },
+  {
+   "question": 100,
+   "kept": "To make one sandwich, Tyson needs 1 pound of meat and 1 pound of cheese, so a total of 1 + 1 = 2 pounds of meat and cheese.\nEach sandwich serves 4 people, so Tyson will need 2 pounds of meat and cheese per sandwich.\nSince he needs 2 pounds of meat and cheese per sandwich, he will need 2 x 20 = <<2*20=40>>40 pounds of meat and cheese in total.\nThe cost of meat is $7.00 per pound, so Tyson will spend 7 x 40 = $<<7*40=280>>280 on meat.\nThe cost of cheese is $3.00 per pound, so Tyson will spend 3 x 40 = $<<3*40=120>>120 on cheese.\nTherefore, Tyson will spend a total of $280 + $120 = $<<280+120=400>>400 on meat and cheese to make enough sandwiches for 20 people.\n#### 400",
+   "text": "To make 20 sandwiches, Tyson needs 1 pound of meat per sandwich, so he needs 20 * 1 = <<20*1=20>>20 pounds of meat.\nHe also needs 1 pound of cheese per sandwich, so he needs 20 * 1 = <<20*1=20>>20 pounds of cheese.\nThe total amount of meat and cheese needed is 20 + 20 = <<20+20=40>>40 pounds.\nThe cost of the meat is $7.00 per pound, so the total cost of the meat is 40 * $7.00 = $<<40*7=280>>280.\nThe cost of the cheese is $3.00 per pound, so the total cost of the cheese is 40 * $3.00 = $<<40*3=120>>120.\nThe total cost of the meat and cheese is $280 + $120 = $<<280+120=400>>400.\n#### 400\n",
+   "right": false
+  },
+  {
+   "question": 114,
+   "kept": "Peter needs 7+7 = <<7+7=14>>14 dollars for the movie tickets.\nHe has 42 dollars, so he can go to the movies 42/14 = <<42/14=3>>3 times.\n#### 3",
+   "text": "Let \"x\" be the number of times Peter can go to the movies.\nSince Peter has 42 dollars and he always spends 7 dollars on a movie ticket and 7 dollars on popcorn, he can go to the movies 42/7 = <<42/7=6>>6 times.\n#### 6\n\n",
+   "right": false
+  },
+  {
+   "question": 137,
+   "kept": "If it took Finley 30 minutes to cook rice, then it took her 30 + 20 = <<30+20=50>>50 minutes to cook pork and beans.\nThe combined cooking time of rice and beans is 30 + 50 = <<30+50=80>>80 minutes.\nIf it takes Finley half the time to cook beans as it does to cook rice, then it takes her 50 / 2 = <<50/2=25>>25 minutes to cook beans.\nThe total time it took to cook all the food is 80 + 25 = <<80+25=105>>105 minutes.\n#### 105",
+   "text": "If it took 30 minutes to cook the rice, and it took 20 more minutes to cook the pork than the rice, then it took the pork 30 + 20 = 50 minutes to cook.\nThe combined cooking time of pork and rice is 30 + 50 = <<30+50=80>>80 minutes.\nIf the combined cooking time of pork and rice is 80 minutes, and it takes half the combined cooking time of pork and rice to cook the beans, then it took the beans 80/2 = <<80/2=40>>40 minutes to cook.\nThe total time it took to cook all the food is 30 + 50 + 40 = <<30+50+40=120>>120 minutes.\n#### 120\n\n",
+   "right": true
+  },
+  {
+   "question": 156,
+   "kept": "If Jack collected 60 dishes, Jack also collected 60/2 = <<60/2=30>>30 socks.\nSince Peter has twice as many socks as Jack, Peter has 2*30 = <<2*30=60>>60 socks.\nPeter also has 1/2 * 60 = <<1/2*60=30>>30 dishes.\nTogether, Peter has 60 socks + 30 dishes = <<60+30=90>>90 items.\nJack has 30 socks + 60 dishes = <<30+60=90>>90 items.\nTogether, they have 90 socks + 90 dishes = <<90+90=180>>180 items.\n#### 180",
+   "text": "If Jack collected 60 socks, and Peter has twice as many socks as Jack, then Peter has 2 * 60 = 120 socks.\nIf Jack collected half as many dishes as socks, then Peter has 120 * 2 = 240 dishes.\nThe total number of socks and dishes they have together is 240 + 60 = 300.\n#### 300\n\n",
+   "right": false
+  },
+  {
+   "question": 179,
+   "kept": "In her class, there are 20 - 5 - 8 = <<20-5-8=7>>7 students who are good at both math and English.\n#### 7",
+   "text": "There are 20-5-8 = <<20-5-8=11>>11 students who are good at both math and English.\nThere are 20-11=<<20-11=9>>9 students who are good at math.\n#### 9\n\n",
+   "right": false
+  },
+  {
+   "question": 291,
+   "kept": "Hannah is running a total of 8 laps * 0.25 km per lap = <<8*0.25=2>>2 km.\nSince Hannah needs to drink 60 ml of water per kilometer, she will need to drink 60 ml * 2 km = <<60*2=120>>120 ml of water.\n#### 120",
+   "text": "Hannah needs to drink 60 ml of water per kilometer, and she will run 8 laps, so she will run 8 * 0.25 km = 2 km in total.\nTherefore, Hannah will need to drink 60 ml * 2 km = 120 ml of water.\n#### 120\n\n",
+   "right": true
+  },
+  {
+   "question": 313,
+   "kept": "To solve this problem, I need to figure out what percentage of the original price the car lost each year, and then use that percentage to find the price in the year 2010. Let x be the price of the car in the year 2010. Then the price in the year 2007 was x - (x * 0.21) = 0.79x. Since Ben bought the car for $20000 in 2007, I can set up the equation 0.79x = $20000. Solving for x, I get x = $20000 / 0.79 = $24000. Therefore, the price of the car in the year 2010 is $24000. #### 24000\n\n",
+   "text": "To calculate the price of the car in 2010, we first find the price of the car in 2007 and then adjust for the depreciation.\nThe price of the car in 2007 is $20000.\nTo find the price in 2010, we calculate the depreciation rate and apply it to the initial price.\nThe depreciation rate is 21% per year.\nTo calculate the depreciation in 2010, we multiply the initial price by the depreciation rate: $20000 * 21% = $<<20000*21=4200>>4200.\nNow we subtract the depreciation from the initial price to find the price in 2010: $20000 - $4200 = $<<20000-4200=15800>>15800.\nTherefore, the price of the car in 2010 is $15800.\n#### 1580",
+   "right": false
+  },
+  {
+   "question": 388,
+   "kept": "Shelley has 27 + 8 = <<27+8=35>>35 paintings.\nShelley has 35 - 12 = <<35-12=23>>23 paintings more than Samantha.\nTherefore, Kim has 27 - 23 = <<27-23=4>>4 paintings.\n#### 4",
+   "text": "Shelley has 8 more paintings than Samantha, so Shelley has 27 + 8 = <<8+27=35>>35 paintings.\nSamantha has 12 fewer paintings than Shelley, so Samantha has 35 - 12 = <<35-12=23>>23 paintings.\nKim has 27 + 23 = <<27+23=50>>50 paintings.\n#### 50\n\n",
+   "right": false
+  },
+  {
+   "question": 399,
+   "kept": "Olivia had 72/8 = <<72/8=9>>9 pictures in each album.\nSo, she had 9 portrait pictures.\nSince there were 2 portrait albums, then she had 2*9 = <<2*9=18>>18 portraits.\n#### 18",
+   "text": "Olivia uploaded 72 pictures to Facebook.\nShe put the same number of the pics into 8 albums, so each album had 72/8 = 9 pictures.\n2 of the albums were selfies only, so there were 2 selfies albums.\n2 of the albums were portraits, so there were 2 portraits albums.\nThe total number of selfies and portraits is 2 + 2 = 4.\n#### 4\n\n",
+   "right": false
+  },
+  {
+   "question": 425,
+   "kept": "First, let's determine how much money Sarah will make by selling the rope. She sells each meter for $2, so she makes 20*$2 = $40 when she sells all the rope.\nNext, let's figure out how much the new rope costs. It costs $1.5 per meter, so it will cost 2*1.5 = $3.\nNow, let's subtract the cost of the new rope from the amount of money Sarah made by selling the old rope. She made $40 but bought a new rope for $3, so she will have 40-3 = $37 left over.\n#### 37",
+   "text": "The store charges $1.5 per meter, so the new rope will cost $1.5 * 4 = $6.\nSarah plans to sell the rope for 20 * 2 = $40.\nTo buy the new rope, Sarah will have $6 - $40 = -$34 left over.\n#### -34\n\n",
+   "right": false
+  },
+  {
+   "question": 445,
+   "kept": "Ruiz can make 120 pounds of chocolates in two hours, so he can make 120/2 = <<120/2=60>>60 pounds of chocolates per hour.\nMarissa makes 3/4 times as many pounds of chocolates in an hour as Ruiz, so she can make 60 * 3/4 = <<60*(3/4)=45>>45 pounds of chocolates in an hour.\nIf they worked for 12 hours in a day, then Ruiz made 60 * 12 = <<60*12=720>>720 pounds of chocolates in a day.\nAnd Marissa made 45 * 12 = <<45*12=540>>540 pounds of chocolates in a day.\nTogether, they made 720 + 540 = <<720+540=1260>>1260 pounds of chocolates in a day.\n#### 1260",
+   "text": "Ruiz can make 120 pounds/hour x 2 hours = 240 pounds of chocolates in two hours.\nMarissa can make 3/4 x 120 pounds/hour = 90 pounds of chocolates in an hour.\nIn 12 hours, Ruiz made 240 pounds/hour x 12 hours = 2880 pounds of chocolates.\nIn 12 hours, Marissa made 90 pounds/hour x 12 hours = 1080 pounds of chocolates.\nTogether, they made 2880 + 1080 = 3960 pounds of chocolate.\n#### 3960\n\n",
+   "right": false
+  },
+  {
+   "question": 600,
+   "kept": "The cost of the insurance after the accident is 120 + (120 * 0.6) = $<<120+120*0.6=152>>152 per month.\nSo the total monthly payment for a year is $152 * 12 = $<<152*12=1824>>1824.\n#### 1824",
+   "text": "The cost of the insurance is 60% more than the normal cost, or 60/100 * 120 = 72 more dollars.\nThe insurance is 120 + 72 = 192 dollars a month.\nTo pay for the insurance for a year, James pays 192 * 12 = 2256 dollars.\n#### 2256\n\n",
+   "right": false
+  },
+  {
+   "question": 656,
+   "kept": "Since Octavia drinks half the daily recommended cups of coffee, she consumes 4/2 = <<4/2=2>>2 cups of coffee per day.\nJuan drinks 10 times the amount of coffee that Octavia drinks, meaning he drinks 10 * 2 = <<10*2=20>>20 cups of coffee per day.\nTo reach the daily recommended amount of 4 cups, Juan needs to reduce his coffee intake by 20 - 4 = <<20-4=16>>16 cups.\n#### 16",
+   "text": "Octavia drinks 4/2 = 2 cups of coffee per day.\nJuan drinks 10 * 2 = 20 cups of coffee per day.\nJuan must reduce his daily coffee intake by 20 - 4 = 16 cups.\n#### 16\n\n",
+   "right": true
+  },
+  {
+   "question": 683,
+   "kept": "The crocodile grows 8 inches in 4 years, so it grows 8/(4) = 2 inches per year.\nTherefore, in 13 years, the crocodile will grow 2*13 = 26 inches.\n#### 26",
+   "text": "The crocodile grows 8 inches in 4 years, so it grows 8/4 = <<8/4=2>>2 inches per year.\nIn 13 years, there are 13 * 2 = <<13*2=26>>26 inches of growth.\n#### 26\n\n",
+   "right": true
+  },
+  {
+   "question": 727,
+   "kept": "Since the winner got 3/4 of the votes, then the loser got 1 - 3/4 = 1/4 of the votes.\nIf the total number of votes casted was 80, then the loser got 1/4 * 80 = <<1/4*80=20>>20 votes.\n#### 20",
+   "text": "The winner got 3/4 * 80 = 60 votes\nThe total number of votes is 80, so the loser got 80 - 60 = 20 votes\n#### 20\n\n",
+   "right": true
+  },
+  {
+   "question": 731,
+   "kept": "The cost of one glass is $5, and Kylar wants to buy 16 glasses, so the cost of those 16 glasses is 5 * 16 = $<<5*16=80>>80.\nHowever, Kylar gets a discount for the second and subsequent glasses, so the total cost for 16 glasses is $80 * 0.66 = $<<80*0.66=56.28>>56.28.\nKylar needs to pay $56.28 for the glasses.\n#### 56.28",
+   "text": "Kylar wants to buy 16 glasses, so he will pay for 16 / 2 = <<16/2=8>>8 first glasses.\nEach first glass costs 5 * 0.6 = $<<5*0.6=3>>3.\nSo for 16 - 1 - 8 = 8 glasses, Kylar needs to pay 8 * 3 = $<<8*3=24>>24.\n#### 24\n\n",
+   "right": false
+  },
+  {
+   "question": 735,
+   "kept": "On Monday, Sue ate 4 * 5 = <<4*5=20>>20 cookies.\nOn Tuesday, Sue ate 2 * 5 = <<2*5=10>>10 cookies.\nSue ate a total of 20 + 10 = <<20+10=30>>30 cookies.\nIf 1 cookie has 200 calories, then Sue consumed 200 * 30 = <<200*30=6000>>6000 calories.\nHer sister ate 5 + 13 = <<5+13=18>>18 cookies.\nIf 1 cookie has 200 calories, then her sister ate 200 * 18 = <<200*18=3600>>3600 calories.\nSue consumed 6000 - 3600 = <<6000-3600=2400>>2400 more calories than her sister.\n#### 2400",
+   "text": "On Monday, Sue ate 4 * 5 = <<4*5=20>>20 cookies.\nOn Tuesday, Sue ate 2 * 13 = <<2*13=26>>26 cookies.\nIn total, Sue ate 20 + 26 = <<20+26=46>>46 cookies.\n1 cookie has 200 calories, so 20 cookies have 20 * 200 = <<20*200=4000>>4000 calories.\n13 cookies have 13 * 200 = <<13*200=2600>>2600 calories.\nIn total, Sue consumed 46 * 4000 = <<46*4000=184000>>184,000 calories.\nHer sister consumed 5 * 200 = <<5*200=1000>>1,000 calories on Monday.\nHer sister consumed 13 * 200 = <<13*200=2600>>26",
+   "right": false
+  },
+  {
+   "question": 945,
+   "kept": "Half a puzzle is 500/2 = <<500/2=250>>250 pieces.\nOne hour is 60 minutes, so Teddy placed 250*1 = 250 pieces in one hour.\nSince Teddy had already completed two puzzles, and this occurred within an hour, the total number of pieces is 250+250 = 500 pieces.\n#### 500",
+   "text": "Teddy placed 500/2 = <<500/2=250>>250 pieces of the first puzzle.\nTeddy placed 500/2 = <<500/2=250>>250 pieces of the second puzzle.\nIn total, Teddy placed 250+250 = <<250+250=500>>500 pieces.\n#### 500\n\n",
+   "right": false
+  },
+  {
+   "question": 1077,
+   "kept": "If Eva has saved $20.00, and Anthony has saved $10.00 more than Eva, then Anthony has saved $20.00 + $10.00 = $<<20+10=30.00>>30.00\nIf Roy has saved 40% more than Anthony, then Roy has saved 40/100 * $30.00 = $<<40/100*30=12.00>>12.00 more than Anthony\nIf Roy has saved $12.00 more than Anthony, then Roy has saved a total of $30.00 + $12.00 = $<<30+12=42.00>>42.00\n#### 42",
+   "text": "If Eva has saved $20.00, and Anthony has saved $10.00 more than Eva, then Anthony has saved $20.00 + $10.00 = $<<20+10=30.00>>30.00\nIf Roy has saved 40% more than Anthony, then Roy has saved 40/100 * $30.00 = $<<40/100*30=12.00>>12.00 more than Anthony\nIf Roy has saved $12.00 more than Anthony, and Anthony has saved $30.00, then Roy has saved a total of $30.00 + $12.00 = $<<30+12=42.00>>42.00\n#### 42\n\n",
+   "right": true
+  },
+  {
+   "question": 1094,
+   "kept": "He gets Netflix at $10 a month so it costs 10*0.2=$<<10*0.2=2>>2 more than splitting the cost between Hulu and Disney Plus.\nHulu and Disney Plus normally cost $12 a month so bundling saves him 10*2=$<<10*2=20>>20\nOver 12 months, bundling saves him 20*12=$<<20*12=240>>240\nOver the same period, he pays $10*3=$<<10*3=30>>30 for Netflix\nThis means he saves $240-$30=$<<240-30=210>>210 by cancelling his cable package\n#### 210",
+   "text": "He saves 10 for Hulu because 10 - 20% = 10 - 0.2\nHe saves 60 for Disney Plus because 10 - 20% = 10 - 0.2\nHe saves 80 for bundling because 10 x 4 = 40\nHe saves 140 in total because 80 + 60 = 140\n#### 140\n\n",
+   "right": false
+  },
+  {
+   "question": 1165,
+   "kept": "Dana skips at a rate of 3 miles per hour / 2 = 1.5 miles per hour.\nIf she walks at a rate of 3 miles per hour / 4 = 0.75 miles per hour.\nDana runs at a rate of 3 miles per hour * 4 = <<3*4=12>>12 miles per hour.\nIn one hour, Dana walks 0.75 miles per hour * 1/3 = <<0.75*1/3=0.25>>0.25 miles.\nIn one hour, Dana runs 12 miles per hour * 2/3 = <<12*2/3=8>>8 miles.\nIn six hours, Dana walks 0.25 miles * 6 = <<0.25*6=1.5>>1.5 miles.\nIn six hours, Dana runs 8 miles * 6 = <<8*6=48>>48 miles.\nIn total, Dana travels 1.5 miles + 48 miles = <<1.5+48=50>>50 miles.\n#### ",
+   "text": "First, we find Dana's running speed: 3 miles/hour * 4 = <<3*4=12>>12 miles/hour\nThen we find her walking speed: 12 miles/hour / 2 = 6 miles/hour\nTo find how many hours Dana spends running, we divide the total time by the running speed: 6 hours / 12 miles/hour = <<6/12=0.5>>0.5 hours\nTo find how many hours Dana spends walking, we divide the total time by the walking speed: 6 hours / 6 miles/hour = <<6/6=1>>1 hour\nTo find how many miles Dana can travel in six hours, we multiply her total time by her speed: 0.5 hours * 6 miles/hour + 1 hour * 6 miles/hour = 3 miles + 6 miles = 9 miles\n#### 9",
+   "right": false
+  },
+  {
+   "question": 1228,
+   "kept": "Prince Thaddeus slew 100 dragons.\nPrince Arthur slew 3/4 * 100 = 75 dragons.\nPrince Walter slew twice as many dragons as Prince Arthur, or 2 * 75 = 150 dragons.\nPrince Bruce sleek one-fifth of as many dragons as Prince Walter, or 1/5 * 150 = 30 dragons.\nTherefore, Prince Bruce sleeked 30 dragons.\n#### 30",
+   "text": "100 / 4 = <<100/4=25>>25 dragons was the number of dragons that Prince Thaddeus slew with his sword.\n3/4 x 100 = <<3/4*100=75>>75 dragons was the number of dragons that Prince Arthur slew with his spear.\n25 x 2 = <<25*2=50>>50 dragons was the number of dragons that Prince Walter slew with his axe.\n1/5 x 50 = <<1/5*50=10>>10 dragons was the number of dragons that Prince Bruce slew with his nail file.\n50 + 10 + 25 = <<50+10+25=95>>95 dragons was the total number of dragons sleeved by the three princes.\n#### 95",
+   "right": false
+  },
+  {
+   "question": 1242,
+   "kept": "First, let's find the total number of guns among all the friends. DJ has 8 guns, Nick has 10 guns, RJ has 1 gun, and Richard has 5 guns. So, the total number of guns is 8 + 10 + 1 + 5 = <<8+10+1+5=24>>24 guns.\nIf they were to share their guns equally, each person would get 24 / 4 = <<24/4=6>>6 guns.\n#### 6",
+   "text": "The total number of guns is 8 + 10 + 1 + 5 = <<8+10+1+5=24>>24 guns. If they were to share their guns equally, each of them would have 24 / 4 = <<24/4=6>>6 guns.\n#### 6\n\n",
+   "right": true
+  },
+  {
+   "question": 1287,
+   "kept": "Adam has collected 50 points.\nBetty collected 30% more, which means she got 50 + (30/100) * 50 = 50 + 15 = <<50+15=65>>65 points.\nMartha collected 3 times more points than Tom, who had 30 points. So Martha has collected 3 * 30 = <<3*30=90>>90 points.\nThe total number of points for these four students is 50 + 65 + 90 + 30 = <<50+65+90+30=215>>215 points.\nIf the minimum threshold is 400 points, the class still needs 400 - 215 = <<400-215=185>>185 points.\n#### 185",
+   "text": "Adam has collected 50 points.\nBetty collected 30% more points than Adam, which means she collected 50 x 30/100 = <<50*30/100=15>>15 more points.\nSo Betty collected 50 + 15 = <<50+15=65>>65 points.\nMartha collected 3 times more points than Tom, who has 30 points less than Betty, meaning Tom collected 65/3 - 30 = <<65/3-30=15>>15 points.\nThe total number of points collected by the class is 50 + 65 + 15 = <<50+65+15=130>>130 points.\nThe class needs 400 - 130 = <<400-130=270>>270 points to go on the trip.\n#### 270\n\n",
+   "right": false
+  }
+ ]
+}

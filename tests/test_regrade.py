@@ -10,6 +10,7 @@ regrade = pytest.importorskip("regrade")
 chart = pytest.importorskip("chart")
 estimate = pytest.importorskip("estimate")
 ranking = pytest.importorskip("ranking")
+site = pytest.importorskip("site_data")
 
 
 @pytest.mark.parametrize("kept, whole, tokens, how", [
@@ -110,12 +111,15 @@ def test_the_chart_shows_the_published_numbers():
 
 
 def test_the_ranking_uses_the_row_with_the_counted_score_and_no_flagged_model():
-    row = {"Flagged": False, "Average ⬆️": 50.0}
+    bad = sorted(ranking.FLAGGED)[0]                 # the table's own column is True for every row
+    row = {"Flagged": True, "Average ⬆️": 50.0}
     table = [row | {"fullname": "a/x", "GSM8K": 10.0}, row | {"fullname": "a/x", "GSM8K": 20.004,
                                                               "Average ⬆️": 60.0},
-             row | {"fullname": "b/y", "GSM8K": 30.0, "Flagged": True},
+             row | {"fullname": bad, "GSM8K": 30.0},
              row | {"fullname": "c/z", "GSM8K": 41.0}, row | {"fullname": "d/new", "GSM8K": 1.0}]
-    assert ranking.match(table, {"a__x": 20.0, "b__y": 30.0, "c__z": 40.0}) == {"a__x": 60.0}
+    assert ranking.match(table, {"a__x": 20.0, bad.replace("/", "__"): 30.0,
+                                 "c__z": 40.0}) == {"a__x": 60.0}
+    assert len(ranking.FLAGGED) == 113
 
 
 def test_changes_of_rank():
@@ -125,3 +129,33 @@ def test_changes_of_rank():
     many = np.arange(300, 0, -1) / 10                # the last of 300 gains enough to lead
     gain = np.where(np.arange(300) == 299, 600, 0)
     assert ranking.moves(many, gain) == pytest.approx((1, 100 / 300, 1))
+
+
+def test_the_page_shows_the_published_table():
+    table = site.rows()
+    assert len(table) == 6540 and sum(row[1] for row in table) == 6447
+    assert site.PAGE.read_text() == site.script(table)
+
+
+def test_the_published_answers_give_the_published_test():
+    test = site.json.loads((site.OUT / "estimate.json").read_text())["test 1, finished answers"]
+    files = [site.json.loads(f.read_text()) for f in (site.OUT / "finished").glob("*.json")]
+    right = {d["model"]: sum(a["right"] for a in d["answers"][:d["finished"]]) for d in files}
+    assert right == {name: m["right"] for name, m in test["models"].items()}
+    assert (sum(right.values()), test["answers"]) == (58, 240) and site.held({
+        "test 1, finished answers": test})
+
+
+def test_estimates_reach_the_page_only_if_the_registered_test_held(tmp_path, monkeypatch):
+    five = {str(i): {} for i in range(5)}
+    assert site.held({"test 1, finished answers": {"models": five, "difference": -9.9}})
+    assert not site.held({"test 1, finished answers": {"models": five, "difference": -10.0}})
+    assert not site.held({"test 1, finished answers": {"models": {"a": {}}, "difference": 0.0}})
+    (tmp_path / "models.csv").write_text(
+        "model,part,skipped,right,refused,cut,seen\na__x,main,,900,3,60,6\nb__y,main,tokenizer,,,,\n")
+    (tmp_path / "estimates.csv").write_text("model,estimate %\na__x,71.26\n")
+    monkeypatch.setattr(site, "OUT", tmp_path)
+    for gap, extra in ((-3.0, [71.3, 0, 0]), (12.0, [])):
+        test = {"test 1, finished answers": {"models": five, "difference": gap}}
+        (tmp_path / "estimate.json").write_text(site.json.dumps(test))
+        assert site.rows() == [["a/x", 1, 900, 66, 3, *extra]]

@@ -1,0 +1,446 @@
+{
+ "model": "google__gemma-2b-it",
+ "source": "mlx/quantized-gemma-2b-it",
+ "official score": 72,
+ "cut": 59,
+ "finished": 48,
+ "now right": 0,
+ "control": 24,
+ "control same verdict": 20,
+ "control right before": 4,
+ "control right now": 0,
+ "answers": [
+  {
+   "question": 22,
+   "kept": " Jewelry",
+   "text": " Jewelry: 2.5% of $5,000 = 0.025*5,000 = $1,250\nElectronic gadgets: 1.2% of $8,000 = 0.012*8,000 = $960\nThe profit is 1,250 - 960 = $290.",
+   "right": false
+  },
+  {
+   "question": 31,
+   "kept": " First find the number of cups Greg can make from the box of jello",
+   "text": " First find the number of cups Greg can make from the box of jello: 3-ounce box/10 cups/cup = 0.33.\nThen multiply the number of cups by the price per cup to find the total cost: 0.33 * $1.25 = $<<0.33*1.25=0.375>>0.375\nTherefore, Greg will spend $0.375 on jello for his son's party.",
+   "right": false
+  },
+  {
+   "question": 56,
+   "kept": " Milk",
+   "text": " Milk: 2 x 0.10 = 0.20 dollars.\nEggs: 3 x 0.10 = 0.30 dollars.\nLight bulbs: 3 x 0.10 = 0.30 dollars.\nCups: 3 x 0.10 = 0.30 dollars.\nRoach traps: 4 x 0.10 = 0.40 dollars.\nTotal cost = 0.20 + 0.30 + 0.30 + 0.30 + 0.40 = 1.20 dollars.",
+   "right": false
+  },
+  {
+   "question": 76,
+   "kept": " Friday",
+   "text": " Friday: 14 pairs\nNext day: 28 pairs\nLast day: 7 pairs\nTotal: 14+28+7 = <<14+28+7=49>>49 pairs\n#### 49",
+   "right": false
+  },
+  {
+   "question": 102,
+   "kept": " The camera recorded that she woke up at 2",
+   "text": " The camera recorded that she woke up at 2:15 am and went to sleep at 2:38 am, a total of 23 minutes.",
+   "right": false
+  },
+  {
+   "question": 190,
+   "kept": " Early snack",
+   "text": " Early snack: 3 oatmeal + 1 chocolate chip = 4 cookies\nLunch: 1 oatmeal\nFriends: 2 sugar\nDinner: 4 oatmeal + 4 chocolate chip = 8 cookies\nTotal: 3+1+4+8 = 16 cookies\n#### 16",
+   "right": false
+  },
+  {
+   "question": 297,
+   "kept": " Spaying",
+   "text": " Spaying: $200\nVaccines: 3*$20 = $60\nBroken vases: 4*$12 = $48\nTotal cost: $200 + $60 + $48 = $298\n#### 298",
+   "right": false
+  },
+  {
+   "question": 313,
+   "kept": " The price of the car in the year 2010 can be calculated using the formula for the value of a depreciating asset",
+   "text": " The price of the car in the year 2010 can be calculated using the formula for the value of a depreciating asset: V = P(1 - r)^t, where P is the original price, r is the annual depreciation rate, and t is the number of years.\nPlugging in the values, we get V = 20000(1 - 0.21)^10 = $<<20000(1-0.21)^10=14400>>14400.",
+   "right": false
+  },
+  {
+   "question": 315,
+   "kept": " Let x be the cost of her shoes.\nThen, the cost of her handbag is 3x - $20.\nSince the handbag cost $20 less than 3 times her shoes, we have",
+   "text": " Let x be the cost of her shoes.\nThen, the cost of her handbag is 3x - $20.\nSince the handbag cost $20 less than 3 times her shoes, we have:\n3x - $20 = $80.\nAdding $20 to both sides, we get:\n3x = $100.\nDividing both sides by 3, we find x = $33.\nTherefore, the cost of her shoes was $33.",
+   "right": false
+  },
+  {
+   "question": 390,
+   "kept": " Jordan should start making the cake at 1",
+   "text": " Jordan should start making the cake at 1:00 pm to have enough time to bake and cool it before 5:00 pm.",
+   "right": false
+  },
+  {
+   "question": 408,
+   "kept": " Monday",
+   "text": " Monday: 2 matches\nFriday: 1 match\nSaturday: 2 * Monday = 2 * 2 = 4 matches\nJoey played 2 + 1 + 4 = <<2+1+4=7>>7 matches in one week",
+   "right": false
+  },
+  {
+   "question": 416,
+   "kept": " Hanging 4 mirrors",
+   "text": " Hanging 4 mirrors: 4 * $129.00 = <<4*129=496>>496\nHanging 2 shelves: 2 * $129.00 = <<2*129=258>>258\nHanging 1 chandelier: $129.00\nHanging 10 pictures: 10 * $129.00 = <<10*129=1290>>1290\nTotal cost = $496 + $258 + $129 + $1290 = <<496+258+129+1290>>1485",
+   "right": false
+  },
+  {
+   "question": 439,
+   "kept": " First, we calculate the total number of Lego sets by multiplying the number of sets by the price per set",
+   "text": " First, we calculate the total number of Lego sets by multiplying the number of sets by the price per set: 13 sets * $15 per set = <<13*15=180>>180\nThen, we calculate the number of video games John bought by multiplying the number of games by the price per game: 8 games * $20 per game = <<8*20=160>>160\nFinally, we subtract the amount of money left from the total amount of Lego sets to find the number of Lego sets he still has: 180 - 160 = <<180-160=20>>20",
+   "right": false
+  },
+  {
+   "question": 462,
+   "kept": " The number of square feet of fabric used for each size is as follows",
+   "text": " The number of square feet of fabric used for each size is as follows:\nSmall: 3 * 11 = 33\nMedium: 4 * 8 = 32\nLarge: 6 * 6 = 36\nThe total number of square feet used is 33 + 32 + 36 = 101.\nTherefore, the quilt will be 101 square feet.",
+   "right": false
+  },
+  {
+   "question": 468,
+   "kept": " First, calculate the total hours worked in April",
+   "text": " First, calculate the total hours worked in April: 7.5 hours/day * 6 days/week = <<7.5*6=45>>45 hours\nThen, calculate the total pay without the additional $10: 45 hours * $1.5/hour = $<<45*1.5=67.50>>67.50\nFinally, calculate the total pay with the additional $10: 67.50 + 10 = $<<67.50+10=77.50>>77.50",
+   "right": false
+  },
+  {
+   "question": 478,
+   "kept": " Tank top",
+   "text": " Tank top: $10\nShorts: $5 + $10 = $15\nShoes: $48 - ($48/2) = $24\nSocks: $8 - $8 = $0\nTotal cost = $10 + $15 + $24 - $0 = $<<10+15+24-0=45>>45",
+   "right": false
+  },
+  {
+   "question": 493,
+   "kept": " Supplies",
+   "text": " Supplies:400\nTravel tickets: 50% of 400 = $<<400*.50=200>>200\nTherefore, travel cost = $400 + $200 = $<<400+200=600>>600.",
+   "right": false
+  },
+  {
+   "question": 512,
+   "kept": " At 8",
+   "text": " At 8:00, 5000 people lined up at a polling station to cast their vote on election day. By midday 2/5 of the people had voted, which is 5000 * 2/5 = 1000. By 16:00 2/3 of the remaining people had voted, which is 5000 * 2/3 = 3333. Thus, the number of those who had not voted by 16:00 was 5000 - 1000 - 3333 = <<5000-1000-3333=1667>>1667.",
+   "right": false
+  },
+  {
+   "question": 525,
+   "kept": " The time it took for each person to do their chores is as follows",
+   "text": " The time it took for each person to do their chores is as follows:\n- Amalia: 4 hours\n- Megan: 2 hours more than Amalia, so 4 + 2 = 6 hours\n- Dior: 4 hours more than Megan, so 6 + 4 = 10 hours\nThe total time they took to do their chores altogether is 4 + 6 + 10 = 16 hours.",
+   "right": false
+  },
+  {
+   "question": 556,
+   "kept": " Let x be the smallest angle.\nThen the other two angles are 2x and 3x.\nThe sum of the angles is 180, so we have",
+   "text": " Let x be the smallest angle.\nThen the other two angles are 2x and 3x.\nThe sum of the angles is 180, so we have:\nx + 2x + 3x = 180\n8x = 180\nx = 22.5\nThe largest angle is 3x = 3 * 22.5 = 67.5 degrees.",
+   "right": false
+  },
+  {
+   "question": 588,
+   "kept": " The ratio of the electric poles and electric wires needed to connect and supply the electricity in a certain neighborhood is 1",
+   "text": " The ratio of the electric poles and electric wires needed to connect and supply the electricity in a certain neighborhood is 1:3. If the total number of electric wires needed to connect the electricity in the neighborhood is 45, the total number of electric poles required by an electric company to supply the electricity in the neighborhood is 45/3 = <<45/3=15>>15.\nTherefore, the total number of electric poles required by an electric company to supply the electricity in the neighborhood is 15.",
+   "right": false
+  },
+  {
+   "question": 601,
+   "kept": " Monday",
+   "text": " Monday: 4 classes * $15/hour = $60\nWednesday: 2 classes * $15/hour + $5/day = $30 + $5 = $35\nTherefore, Tanya earned $60 + $35 = $<<60+35=95>>95 for these two days of teaching.",
+   "right": false
+  },
+  {
+   "question": 605,
+   "kept": " Rayna has 60 more dollars than Kassidy, so Kassidy has 60-x dollars.\nKassidy has 3/4 times as much money as Aurelia, so Aurelia has 3/4x dollars.\nIf they decide to add together their money and share equally among them, then we have",
+   "text": " Rayna has 60 more dollars than Kassidy, so Kassidy has 60-x dollars.\nKassidy has 3/4 times as much money as Aurelia, so Aurelia has 3/4x dollars.\nIf they decide to add together their money and share equally among them, then we have:\n(60+x) + (3/4x) = 120\n(60+x)(4/4) = 120\n120 = 40x\nx = 3\nSo, Rayna has 60+3 = $63, Kassidy has 3/4x = $30, and Aurelia has 3/4x = $15.",
+   "right": false
+  },
+  {
+   "question": 606,
+   "kept": " Multiple-choice",
+   "text": " Multiple-choice: 80% of 10 = 0.8 * 10 = 8 points\nTrue/false: 90% of 20 = 0.9 * 20 = 18 points\nLong answer: 60% of 5 = 0.6 * 5 = 30 points\nTotal points = 8 + 18 + 30 = 66 points\n#### 66",
+   "right": false
+  },
+  {
+   "question": 638,
+   "kept": " The number of hours the AC is used per day is reduced from 8 to 3.\nThe number of kilowatts of electric energy saved in 30 days is calculated as follows",
+   "text": " The number of hours the AC is used per day is reduced from 8 to 3.\nThe number of kilowatts of electric energy saved in 30 days is calculated as follows: 900 W * 30 h = <<900 W * 30=27,000>>27,000 kilowatts of energy saved.\n#### 27,000",
+   "right": false
+  },
+  {
+   "question": 671,
+   "kept": " The total amount Aleena paid for the streaming service by the end of the year can be calculated as follows",
+   "text": " The total amount Aleena paid for the streaming service by the end of the year can be calculated as follows:\n(140 - 10%) * 6 = 140 - 0.10 * 140 = $140 - $14 = $126.\nTherefore, Aleena paid $126 for the streaming service by the end of the year.",
+   "right": false
+  },
+  {
+   "question": 700,
+   "kept": " He stapled 30 reports every 15 minutes, so he stapled 30*6=<<30*6=180>>180 reports from 8",
+   "text": " He stapled 30 reports every 15 minutes, so he stapled 30*6=<<30*6=180>>180 reports from 8:00 AM until 11:00 PM.\n#### 180",
+   "right": false
+  },
+  {
+   "question": 715,
+   "kept": " Large beans",
+   "text": " Large beans: 75\nMedium beans: 2 * 75 = <<2*75=150>>150\nSmall beans: 3 * 150 = <<3*150=450>>450\nTherefore, Grandpa can eat 450 small jelly beans.",
+   "right": false
+  },
+  {
+   "question": 725,
+   "kept": " The total number of hours Josh spent working out can be calculated by adding the number of hours he worked out each week, regardless of how many times he worked out in a week.\n\nWeek 1",
+   "text": " The total number of hours Josh spent working out can be calculated by adding the number of hours he worked out each week, regardless of how many times he worked out in a week.\n\nWeek 1: 4 hours\nWeek 2: 4 hours\nWeek 3: 4 hours\nWeek 4: 4 hours\nWeek 5: 5 hours\nWeek 6: 5 hours\nWeek 7: 5 hours\nWeek 8: 6 hours\nTotal hours = 4+4+4+4+5+5+5+6 = 40 hours\n#### 40",
+   "right": false
+  },
+  {
+   "question": 805,
+   "kept": " First, we need to find the number of marbles Solomon bought from Johanna",
+   "text": " First, we need to find the number of marbles Solomon bought from Johanna: 20 * 2/5 = <<20*2/5=4>>4 marbles.\nThen, we add the marbles Solomon bought from Johanna to the store's 50: 4 + 50 = 54.\nTherefore, the total weight of marbles Solomon has in the store is 20 + 4 = 24 kg.\n#### 24",
+   "right": false
+  },
+  {
+   "question": 808,
+   "kept": " Giant cubes",
+   "text": " Giant cubes: 4 ounces/cube * 3 = 12 ounces\nMedium cubes: 2 ounces/cube * 7 = 14 ounces\nSmall cubes: 0.5 ounces/cube * 8 = 4 ounces\nIn total, he has 12 + 14 + 4 = 32 ounces of water left.",
+   "right": false
+  },
+  {
+   "question": 817,
+   "kept": " Tuesdays",
+   "text": " Tuesdays: 1 hour\nThursdays: 2 hours\nSaturdays: 2 * 1 = 2 hours\nTherefore, she had dance practice for 1 + 2 + 2 = <<1+2+2=5>>5 hours a week.",
+   "right": false
+  },
+  {
+   "question": 867,
+   "kept": " The original price of the book can be found by dividing the sale price by the discount percentage",
+   "text": " The original price of the book can be found by dividing the sale price by the discount percentage: $19.50 / 25% = <<19.50/25=0.78>>0.78.\nThe original price of the book was $19.50 x 0.78 = <<$15>>15.",
+   "right": false
+  },
+  {
+   "question": 880,
+   "kept": " The ratio of popsicles that Betty and Sam have is 5",
+   "text": " The ratio of popsicles that Betty and Sam have is 5:6, which means that Betty has 5x and Sam has 6x popsicles.\nIf the total number of popsicles they have together is 165, then 5x + 6x = 165, which means 11x = 165, so x = 15.\nSo, Sam has 6x = 6 * 15 = 90 more popsicles than Betty.",
+   "right": false
+  },
+  {
+   "question": 932,
+   "kept": " First find the total cost of the implant",
+   "text": " First find the total cost of the implant: 2000 + 500 = <<2000+500=2500>>2500.\nSince he already put down a deposit of $600, he needs to work for 2500/600 = <<2500/600=4.17>>4.17 hours before he has enough to pay for the dental work.",
+   "right": false
+  },
+  {
+   "question": 951,
+   "kept": " The percentage chance that Marcus will actually have to turn in his homework tomorrow is the sum of the probabilities of the three scenarios",
+   "text": " The percentage chance that Marcus will actually have to turn in his homework tomorrow is the sum of the probabilities of the three scenarios:\n50% chance that tomorrow's teacher won't collect the homework\n40% chance that the normal teacher gives everyone an extension\n20% chance that the teacher gives everyone an extension even if the whole class doesn't get one\nThe probability of these scenarios happening is 50% + 40% + 20% = 90%.\nTherefore, the percentage chance that Marcus will actually have to turn in his homework tomorrow is 90%.",
+   "right": false
+  },
+  {
+   "question": 964,
+   "kept": " Monday",
+   "text": " Monday: 32\nTuesday: 2 * 32 = <<2*32=64>>64\nWednesday: 3 * 64 = <<3*64=192>>192\nThursday: 30\nFriday: 25",
+   "right": false
+  },
+  {
+   "question": 1027,
+   "kept": " We first add the price of the Parmesan and mozzarella cheese",
+   "text": " We first add the price of the Parmesan and mozzarella cheese: 2*11 + 3*6 = $22 + $18 = $40.\nSince Amor started with $50, she will have $50 - 40 = $10 left to buy meat.",
+   "right": false
+  },
+  {
+   "question": 1050,
+   "kept": " The ratio of sugar to water is 7",
+   "text": " The ratio of sugar to water is 7:13, so for every 7 parts of sugar, there are 13 parts of water.\nIf Katy used a total of 120 teaspoons of sugar, she used 7/13 * 120 = <<7/13*120=40>>40 parts of sugar.\nTherefore, she used 40/7 = <<40/7=5.71>>5.71 teaspoons of sugar.",
+   "right": false
+  },
+  {
+   "question": 1081,
+   "kept": " Let x be Allen's age.\nThen Darrell's age is 7x.\nTheir total age now is 162, so we have the equation",
+   "text": " Let x be Allen's age.\nThen Darrell's age is 7x.\nTheir total age now is 162, so we have the equation:\nx + 10 = 162.\nSolving for x, we get:\nx = 52.\nTherefore, Allen's age 10 years from now will be 7x = 7 * 52 = <<7*52=364>>364.",
+   "right": false
+  },
+  {
+   "question": 1100,
+   "kept": " First, calculate his salary before the award",
+   "text": " First, calculate his salary before the award: 2000 + 5% = 2025\nThen, calculate his award amount: 5000\nFinally, calculate his total income: 2025 + 5000 = $<<2025+5000=7025>>7,025",
+   "right": false
+  },
+  {
+   "question": 1107,
+   "kept": " Dinner plates",
+   "text": " Dinner plates: 12 plates * $6.00/plate = $72.00\nBowls: 4 bowls * $5.00/bowl = $20.00\nSalad plates: 6 plates * $4.00/plate = $24.00\nTotal cost = $72.00 + $20.00 + $24.00 = $116.00\n#### 116",
+   "right": false
+  },
+  {
+   "question": 1115,
+   "kept": " The ratio of men to women is 5",
+   "text": " The ratio of men to women is 5:9, so there are 5 men for every 9 women.\nIf 20 women alight, there must be 9 women remaining on the bus.\nTherefore, there are 9 women remaining on the bus.",
+   "right": false
+  },
+  {
+   "question": 1116,
+   "kept": " The cost per serving is calculated as follows",
+   "text": " The cost per serving is calculated as follows:\n\n2 pounds of onions x $2.00/pound = $<<2*2.00=4.00>>4.00.\n2 boxes of beef stock x $2.00/box = $<<2*2.00=4.00>>4.00.\nTherefore, the total cost per serving is 4.00 + 4.00 = $<<4.00+4.00=8.00>>8.00.\nThe cost per serving is approximately $8.00.",
+   "right": false
+  },
+  {
+   "question": 1192,
+   "kept": " The candle will be 2 cm shorter after 5 hours, which is 5 * 60 = 300 minutes.\nThe candle will be 2 cm shorter after 300 minutes, which is 0.02 cm.\nTherefore, the candle will be 0.02 cm shorter after burning from 1",
+   "text": " The candle will be 2 cm shorter after 5 hours, which is 5 * 60 = 300 minutes.\nThe candle will be 2 cm shorter after 300 minutes, which is 0.02 cm.\nTherefore, the candle will be 0.02 cm shorter after burning from 1:00 PM to 5:00 PM.",
+   "right": false
+  },
+  {
+   "question": 1245,
+   "kept": " Monday",
+   "text": " Monday: 1 hour\nTuesday: 3 hours\nWednesday: 0.5 hours\nThursday: 2 hours\nFriday: 2 hours\nTherefore, all Peyton\u2019s after-work activities will take 1 + 3 + 0.5 + 2 + 2 = 10 hours.",
+   "right": false
+  },
+  {
+   "question": 1269,
+   "kept": " Anakin",
+   "text": " Anakin: 10\nLocsin: 5\nSea horses: 6 - 3 = 3\nClownfish: 3 + 2 = 5\nSo they caught 10 + 6 + 3 + 5 = <<10+6+3+5=28>>28 fish.",
+   "right": false
+  },
+  {
+   "question": 1277,
+   "kept": " The ratio of 3",
+   "text": " The ratio of 3:2 implies that Gerald spent 3/5 of the total amount. So, if Gerald spent $10, he spent 3/5 * 10 = $6.\nTherefore, Gerald had $100 - $6 = $94 left.",
+   "right": false
+  },
+  {
+   "question": 3,
+   "kept": " There are 7 blue - 3 = <<7-3=4>>4 red shoe boxes left.\nThere are 9 red - (1/3) = <<9-1/3=27/3>>27/3 red shoe boxes are left.\n#### 27",
+   "text": " There are 7 - 3 = <<7-3=4>>4 blue shoe boxes.\nThere are 9 - (1/3) = <<9-(1/3)=8>>8 red shoe boxes.\nThere are 7 - 4 = <<7-4=3>>3 red shoe boxes left in the box.\n#### 3",
+   "right": false
+  },
+  {
+   "question": 86,
+   "kept": " The firefighters have 12 hours to reach their goal. They have already raised 2100 in 3 hours, so they have 12 - 3 = <<12-3=9>>9 hours to reach their goal.\n#### 9",
+   "text": " The firefighters have 6300 - 2100 = <<6300-2100=4200>>4200 hours to reach their goal.",
+   "right": false
+  },
+  {
+   "question": 201,
+   "kept": " Morisette brought 5 apples and 8 oranges.\nKael brought twice the amount of apples, so he brought 2 * 5 = <<2*5=10>>10 apples.\nHe brought half the number of oranges, so he brought 1/2 * 8 = <<1/2*8=4>>4 oranges.\nSo, they have 5 + 8 + 10 + 4 = <<5+8+10+4=37>>37 fruits in total.\n#### 37",
+   "text": " Morisette brought 5 apples and 8 oranges, so she brought 5 + 8 = <<5+8=13>>13 fruits.\nKael brought twice the amount of apples, so he brought 2 * 5 = <<2*5=10>>10 fruits.\nTherefore, they have 5 + 8 + 10 = <<5+8+10=23>>23 fruits in total.",
+   "right": false
+  },
+  {
+   "question": 268,
+   "kept": " 3 customers were kicked out for refusing to wear masks, 4 times that number were kicked out for shoplifting, and 3 times the number of shoplifters were kicked out for physical violence over goods on sale were kicked out.\nTherefore, 3 + 4 + 3 = 10 people were kicked out for other reasons.\n#### 10",
+   "text": " 3 customers were kicked out for refusing to wear masks, 4 times that number were kicked out for shoplifting, and 3 times the number of shoplifters were kicked out for physical violence over goods on sale were kicked out for a total of 50 - 3 - 4 = <<50-3-4=43>>43 people.",
+   "right": false
+  },
+  {
+   "question": 307,
+   "kept": " Annabelle earns 10*20 = <<10*20=200>>200 hours at $10/hour and 15*5 = <<15*5=75>>75 hours at $5/hour.\nHer total earnings are 200+75 = <<200+75=275>>275 dollars.\nShe still needs to save $400 - $275 = <<400-275=125>>125 dollars.\n#### 125",
+   "text": " $400 - ($80 + 10x15) = $400 - $120 + $150 = $270\nShe still needs to save $270 to buy the phone.",
+   "right": false
+  },
+  {
+   "question": 327,
+   "kept": " 16 guests x .75 bags/guest = <<16*.75=12>>12 gift bags\n12 bags x 2 = $<<12*2=24>>24 dollars\n#### 24",
+   "text": " She will spend 16 x $2 = $<<16*2=32>>32 gift bags.\nThat means she will spend $32 on gift bags.",
+   "right": false
+  },
+  {
+   "question": 332,
+   "kept": " On Tuesday, he wants to exercise for twice the amount of time he did on Monday and Sunday combined. So, he wants to exercise for 2 * 16 = 32 minutes on Tuesday.\n#### 32",
+   "text": " On Tuesday, Peter wants to exercise for twice the amount of time he did on Monday and Sunday combined. On Sunday he exercised for 23 minutes, so on Tuesday he should exercise for 2 * 23 = <<2 * 23=46>>46 minutes.",
+   "right": false
+  },
+  {
+   "question": 466,
+   "kept": " There are 20 pencils in the box, and 4 pencils are missing, so there are 20 - 4 = <<20-4=16>>16 pencils missing from the box.\nHence, there are 4 pairs of pencils in the box.\n#### 4",
+   "text": " There are 20 pencils in the box. If there are 4 pencils missing from the box, there are 20 - 4 = <<20-4=16>>16 missing pencils.\nHence, there are 4 pairs of pencils in the box.",
+   "right": false
+  },
+  {
+   "question": 479,
+   "kept": " Mary has 40 window ledges and each ledge has 2 plants, so she will have 40 * 2 = <<40*2=80>>80 potted plants to give away.\n#### 80",
+   "text": " Mary has 40 window ledges and each ledge has 2 plants so she will have 40 * 2 = <<40*2=80>>80 plants.\nAfter giving away 18 plants, she will have 80 - 18 = <<80-18=62>>62 plants.",
+   "right": false
+  },
+  {
+   "question": 718,
+   "kept": " There are 27 unicorns left in the world, and one third of them are in the Scottish Highlands.  Two thirds of the Scottish unicorns are female, so there are 27 * 1/3 = <<27*1/3=9>>9 female Scottish unicorns in the Scottish Highlands.\n#### 9",
+   "text": " There are 27 unicorns, and one third of them are in the Scottish Highlands, which is 27/3 = <<27/3=9>>9.\nTwo thirds of the Scottish unicorns are female, which is 2/3 * 9 = <<2/3*9=6>>6.\nTherefore, there are 6 female Scottish unicorns.",
+   "right": false
+  },
+  {
+   "question": 772,
+   "kept": " 125 - 20 - 60% of 20 = $125 - 20 - 0.60 * 20 = $125 - 20 - $12 = $103\n#### 103",
+   "text": " 20(2)+60%=<<20*2+60%=40+60=100>>100\nHe brings $125 - 40 = $85 with him.",
+   "right": false
+  },
+  {
+   "question": 799,
+   "kept": " $50 - ($50/2) - $10 = $50 - $25 - $10 = $25\n#### 25",
+   "text": " $50 - ($50/2) - $10 = $50 - $25 - $10 = $25\nTherefore, she has $25 left.",
+   "right": false
+  },
+  {
+   "question": 865,
+   "kept": " The total number of inhabitants in Soda is 23786. The number of men is 8417, and the number of women is 9092. The number of children is 23786 - 8417 - 9092 = <<23786-8417-9092=14286>>14286.\n#### 14286",
+   "text": " The total number of inhabitants in Soda is 23786, of which 8417 are men and 9092 are women. The rest of the population is children, so the number of kids is not specified in the question.",
+   "right": false
+  },
+  {
+   "question": 876,
+   "kept": " The man eats 5*7 = <<5*7=35>>35 sandwiches per week.\nThe wife eats 4*7 = <<4*7=28>>28 sandwiches per week.\nThe son eats 2*7 = <<2*7=14>>14 sandwiches per week.\nIn total, the family eats 35+28+14 = <<35+28+14=77>>77 sandwiches in one week.\n#### 77",
+   "text": " The man eats 5*7 = <<5*7=35>>35 sandwiches.\nThe wife eats 4*7 = <<4*7=28>>28 sandwiches.\nTheir son eats 2*7 = <<2*7=14>>14 sandwiches.\nIn total, they eat 35+28+14 = <<35+28+14=77>>77 sandwiches in one week.",
+   "right": false
+  },
+  {
+   "question": 939,
+   "kept": " 40% of the river's total water is used by the city for non-industrial purposes, which is 40/100 * 80 = <<40/100 * 80=32>>32%.\n#### 32",
+   "text": " 40% of the water from the Colorado River is used for industrial purposes, so 40% of 80% = <<40% of 80%=32>>32% of the river's total water is used by the city for non-industrial purposes.",
+   "right": false
+  },
+  {
+   "question": 987,
+   "kept": " Raymond started with $21, saved $11, and spent $5 + $19 = $34.\nTherefore, Raymond has $21 - $11 - $34 = $<<21-11-34=4>>4 dollars left.\n#### 4",
+   "text": " $21 - $11 = $<<21-11=10>>10.\nHe spent $5 on a comic book and $19 on a puzzle, so he spent 5 + 19 = $<<5+19=24>>24 on the comic book and $19 on the puzzle.\nTherefore, Raymond has $21 - 10 - 5 - 19 = $<<21-10-5-19=6>>6 left.\n#### 6",
+   "right": false
+  },
+  {
+   "question": 1019,
+   "kept": " Ali has 4 x $10 = $40.\nHe gives her sister half of the total money, which is $40/2 = $20.\nHe uses 3/5 of the remaining amount of money, which is $40 - $20 = $20, to buy dinner.\nSo, after buying dinner, Ali has 40 - 20 = $<<40-20=20>>20 dollars.\n#### 20",
+   "text": " Ali has 4 x $10 = $40.\nHe uses 3/5 of $40 = $<<40*.3/5=24>>24 of the money to buy dinner.\nSo, after buying dinner, Ali has 40 - 24 = $<<40-24=16>>16.\nTherefore, Ali has $16 after buying dinner.",
+   "right": false
+  },
+  {
+   "question": 1096,
+   "kept": " The company spent $15000 for the first year, and a third of that amount for the second year, which is one-third of $15000 = $15000/3 = $5000.\nTherefore, the total amount spent on advertising for the two years is $15000 + $5000 = <<15000+5000=20000>>20000.\n#### 20000",
+   "text": " The company spent $15000 for the first year, and a third of that amount for the second year, which is one-third of $15000 = $15000 * 1/3 = $5000.\nTherefore, the total amount spent on advertising for the two years is $15000 + $5000 = <<15000+5000=15000>>15000.",
+   "right": false
+  },
+  {
+   "question": 1129,
+   "kept": " The original price of each T-shirt is $8, so 2 T-shirts cost 2 * $8 = $<<2*8=16>>16 dollars.\nThe original price of the shoes is $40, so 40% of $40 is $40 * 40/100 = $<<40*40/100=16>>16 dollars.\nSo, Jake spends 16 + 16 = $<<16+16=32>>32 dollars at the store.\n#### 32",
+   "text": " The price of the 2 T-shirts is 2 * $8 = $<<2*8=16>>16.\nThe price of the shoes is 40% of $40 = 40/100 * 40 = $<<40/100*40=16>>16.\nSo, Jake spends $16 + $16 = $<<16+16=32>>32 at the store.",
+   "right": false
+  },
+  {
+   "question": 1166,
+   "kept": " Doctor Jones has 9 hours to work on Monday, and he has 10 appointments that take 30 minutes each. So, he has 9 hours - 10 appointments = 9 hours - 30 minutes = 8.5 hours left to update his records.\n#### 8.5",
+   "text": " Doctor Jones has 9 hours at the clinic on Monday. He has to do rounds to check on inpatients staying at the clinic, which takes 20 minutes per inpatient, and he has 10 appointments, which take 30 minutes each. So, he has 9 hours - (20 minutes/inpatient x 10 appointments) = 6 hours left to update his records.",
+   "right": false
+  },
+  {
+   "question": 1168,
+   "kept": " A robe takes 2 bolts of blue fiber and half that much white fiber, so 2+0.5=<<2+0.5=2.5>>2.5 bolts in total.\n#### 2.5",
+   "text": " A robe takes 2 bolts of blue fiber and half that much white fiber, so 2+0.5=<<2+0.5=2.5>>2.5 bolts in total.",
+   "right": false
+  },
+  {
+   "question": 1236,
+   "kept": " 4 classes/week * 2 hours/class = 8 hours/week.\n8 hours/week * 6 weeks = 48 hours of class time.\n48 hours/week * 1.5 hours/recipe = 75 recipes learned.\n#### 75",
+   "text": " First, we need to figure out the total number of hours the class meets in 6 weeks. 4 times a week * 2 hours each time = 8 hours per week.\nThen, we divide the total time by the number of hours each recipe takes to learn a new recipe, which is 1.5 hours.\nThis gives us 8 hours/1.5 hours = <<8/1.5=5>>5 recipes.\nTherefore, John will learn 5 recipes in the cooking class.",
+   "right": false
+  },
+  {
+   "question": 1238,
+   "kept": " Gomer ate 5 less than 23 scoops, so he ate 23 - 5 = $<<23-5=18>>18 scoops of mashed potatoes.\nHe ate 18 scoops in 3 less than 6 potatoes, so he ate 6/3 = <<6/3=2>>2 potatoes.\nTherefore, Gomer ate 18 - 2 = $<<18-2=16>>16 scoops of mashed potatoes.\n#### 16",
+   "text": " Gomer ate 5 - 3 = <<5-3=2>>2 scoops of mashed potatoes.\nHe ate 23 - 2 = <<23-2=21>>21 potatoes.",
+   "right": false
+  },
+  {
+   "question": 1313,
+   "kept": " There were 50 fairies initially.\nAfter 20 minutes, 50 - 20 = <<50-20=30>>30 fairies remained.\nAfter 10 minutes, 30 - 10 = <<30-10=20>>20 fairies remained.\nAfter 30 minutes, 20 - 30 = <<20-30=-10>>-10 fairies remained.\nThere were 50 - 30 - 10 = <<50-30-10=10>>10 fairies remaining.\n#### 10",
+   "text": " There are 50 fairies initially flying above the forest.\nAfter twenty minutes, 50/2 = <<50/2=25>>25 fairies flew away.\nThere are 50 - 25 = <<50-25=25>>25 fairies remaining.",
+   "right": false
+  }
+ ]
+}
