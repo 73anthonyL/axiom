@@ -195,11 +195,11 @@ fitted on the answers that were not cut and gives every cut answer its chance of
 | Change of place on the whole leaderboard, typical model | 28 of 6,389 |
 | Models of the first 100 that leave the first 100 | **20** (17 to 24) |
 
-To test it, five small models finished 240 of their cut answers on a laptop. 24.2% were right and the estimate expected 28.8%, so it is probably a
-little too high. The registered limit was 10 points. Two of my five predictions missed: I expected fewer models to lose 5 points, and larger
+To test it, five small models finished 240 of their cut answers. The estimate expected 28.8% to be right. It was 24.2% with 4-bit copies on a laptop
+and 26.7% with the original weights on a second machine, so the estimate may be a little too high. The registered limit was 10 points. Two of my five predictions missed: I expected fewer models to lose 5 points, and larger
 changes of place. Rules, predictions and results: [docs/prereg/leaderboard.md](docs/prereg/leaderboard.md).
 
-To look up a model, open [docs/index.html](docs/index.html) in a browser after cloning.
+**[Look up a model](https://73anthonyl.github.io/axiom/)**
 
 ## What it cannot do
 
@@ -234,3 +234,8 @@ material, `bugs/kit` the briefs its authors were given.
 `bugs/human`, `bugs/rounds/H` and `bugs/rounds/N` are the same for the second and third tests, with the
 source of every mistake and the licences of the projects.
 Prior work: [docs/PRIOR_ART.md](docs/PRIOR_ART.md).
+
+## License
+
+[MIT](LICENSE). It does not cover the code from other projects in `bugs/rounds/H` and `bugs/rounds/N`, which keeps the licences in
+`bugs/human/licenses`.

@@ -169,19 +169,19 @@ Test 1 held, so the estimates are published: `estimates.csv`, `places.csv` and `
 
 **Part 2.** Each model finished 48 of its cut answers. All 240 texts are in `results/leaderboard/finished/`.
 
-| Model, as a 4-bit copy | Right | Expected | Control: right before / now, same verdict, of 24 |
-|---|---|---|---|
-| `Phi-3-mini-4k-instruct` | 30 of 48 | 32.7 | 20 / 18, 16 |
-| `stablelm-2-zephyr-1_6b` | 17 of 48 | 17.1 | 9 / 10, 19 |
-| `h2o-danube2-1.8b-chat` | 7 of 48 | 11.2 | 9 / 7, 20 |
-| `Qwen1.5-1.8B-Chat` | 4 of 48 | 7.0 | 6 / 9, 19 |
-| `gemma-2b-it` | 0 of 48 | 1.3 | 4 / 0, 20 |
-| **All five** | **58 of 240** | **69.3** | **48 / 44, 94 of 120** |
+| Model, as a 4-bit copy | Right | Expected | Control: right before / now, same verdict, of 24 | Original weights, second machine |
+|---|---|---|---|---|
+| `Phi-3-mini-4k-instruct` | 30 of 48 | 32.7 | 20 / 18, 16 | 36 |
+| `stablelm-2-zephyr-1_6b` | 17 of 48 | 17.1 | 9 / 10, 19 | 15 |
+| `h2o-danube2-1.8b-chat` | 7 of 48 | 11.2 | 9 / 7, 20 | 4 |
+| `Qwen1.5-1.8B-Chat` | 4 of 48 | 7.0 | 6 / 9, 19 | 8 |
+| `gemma-2b-it` | 0 of 48 | 1.3 | 4 / 0, 20 | 1 |
+| **All five** | **58 of 240** | **69.3** | **48 / 44, 94 of 120** | **64** |
 
-- **The estimates are probably a little too high.** All five models did worse than expected, and the interval leaves out zero. The copies are part of
-  it: they give the leaderboard's own verdict on only 94 of 120 uncut questions.
-- **The run with the original weights** on another machine is not finished. Four models have 28 of 192 right, where the fit expects 36.6, which is 4.5 points too few.
-  Those files are not in this repository, so this is a note and not a result.
+- **The original weights agree better with the estimate.** On a second machine the same 240 answers gave 64 right (26.7%), 2.2 points too few. That run
+  finished after this one, and it stays within the limit, so the estimates are not withdrawn. Its files are not in this repository yet.
+- **The estimates may still be a little too high.** Both runs came in below them, and the interval of the 4-bit run leaves out zero. The 4-bit copies are part of
+  that: they give the leaderboard's own verdict on only 94 of 120 uncut questions.
 - **Small models only.** The best of the five scores 74.5%. For a large one there is one check, which I had seen before: `Meta-Llama-3-70B-Instruct` scored 85.4%, the
   estimate is 90.6% and Abacus AI's rerun gave 90.9%.
 - **Test 3.** On 391,471 hidden answers the fit expects 38.48% right and 38.49% were right (AUC 0.937). It works on answers that were not cut.
