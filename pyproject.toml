@@ -21,6 +21,7 @@ api = ["anthropic>=1"]
 [project.scripts]
 axiom = "axiom.cli:main"
 axiom-graders = "axiom.survey:main"
+axiom-labels = "axiom.labels:main"
 
 [project.urls]
 Repository = "https://github.com/73anthonyL/axiom"
