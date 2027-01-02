@@ -142,8 +142,10 @@ def test_the_published_answers_give_the_published_test():
     files = [site.json.loads(f.read_text()) for f in (site.OUT / "finished").glob("*.json")]
     right = {d["model"]: sum(a["right"] for a in d["answers"][:d["finished"]]) for d in files}
     assert right == {name: m["right"] for name, m in test["models"].items()}
-    assert (sum(right.values()), test["answers"]) == (58, 240) and site.held({
+    assert (sum(right.values()), test["answers"]) == (55, 240) and site.held({
         "test 1, finished answers": test})
+    # Microsoft replaced the weights of Phi-3 after the leaderboard had tested it.
+    assert all("april" in d["source"] for d in files if "Phi-3" in d["model"])
 
 
 def test_estimates_reach_the_page_only_if_the_registered_test_held(tmp_path, monkeypatch):
