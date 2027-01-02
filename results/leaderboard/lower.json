@@ -1,0 +1,37 @@
+{
+ "as estimated": {
+  "factor": 1.0,
+  "median gain": 2.13,
+  "median change of rank": 28.0,
+  "% that move 100 places": 13.9,
+  "leave the first 100": 20
+ },
+ "as test 1 found": {
+  "factor": 0.8,
+  "median gain": 1.7,
+  "median change of rank": 22.0,
+  "% that move 100 places": 8.0,
+  "leave the first 100": 13
+ },
+ "low end of its interval": {
+  "factor": 0.66,
+  "median gain": 1.4,
+  "median change of rank": 19.0,
+  "% that move 100 places": 5.3,
+  "leave the first 100": 11
+ },
+ "half": {
+  "factor": 0.5,
+  "median gain": 1.07,
+  "median change of rank": 14.0,
+  "% that move 100 places": 3.3,
+  "leave the first 100": 6
+ },
+ "a quarter": {
+  "factor": 0.25,
+  "median gain": 0.53,
+  "median change of rank": 7.0,
+  "% that move 100 places": 1.1,
+  "leave the first 100": 3
+ }
+}

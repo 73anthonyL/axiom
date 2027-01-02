@@ -39,14 +39,14 @@
    },
    "microsoft__Phi-3-mini-4k-instruct": {
     "finished": 48,
-    "right": 30,
-    "right %": 62.5,
+    "right": 27,
+    "right %": 56.2,
     "expected %": 68.0,
     "control": [
      24,
      20,
-     18,
-     16
+     20,
+     20
     ]
    },
    "stabilityai__stablelm-2-zephyr-1_6b": {
@@ -63,12 +63,12 @@
    }
   },
   "answers": 240,
-  "right %": 24.2,
+  "right %": 22.9,
   "expected %": 28.8,
-  "difference": -4.7,
+  "difference": -5.9,
   "interval": [
-   -8.8,
-   -0.4
+   -9.9,
+   -1.7
   ]
  },
  "test 2, Llama-3-70B-Instruct": {
