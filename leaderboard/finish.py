@@ -50,6 +50,30 @@ def start(tokens: list[int], decode) -> list[int]:
     return tokens[:low]
 
 
+def rule_out_broken_words(net) -> int:
+    """Some old 4-bit copies have no valid numbers for reserved words that no text contains. One NaN
+    among the word scores makes every next word `<unk>`, so these words are never chosen."""
+    import mlx.core as mx
+    import mlx.nn as nn
+    head = getattr(net, "lm_head", None)
+    if not isinstance(head, nn.QuantizedLinear):
+        return 0
+    whole = mx.isfinite(head.scales).all(1) & mx.isfinite(head.biases).all(1)
+    broken = int((~whole).sum())
+
+    class Valid(nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.head = head
+
+        def __call__(self, x):
+            return mx.where(whole, self.head(x), -mx.inf)
+
+    if broken:
+        net.lm_head = Valid()
+    return broken
+
+
 def main(name: str, source: str, most: int = 48, at_once: int = 2) -> None:
     import mlx.core as mx
     from mlx_lm import batch_generate, load
@@ -65,6 +89,7 @@ def main(name: str, source: str, most: int = 48, at_once: int = 2) -> None:
     cut = sorted(pick.sample(cut, min(most, len(cut))))
     whole = sorted(pick.sample(whole, min(most // 2, len(whole))))
     net, words = load(source)
+    broken = rule_out_broken_words(net)
     for t in set(asked[0]["input_tokens"][0]):       # stop where the next question begins
         if words.decode([t]).strip() == "Question":
             words.add_eos_token(t)
@@ -82,7 +107,7 @@ def main(name: str, source: str, most: int = 48, at_once: int = 2) -> None:
            "finished": len(cut), "now right": sum(right[i] for i in cut),
            "control": len(whole), "control same verdict": sum(right[i] == before[i] for i in whole),
            "control right before": sum(before.values()),
-           "control right now": sum(right[i] for i in whole)}
+           "control right now": sum(right[i] for i in whole), "words ruled out": broken}
     folder = regrade.WORK / "finished"
     folder.mkdir(exist_ok=True)
     answers = [{"question": i, "kept": asked[i]["predictions"][0], "text": text[i],

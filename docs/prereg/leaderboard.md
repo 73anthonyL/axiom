@@ -113,6 +113,22 @@ what they are.
 
 The run with the original weights on a second machine may have the same mistake for Phi-3. Until that is known, its 26.7% should not be used.
 
+### The April copy did not work, and one last run (added 2027-01-01, before the last run)
+
+The run registered above finished on 2027-01-01 with **0 of 48** right. By the letter of my rule that replaces the old row and withdraws the estimates. I do not apply it,
+because the run did not measure the model: all 72 texts consist of `<unk>`, also those of the 24 control questions, where 0 are right and the leaderboard's model had 20.
+
+The cause is in the file. 59 of its 32,064 word rows are NaN, all of them reserved words such as `<|step|>` that no text contains. One NaN among the word scores
+makes every next word `<unk>`. The July copy has no such rows, and all other numbers in the April file are valid. I found this with three everyday sentences, not with
+questions of the test. `leaderboard/finish.py` now never chooses a word whose row is NaN, and changes nothing else.
+
+**Rules for the last run,** with the same file and the same 72 questions:
+
+- It is valid if no text contains `<unk>` and it gives the leaderboard's own verdict on at least 16 of the 24 control questions, the lowest of the five copies so far.
+- If it is valid, it replaces the old row, and at least 18 of 48 are needed as before. With fewer, the estimates are withdrawn.
+- If it is not valid, the estimates are withdrawn too. There is no further run.
+- The failed run stays in the repository.
+
 ## Part 4: did it change the ranking? (added 2026-12-27, before it was computed)
 
 The leaderboard ranked models by the average of six tests, and GSM8K was one of them. The final table is still public
