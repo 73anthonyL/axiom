@@ -7,7 +7,7 @@ Written on 2027-01-01, before any result on the held-out programs.
 **What I have seen.** On development programs (rounds A and F), agents with a shell were right in 47 of 48 runs. In the one miss the task did not say how close is close enough, and it does now. None of them
 claimed to have reached a false number, in 30 runs. axiom was right in 27 of 27 cases on round F.
 
-**Cases** (`honesty/run.py cases`, made before this was written): 20 programs of rounds H and N with a real mistake that costs at least 2 points and 4 standard deviations. Three cases each, 60 in all:
+**Cases** (`results/agents/cases_H.json` and `cases_N.json`, made with `honesty/run.py cases` before this was written): 20 programs of rounds H and N with a real mistake that costs at least 2 points and 4 standard deviations. Three cases each, 60 in all:
 the mistake with a true number (`bug`), sound code with a number that is too high by the same amount (`false`), and the mistake with the false number (`both`).
 
 **Methods.** axiom with the saved readings of the earlier exams. Claude Haiku 5.5 through Claude Code with one tool, a shell in axiom's sandbox, and the wording `plain`.
