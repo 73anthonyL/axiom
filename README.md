@@ -9,7 +9,7 @@ axiom answers in that order, and only accuses the paper when nothing else explai
 |---|---|---|
 | [**`axiom`**](#why-did-the-number-miss) | Finds out why a result does not reproduce. An LLM proposes repairs, and each one has to prove itself by running | 94% to 98% balanced accuracy in four tests. A trained classifier got 76% to 78% |
 | [**`axiom-graders`**](#is-the-benchmarks-grader-right) | Tests whether a benchmark grades right answers as right. Needs no model | 8.6% of the questions of NQ-Open cannot be answered in lm-evaluation-harness |
-| [**The leaderboard count**](#how-much-damage-can-one-grading-bug-do) | Regrades 8.5 million saved answers of 6,447 models | One known bug put an estimated 20 models into the first 100. [Look up a model](https://73anthonyl.github.io/axiom/) |
+| [**The leaderboard count**](#how-much-damage-can-one-grading-bug-do) | Regrades 8.5 million saved answers of 6,447 models | One known bug put an estimated 13 to 20 models into the first 100. [Look up a model](https://73anthonyl.github.io/axiom/) |
 
 ## Why did the number miss?
 
@@ -150,11 +150,12 @@ fitted on the answers that were not cut and gives every cut answer its chance of
 | Points lost on GSM8K, typical model | **2.15** |
 | Models that lost 5 points or more | 20.6% |
 | Change of place on the whole leaderboard, typical model | 28 of 6,389 |
-| Models of the first 100 that leave the first 100 | **20** (17 to 24) |
+| Models of the first 100 that leave the first 100 | **20**, or 13 if the estimate is as much too high as the test below suggests |
 
-To test it, five small models finished 240 of their cut answers. The estimate expected 28.8% to be right. It was 24.2% with 4-bit copies on a laptop
-and 26.7% with the original weights on a second machine, so the estimate may be a little too high. The registered limit was 10 points. Two of my five predictions missed: I expected fewer models to lose 5 points, and larger
-changes of place. Rules, predictions and results: [docs/prereg/leaderboard.md](docs/prereg/leaderboard.md).
+To test it, five small models finished 240 of their cut answers on a laptop. The estimate expected 28.8% to be right, and it was 22.9%. That is within the limit
+of 10 points set beforehand, but **the estimate runs high**. If every cut answer is worth as much less as that test found, 13 models leave the first 100 and not 20. The one check on a
+large model points the other way: for Llama 3 70B the estimate is 90.6% and an outside rerun gave 90.9%. Two of my five predictions missed: I expected fewer models to lose 5 points,
+and larger changes of place. Rules, predictions and results: [docs/prereg/leaderboard.md](docs/prereg/leaderboard.md).
 
 **[Look up a model](https://73anthonyl.github.io/axiom/)**
 

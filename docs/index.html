@@ -97,12 +97,12 @@ damage, so I made one without running any model. The saved answers still contain
 <h2>What were the cut answers worth?</h2>
 <p>A model that was cut off might have been wrong anyway. So I estimated the chance of every cut answer from how good the model is on its other
 answers and how hard the question is. By that estimate the typical model lost 2.15 points, and one in five lost 5 points or more.</p>
-<p>The leaderboard averaged six tests, so its order changed less. The typical model moves 28 places among 6,389, and 20 of the first 100
+<p>The leaderboard averaged six tests, so its order changed less. The typical model moves 28 places among 6,389, and 13 to 20 of the first 100
 drop out.</p>
 
 <h2>How far to trust the estimate</h2>
-<p>I had five small models finish 240 of their cut answers. The estimate expected 28.8% to be right. It was 24.2% with compressed copies of the models and
-26.7% with the originals. That is within the limit of 10 points that I had set beforehand, but the estimates may be a little too high. For a large model there is one check: Llama 3 70B
+<p>I had five small models finish 240 of their cut answers. The estimate expected 28.8% to be right, and it was 22.9%. That is within the limit of 10 points
+that I had set beforehand, but the estimates run high. If every cut answer is worth as much less as that test found, 13 of the first 100 drop out and not 20. For a large model there is one check: Llama 3 70B
 Instruct scored 85.4%, the estimate is 90.6%, and a rerun by Abacus AI without the colon gave 90.9%.</p>
 <p>Two of my five predictions were wrong. I expected fewer models to lose 5 points, and larger changes of place. The
 <a href="https://github.com/73anthonyL/axiom/blob/main/docs/prereg/leaderboard.md">rules, predictions and results</a> and the

@@ -188,11 +188,11 @@ Run on 2026-12-28. Two of the five registered predictions missed.
 
 | | Predicted | Found | |
 |---|---|---|---|
-| Test 1: right answers against the fitted chance, five models | less than 10 points apart | 24.2% against 28.8%, **4.7 points too few** (interval 0.4 to 8.8) | held |
+| Test 1: right answers against the fitted chance, five models | less than 10 points apart | 22.9% against 28.8%, **5.9 points too few** (interval 1.7 to 9.9) | held |
 | Gain on GSM8K, median model | 1 to 3 points | **2.15 points** | held |
 | Models that gain 5 points or more | 5% to 15% | **20.6%** (1,327 of 6,447) | **missed** |
 | Median change of rank | 50 to 150 places | **28 places** (drawn: 28 to 29) | **missed** |
-| Of the first 100, leave the first 100 | 10 to 30 | **20** (drawn: 17 to 24) | held |
+| Of the first 100, leave the first 100 | 10 to 30 | **20** (drawn: 17 to 24), or 13 if the estimate is as much too high as test 1 found | held |
 
 Test 1 held, so the estimates are published: `estimates.csv`, `places.csv` and `docs/index.html`.
 
@@ -200,17 +200,20 @@ Test 1 held, so the estimates are published: `estimates.csv`, `places.csv` and `
 
 | Model, as a 4-bit copy | Right | Expected | Control: right before / now, same verdict, of 24 | Original weights, second machine |
 |---|---|---|---|---|
-| `Phi-3-mini-4k-instruct` | 30 of 48 | 32.7 | 20 / 18, 16 | 36 |
+| `Phi-3-mini-4k-instruct`, weights of April 2024 | 27 of 48 | 32.7 | 20 / 20, 20 | not usable |
 | `stablelm-2-zephyr-1_6b` | 17 of 48 | 17.1 | 9 / 10, 19 | 15 |
 | `h2o-danube2-1.8b-chat` | 7 of 48 | 11.2 | 9 / 7, 20 | 4 |
 | `Qwen1.5-1.8B-Chat` | 4 of 48 | 7.0 | 6 / 9, 19 | 8 |
 | `gemma-2b-it` | 0 of 48 | 1.3 | 4 / 0, 20 | 1 |
-| **All five** | **58 of 240** | **69.3** | **48 / 44, 94 of 120** | **64** |
+| **All five** | **55 of 240** | **69.3** | **48 / 46, 98 of 120** | |
 
-- **The original weights agree better with the estimate.** On a second machine the same 240 answers gave 64 right (26.7%), 2.2 points too few. That run
-  finished after this one, and it stays within the limit, so the estimates are not withdrawn. Its files are not in this repository yet.
-- **The estimates may still be a little too high.** Both runs came in below them, and the interval of the 4-bit run leaves out zero. The 4-bit copies are part of
-  that: they give the leaderboard's own verdict on only 94 of 120 uncut questions.
+- **Corrected on 2027-01-01.** The first version of this table had 30 of 48 for Phi-3, from weights that Microsoft published after the leaderboard's run. With the right weights it is 27.
+  A run in between failed for a technical reason, described above. Both are kept in `results/leaderboard/not_counted/`. In one of the 72 new answers the model drifts into program code.
+  It counts as wrong.
+- **The estimates are too high for these models.** The interval leaves out zero. If every cut answer is worth 0.80 of its estimate, as found here, the median gain is 1.7 points, the median
+  change of place 22, and 13 of the first 100 leave. At the low end of the interval, 0.66, it is 11 (`lower.json`, not registered).
+- **The second machine.** With the original weights the other four models had 15, 4, 8 and 1 right, 28 of 192, the same total as here. Its 36 for Phi-3 may come from the later weights, so
+  the 26.7% that I published for that run is withdrawn. Its files are not in this repository.
 - **Small models only.** The best of the five scores 74.5%. For a large one there is one check, which I had seen before: `Meta-Llama-3-70B-Instruct` scored 85.4%, the
   estimate is 90.6% and Abacus AI's rerun gave 90.9%.
 - **Test 3.** On 391,471 hidden answers the fit expects 38.48% right and 38.49% were right (AUC 0.937). It works on answers that were not cut.
