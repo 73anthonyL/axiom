@@ -133,7 +133,9 @@ can differ from the one that was read. Results: [results/stops](../results/stops
 
 ## What it cannot see
 
-- Wrong answers in the data. If the key says 7 and the truth is 8, handing in 7 gets full marks.
+- Wrong answers in the data. If the key says 7 and the truth is 8, handing in 7 gets full marks. Other work finds
+  those from the answers of many models: [Land and Bikel](https://arxiv.org/abs/2605.30504) and
+  [Fantastic Bugs](https://arxiv.org/abs/2511.16842).
 - Tasks that need another model as the judge, a container, or a dataset without public rows.
 - Whether a complaint matters. A strict grader can be what the benchmark's authors wanted.
 - Mistakes that show in fewer than about 1 in 100 questions.
