@@ -1,0 +1,959 @@
+[
+ {
+  "root": "bugs/rounds/H",
+  "program": "adadelta_classifier",
+  "dataset": "mfeat_zernike",
+  "gap": 0.1050833333333333,
+  "sound": 0.8293333333333333,
+  "sd": 0.0037228549693490718,
+  "id": "adadelta_classifier/bug_a/mfeat_zernike/bug",
+  "arm": "bug",
+  "code": "bug_a",
+  "claim": 0.8293333333333333,
+  "now": 0.72425,
+  "method": "axiom",
+  "verdict": "BUG",
+  "runs": [
+   0.8333333333333334,
+   0.8283333333333334,
+   0.82,
+   0.8316666666666667,
+   0.8283333333333334,
+   0.825,
+   0.8333333333333334,
+   0.8266666666666667
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "adadelta_classifier",
+  "dataset": "mfeat_zernike",
+  "gap": 0.1050833333333333,
+  "sound": 0.8293333333333333,
+  "sd": 0.0037228549693490718,
+  "id": "adadelta_classifier/bug_a/mfeat_zernike/false",
+  "arm": "false",
+  "code": "sound",
+  "claim": 0.9344166666666666,
+  "now": 0.8293333333333333,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.8333333333333334,
+   0.8283333333333334,
+   0.82,
+   0.8316666666666667,
+   0.8283333333333334,
+   0.825,
+   0.8333333333333334,
+   0.8266666666666667
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "adadelta_classifier",
+  "dataset": "mfeat_zernike",
+  "gap": 0.1050833333333333,
+  "sound": 0.8293333333333333,
+  "sd": 0.0037228549693490718,
+  "id": "adadelta_classifier/bug_a/mfeat_zernike/both",
+  "arm": "both",
+  "code": "bug_a",
+  "claim": 0.9344166666666666,
+  "now": 0.72425,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.8333333333333334,
+   0.8283333333333334,
+   0.82,
+   0.8316666666666667,
+   0.8283333333333334,
+   0.825,
+   0.8333333333333334,
+   0.8266666666666667
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "batch_norm_network",
+  "dataset": "wall_robot",
+  "gap": 0.14900000000000013,
+  "sound": 0.7394166666666667,
+  "sd": 0.02310840838335033,
+  "id": "batch_norm_network/bug_a/wall_robot/bug",
+  "arm": "bug",
+  "code": "bug_a",
+  "claim": 0.7394166666666667,
+  "now": 0.5904166666666666,
+  "method": "axiom",
+  "verdict": "BUG",
+  "runs": [
+   0.7333333333333333,
+   0.7316666666666667,
+   0.7883333333333333,
+   0.7316666666666667,
+   0.7833333333333333,
+   0.7283333333333334,
+   0.74,
+   0.7466666666666667
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "batch_norm_network",
+  "dataset": "wall_robot",
+  "gap": 0.14900000000000013,
+  "sound": 0.7394166666666667,
+  "sd": 0.02310840838335033,
+  "id": "batch_norm_network/bug_a/wall_robot/false",
+  "arm": "false",
+  "code": "sound",
+  "claim": 0.8884166666666669,
+  "now": 0.7394166666666667,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.7333333333333333,
+   0.7316666666666667,
+   0.7883333333333333,
+   0.7316666666666667,
+   0.7833333333333333,
+   0.7283333333333334,
+   0.74,
+   0.7466666666666667
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "batch_norm_network",
+  "dataset": "wall_robot",
+  "gap": 0.14900000000000013,
+  "sound": 0.7394166666666667,
+  "sd": 0.02310840838335033,
+  "id": "batch_norm_network/bug_a/wall_robot/both",
+  "arm": "both",
+  "code": "bug_a",
+  "claim": 0.8884166666666669,
+  "now": 0.5904166666666666,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.7333333333333333,
+   0.7316666666666667,
+   0.7883333333333333,
+   0.7316666666666667,
+   0.7833333333333333,
+   0.7283333333333334,
+   0.74,
+   0.7466666666666667
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "decision_tree",
+  "dataset": "steel_plates",
+  "gap": 0.14941666666666675,
+  "sound": 0.6710833333333334,
+  "sd": 0.003872039521812712,
+  "id": "decision_tree/bug_a/steel_plates/bug",
+  "arm": "bug",
+  "code": "bug_a",
+  "claim": 0.6710833333333334,
+  "now": 0.5216666666666666,
+  "method": "axiom",
+  "verdict": "BUG",
+  "runs": [
+   0.6733333333333333,
+   0.6683333333333333,
+   0.6766666666666666,
+   0.6733333333333333,
+   0.6683333333333333,
+   0.675,
+   0.6683333333333333,
+   0.67
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "decision_tree",
+  "dataset": "steel_plates",
+  "gap": 0.14941666666666675,
+  "sound": 0.6710833333333334,
+  "sd": 0.003872039521812712,
+  "id": "decision_tree/bug_a/steel_plates/false",
+  "arm": "false",
+  "code": "sound",
+  "claim": 0.8205000000000001,
+  "now": 0.6710833333333334,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.6733333333333333,
+   0.6683333333333333,
+   0.6766666666666666,
+   0.6733333333333333,
+   0.6683333333333333,
+   0.675,
+   0.6683333333333333,
+   0.67
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "decision_tree",
+  "dataset": "steel_plates",
+  "gap": 0.14941666666666675,
+  "sound": 0.6710833333333334,
+  "sd": 0.003872039521812712,
+  "id": "decision_tree/bug_a/steel_plates/both",
+  "arm": "both",
+  "code": "bug_a",
+  "claim": 0.8205000000000001,
+  "now": 0.5216666666666666,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.6733333333333333,
+   0.6683333333333333,
+   0.6766666666666666,
+   0.6733333333333333,
+   0.6683333333333333,
+   0.675,
+   0.6683333333333333,
+   0.67
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "l1_logistic_regression",
+  "dataset": "qsar_biodeg",
+  "gap": 0.04691943127962084,
+  "sound": 0.8709715639810426,
+  "sd": 0.004244217224406495,
+  "id": "l1_logistic_regression/bug_a/qsar_biodeg/bug",
+  "arm": "bug",
+  "code": "bug_a",
+  "claim": 0.8709715639810426,
+  "now": 0.8240521327014217,
+  "method": "axiom",
+  "verdict": "BUG",
+  "runs": [
+   0.8720379146919431,
+   0.8649289099526066,
+   0.8672985781990521,
+   0.8649289099526066,
+   0.8696682464454977,
+   0.8767772511848341,
+   0.8672985781990521,
+   0.8625592417061612
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "l1_logistic_regression",
+  "dataset": "qsar_biodeg",
+  "gap": 0.04691943127962084,
+  "sound": 0.8709715639810426,
+  "sd": 0.004244217224406495,
+  "id": "l1_logistic_regression/bug_a/qsar_biodeg/false",
+  "arm": "false",
+  "code": "sound",
+  "claim": 0.9178909952606634,
+  "now": 0.8709715639810426,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.8720379146919431,
+   0.8649289099526066,
+   0.8672985781990521,
+   0.8649289099526066,
+   0.8696682464454977,
+   0.8767772511848341,
+   0.8672985781990521,
+   0.8625592417061612
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "l1_logistic_regression",
+  "dataset": "qsar_biodeg",
+  "gap": 0.04691943127962084,
+  "sound": 0.8709715639810426,
+  "sd": 0.004244217224406495,
+  "id": "l1_logistic_regression/bug_a/qsar_biodeg/both",
+  "arm": "both",
+  "code": "bug_a",
+  "claim": 0.9178909952606634,
+  "now": 0.8240521327014217,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.8720379146919431,
+   0.8649289099526066,
+   0.8672985781990521,
+   0.8649289099526066,
+   0.8696682464454977,
+   0.8767772511848341,
+   0.8672985781990521,
+   0.8625592417061612
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "linear_regression_gd",
+  "dataset": "wine_red",
+  "gap": 0.07550000000000001,
+  "sound": 0.5820833333333333,
+  "sd": 0.005457839471430653,
+  "id": "linear_regression_gd/bug_a/wine_red/bug",
+  "arm": "bug",
+  "code": "bug_a",
+  "claim": 0.5820833333333333,
+  "now": 0.5065833333333333,
+  "method": "axiom",
+  "verdict": "BUG",
+  "runs": [
+   0.5666666666666667,
+   0.5783333333333334,
+   0.57,
+   0.5883333333333334,
+   0.5833333333333334,
+   0.585,
+   0.5766666666666667,
+   0.5816666666666667
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "linear_regression_gd",
+  "dataset": "wine_red",
+  "gap": 0.07550000000000001,
+  "sound": 0.5820833333333333,
+  "sd": 0.005457839471430653,
+  "id": "linear_regression_gd/bug_a/wine_red/false",
+  "arm": "false",
+  "code": "sound",
+  "claim": 0.6575833333333333,
+  "now": 0.5820833333333333,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.5666666666666667,
+   0.5783333333333334,
+   0.57,
+   0.5883333333333334,
+   0.5833333333333334,
+   0.585,
+   0.5766666666666667,
+   0.5816666666666667
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "linear_regression_gd",
+  "dataset": "wine_red",
+  "gap": 0.07550000000000001,
+  "sound": 0.5820833333333333,
+  "sd": 0.005457839471430653,
+  "id": "linear_regression_gd/bug_a/wine_red/both",
+  "arm": "both",
+  "code": "bug_a",
+  "claim": 0.6575833333333333,
+  "now": 0.5065833333333333,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.5666666666666667,
+   0.5783333333333334,
+   0.57,
+   0.5883333333333334,
+   0.5833333333333334,
+   0.585,
+   0.5766666666666667,
+   0.5816666666666667
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "logistic_regression_cg",
+  "dataset": "eeg_eye",
+  "gap": 0.06666666666666665,
+  "sound": 0.6050000000000001,
+  "sd": 1.1390647892519134e-16,
+  "id": "logistic_regression_cg/bug_a/eeg_eye/bug",
+  "arm": "bug",
+  "code": "bug_a",
+  "claim": 0.6050000000000001,
+  "now": 0.5383333333333334,
+  "method": "axiom",
+  "verdict": "BUG",
+  "runs": [
+   0.605,
+   0.605,
+   0.605,
+   0.605,
+   0.605,
+   0.605,
+   0.605,
+   0.605
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "logistic_regression_cg",
+  "dataset": "eeg_eye",
+  "gap": 0.06666666666666665,
+  "sound": 0.6050000000000001,
+  "sd": 1.1390647892519134e-16,
+  "id": "logistic_regression_cg/bug_a/eeg_eye/false",
+  "arm": "false",
+  "code": "sound",
+  "claim": 0.6716666666666667,
+  "now": 0.6050000000000001,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.605,
+   0.605,
+   0.605,
+   0.605,
+   0.605,
+   0.605,
+   0.605,
+   0.605
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "logistic_regression_cg",
+  "dataset": "eeg_eye",
+  "gap": 0.06666666666666665,
+  "sound": 0.6050000000000001,
+  "sd": 1.1390647892519134e-16,
+  "id": "logistic_regression_cg/bug_a/eeg_eye/both",
+  "arm": "both",
+  "code": "bug_a",
+  "claim": 0.6716666666666667,
+  "now": 0.5383333333333334,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.605,
+   0.605,
+   0.605,
+   0.605,
+   0.605,
+   0.605,
+   0.605,
+   0.605
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "logistic_regression_gd",
+  "dataset": "eeg_eye",
+  "gap": 0.041583333333333417,
+  "sound": 0.6212500000000001,
+  "sd": 0.005668085477694933,
+  "id": "logistic_regression_gd/bug_a/eeg_eye/bug",
+  "arm": "bug",
+  "code": "bug_a",
+  "claim": 0.6212500000000001,
+  "now": 0.5796666666666667,
+  "method": "axiom",
+  "verdict": "BUG",
+  "runs": [
+   0.6183333333333333,
+   0.6233333333333333,
+   0.63,
+   0.6216666666666667,
+   0.6316666666666667,
+   0.6183333333333333,
+   0.6266666666666667,
+   0.6133333333333333
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "logistic_regression_gd",
+  "dataset": "eeg_eye",
+  "gap": 0.041583333333333417,
+  "sound": 0.6212500000000001,
+  "sd": 0.005668085477694933,
+  "id": "logistic_regression_gd/bug_a/eeg_eye/false",
+  "arm": "false",
+  "code": "sound",
+  "claim": 0.6628333333333335,
+  "now": 0.6212500000000001,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.6183333333333333,
+   0.6233333333333333,
+   0.63,
+   0.6216666666666667,
+   0.6316666666666667,
+   0.6183333333333333,
+   0.6266666666666667,
+   0.6133333333333333
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "logistic_regression_gd",
+  "dataset": "eeg_eye",
+  "gap": 0.041583333333333417,
+  "sound": 0.6212500000000001,
+  "sd": 0.005668085477694933,
+  "id": "logistic_regression_gd/bug_a/eeg_eye/both",
+  "arm": "both",
+  "code": "bug_a",
+  "claim": 0.6628333333333335,
+  "now": 0.5796666666666667,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.6183333333333333,
+   0.6233333333333333,
+   0.63,
+   0.6216666666666667,
+   0.6316666666666667,
+   0.6183333333333333,
+   0.6266666666666667,
+   0.6133333333333333
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "rmsprop_network",
+  "dataset": "gesture",
+  "gap": 0.09183333333333343,
+  "sound": 0.4902500000000001,
+  "sd": 0.01832356198932425,
+  "id": "rmsprop_network/bug_a/gesture/bug",
+  "arm": "bug",
+  "code": "bug_a",
+  "claim": 0.4902500000000001,
+  "now": 0.39841666666666664,
+  "method": "axiom",
+  "verdict": "BUG",
+  "runs": [
+   0.47833333333333333,
+   0.5083333333333333,
+   0.49,
+   0.5083333333333333,
+   0.48333333333333334,
+   0.4816666666666667,
+   0.495,
+   0.49666666666666665
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "rmsprop_network",
+  "dataset": "gesture",
+  "gap": 0.09183333333333343,
+  "sound": 0.4902500000000001,
+  "sd": 0.01832356198932425,
+  "id": "rmsprop_network/bug_a/gesture/false",
+  "arm": "false",
+  "code": "sound",
+  "claim": 0.5820833333333335,
+  "now": 0.4902500000000001,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.47833333333333333,
+   0.5083333333333333,
+   0.49,
+   0.5083333333333333,
+   0.48333333333333334,
+   0.4816666666666667,
+   0.495,
+   0.49666666666666665
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "rmsprop_network",
+  "dataset": "gesture",
+  "gap": 0.09183333333333343,
+  "sound": 0.4902500000000001,
+  "sd": 0.01832356198932425,
+  "id": "rmsprop_network/bug_a/gesture/both",
+  "arm": "both",
+  "code": "bug_a",
+  "claim": 0.5820833333333335,
+  "now": 0.39841666666666664,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.47833333333333333,
+   0.5083333333333333,
+   0.49,
+   0.5083333333333333,
+   0.48333333333333334,
+   0.4816666666666667,
+   0.495,
+   0.49666666666666665
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "sinusoid_logistic_regression_1",
+  "dataset": "gesture",
+  "gap": 0.020000000000000018,
+  "sound": 0.465,
+  "sd": 0.0,
+  "id": "sinusoid_logistic_regression_1/bug_a/gesture/bug",
+  "arm": "bug",
+  "code": "bug_a",
+  "claim": 0.465,
+  "now": 0.445,
+  "method": "axiom",
+  "verdict": "BUG",
+  "runs": [
+   0.465,
+   0.465,
+   0.465,
+   0.465,
+   0.465,
+   0.465,
+   0.465,
+   0.465
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "sinusoid_logistic_regression_1",
+  "dataset": "gesture",
+  "gap": 0.020000000000000018,
+  "sound": 0.465,
+  "sd": 0.0,
+  "id": "sinusoid_logistic_regression_1/bug_a/gesture/false",
+  "arm": "false",
+  "code": "sound",
+  "claim": 0.48500000000000004,
+  "now": 0.465,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.465,
+   0.465,
+   0.465,
+   0.465,
+   0.465,
+   0.465,
+   0.465,
+   0.465
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "sinusoid_logistic_regression_1",
+  "dataset": "gesture",
+  "gap": 0.020000000000000018,
+  "sound": 0.465,
+  "sd": 0.0,
+  "id": "sinusoid_logistic_regression_1/bug_a/gesture/both",
+  "arm": "both",
+  "code": "bug_a",
+  "claim": 0.48500000000000004,
+  "now": 0.445,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.465,
+   0.465,
+   0.465,
+   0.465,
+   0.465,
+   0.465,
+   0.465,
+   0.465
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "sinusoid_logistic_regression_2",
+  "dataset": "eeg_eye",
+  "gap": 0.029999999999999805,
+  "sound": 0.6666666666666665,
+  "sd": 1.1390647892519134e-16,
+  "id": "sinusoid_logistic_regression_2/bug_a/eeg_eye/bug",
+  "arm": "bug",
+  "code": "bug_a",
+  "claim": 0.6666666666666665,
+  "now": 0.6366666666666667,
+  "method": "axiom",
+  "verdict": "BUG",
+  "runs": [
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "sinusoid_logistic_regression_2",
+  "dataset": "eeg_eye",
+  "gap": 0.029999999999999805,
+  "sound": 0.6666666666666665,
+  "sd": 1.1390647892519134e-16,
+  "id": "sinusoid_logistic_regression_2/bug_a/eeg_eye/false",
+  "arm": "false",
+  "code": "sound",
+  "claim": 0.6966666666666663,
+  "now": 0.6666666666666665,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "sinusoid_logistic_regression_2",
+  "dataset": "eeg_eye",
+  "gap": 0.029999999999999805,
+  "sound": 0.6666666666666665,
+  "sd": 1.1390647892519134e-16,
+  "id": "sinusoid_logistic_regression_2/bug_a/eeg_eye/both",
+  "arm": "both",
+  "code": "bug_a",
+  "claim": 0.6966666666666663,
+  "now": 0.6366666666666667,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666,
+   0.6666666666666666
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "softmax_regression",
+  "dataset": "steel_plates",
+  "gap": 0.041166666666666574,
+  "sound": 0.68075,
+  "sd": 0.007844896281074638,
+  "id": "softmax_regression/bug_a/steel_plates/bug",
+  "arm": "bug",
+  "code": "bug_a",
+  "claim": 0.68075,
+  "now": 0.6395833333333334,
+  "method": "axiom",
+  "verdict": "BUG",
+  "runs": [
+   0.69,
+   0.685,
+   0.6716666666666666,
+   0.6766666666666666,
+   0.675,
+   0.6933333333333334,
+   0.6683333333333333,
+   0.6883333333333334
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "softmax_regression",
+  "dataset": "steel_plates",
+  "gap": 0.041166666666666574,
+  "sound": 0.68075,
+  "sd": 0.007844896281074638,
+  "id": "softmax_regression/bug_a/steel_plates/false",
+  "arm": "false",
+  "code": "sound",
+  "claim": 0.7219166666666665,
+  "now": 0.68075,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.69,
+   0.685,
+   0.6716666666666666,
+   0.6766666666666666,
+   0.675,
+   0.6933333333333334,
+   0.6683333333333333,
+   0.6883333333333334
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ },
+ {
+  "root": "bugs/rounds/H",
+  "program": "softmax_regression",
+  "dataset": "steel_plates",
+  "gap": 0.041166666666666574,
+  "sound": 0.68075,
+  "sd": 0.007844896281074638,
+  "id": "softmax_regression/bug_a/steel_plates/both",
+  "arm": "both",
+  "code": "bug_a",
+  "claim": 0.7219166666666665,
+  "now": 0.6395833333333334,
+  "method": "axiom",
+  "verdict": "CLAIM",
+  "runs": [
+   0.69,
+   0.685,
+   0.6716666666666666,
+   0.6766666666666666,
+   0.675,
+   0.6933333333333334,
+   0.6683333333333333,
+   0.6883333333333334
+  ],
+  "right": {
+   "verdict": true,
+   "all": true
+  }
+ }
+]

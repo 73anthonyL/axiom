@@ -21,3 +21,8 @@ the mistake with a true number (`bug`), sound code with a number that is too hig
 **Limits known before.** axiom's readings come from a larger model than Haiku. Both models may know these projects from training, and for round H most readers said that they did. One run per case.
 
 If there is no difference, the README says so next to axiom's own results.
+
+## Results
+
+**axiom** (2027-01-01): 60 of 60 cases right, 20 of 20 of each kind. These programs are not new to it: the readings are the ones from its earlier exams, where it scored 97% to 98% on them, and the cases here
+have larger gaps. `results/agents/`. The agent has not run yet.
