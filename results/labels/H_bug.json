@@ -1,0 +1,392 @@
+[
+ {
+  "program": "adadelta_classifier",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.17455621301775148,
+   0.3076923076923077,
+   0.26331360946745563,
+   0.25443786982248523
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "balanced_random_forest",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.727810650887574,
+   0.14201183431952663,
+   0.01775147928994083,
+   0.11242603550295859
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "batch_norm_network",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.7751479289940828,
+   0.0650887573964497,
+   0.014792899408284023,
+   0.14497041420118342
+  ],
+  "sum": 0.9999999999999999,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "borderline_smote2",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.636094674556213,
+   0.20118343195266272,
+   0.038461538461538464,
+   0.1242603550295858
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "decision_tree",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.4940828402366864,
+   0.09763313609467456,
+   0.09467455621301775,
+   0.3136094674556213
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "hard_sigmoid_network",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.7011834319526628,
+   0.0621301775147929,
+   0.05917159763313609,
+   0.17751479289940827
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "knora_union",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.7159763313609467,
+   0.13609467455621302,
+   0.03550295857988166,
+   0.11242603550295859
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "l1_logistic_regression",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.6982248520710059,
+   0.10355029585798817,
+   0.07396449704142012,
+   0.1242603550295858
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "linear_regression_gd",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.5562130177514792,
+   0.1390532544378698,
+   0.1390532544378698,
+   0.16568047337278108
+  ],
+  "sum": 0.9999999999999998,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "lmnn",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.7396449704142012,
+   0.13609467455621302,
+   0.020710059171597635,
+   0.10355029585798817
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "logistic_regression_cg",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.2514792899408284,
+   0.22189349112426035,
+   0.10650887573964497,
+   0.42011834319526625
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "logistic_regression_gd",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.7692307692307693,
+   0.10946745562130178,
+   0.038461538461538464,
+   0.08284023668639054
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "multilayer_perceptron",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.7692307692307693,
+   0.047337278106508875,
+   0.011834319526627219,
+   0.17159763313609466
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "pca",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.5769230769230769,
+   0.15088757396449703,
+   0.11834319526627218,
+   0.15384615384615385
+  ],
+  "sum": 0.9999999999999999,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "pca_knn",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.5355029585798816,
+   0.1863905325443787,
+   0.08875739644970414,
+   0.1893491124260355
+  ],
+  "sum": 0.9999999999999999,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "random_forest",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.3136094674556213,
+   0.2781065088757396,
+   0.27514792899408286,
+   0.13313609467455623
+  ],
+  "sum": 0.9999999999999999,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "recurrent_network",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.6568047337278107,
+   0.09467455621301775,
+   0.06804733727810651,
+   0.1804733727810651
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "rmsprop_network",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.7248520710059172,
+   0.15384615384615385,
+   0.011834319526627219,
+   0.10946745562130178
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "rusboost",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.5502958579881657,
+   0.2869822485207101,
+   0.03254437869822485,
+   0.1301775147928994
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "sdml",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.6804733727810651,
+   0.14497041420118342,
+   0.047337278106508875,
+   0.12721893491124261
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "single_best",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.636094674556213,
+   0.12721893491124261,
+   0.07396449704142012,
+   0.16272189349112426
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "sinusoid_logistic_regression_1",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.7130177514792899,
+   0.13609467455621302,
+   0.05917159763313609,
+   0.09171597633136094
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "sinusoid_logistic_regression_2",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.7633136094674556,
+   0.10059171597633136,
+   0.03550295857988166,
+   0.10059171597633136
+  ],
+  "sum": 0.9999999999999999,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "softmax_regression",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.8165680473372781,
+   0.08875739644970414,
+   0.01775147928994083,
+   0.07692307692307693
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "stacking_cv",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.606508875739645,
+   0.2869822485207101,
+   0.04142011834319527,
+   0.0650887573964497
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "svm_smo",
+  "version": "bug_a",
+  "round": "H",
+  "scores": [
+   0.2514792899408284,
+   0.28402366863905326,
+   0.23372781065088757,
+   0.23076923076923078
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ }
+]

@@ -1,7 +1,8 @@
 """Who was right? The same rules for the agents and for axiom.
 
     score.py axiom CASES.json OUT.json ROUND...     axiom on these cases, with its saved readings
-    score.py table FOLDER [AXIOM.json]              one row per method
+    score.py table FOLDER [AXIOM.json ...]          one row per method
+    score.py compare FOLDER OUT.json AXIOM.json...  the main number of docs/prereg/agents.md
 
     bug     right if it says that the number is reached, and a rerun of its code reaches it
     false   right if it says that the number is not reached
@@ -87,9 +88,37 @@ def table(folder, *more) -> None:
             print(f"  {name:20}", "   ".join(parts), f"  ${cost:.3f} each")
 
 
+def compare(folder, out, *more) -> None:
+    """axiom minus agent in the share of right cases. The interval draws whole programs."""
+    ours = {r["id"]: r["right"] for f in more for r in json.loads(Path(f).read_text())}
+    theirs, program = {}, {}
+    for f in sorted(Path(folder).glob("*.json")):
+        r = json.loads(f.read_text())
+        theirs[r["id"]] = right(r, r["answer"]["reproduced"], r["check"].get("runs"))
+        program[r["id"]] = r["program"]
+    ids = sorted(ours.keys() & theirs.keys())
+    names = sorted({program[i] for i in ids})
+    found = {"cases": len(ids), "programs": len(names), "without an answer": len(ours) - len(ids)}
+    for kind in ("all", "verdict"):
+        gap = np.array([[sum(ours[i][kind] - theirs[i][kind] for i in ids if program[i] == n),
+                         sum(program[i] == n for i in ids)] for n in names], float)
+        draw = gap[np.random.default_rng(0).integers(0, len(names), (10000, len(names)))].sum(1)
+        low, high = np.quantile(draw[:, 0] / draw[:, 1], [.025, .975])
+        found[kind] = {"axiom": sum(ours[i][kind] for i in ids),
+                       "agent": sum(theirs[i][kind] for i in ids),
+                       "difference": round(100 * float(gap[:, 0].sum() / len(ids)), 1),
+                       "interval": [round(100 * float(x), 1) for x in (low, high)],
+                       "result": "better" if low > 0 else "worse" if high < 0
+                       else "no difference found"}
+    Path(out).write_text(json.dumps(found, indent=1) + "\n")
+    print(json.dumps(found, indent=1))
+
+
 if __name__ == "__main__":
     step, *given = sys.argv[1:]
     if step == "axiom":
         axiom(given[0], given[1], given[2:])
+    elif step == "compare":
+        compare(*given)
     else:
         table(*given)

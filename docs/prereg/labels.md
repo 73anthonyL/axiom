@@ -30,3 +30,8 @@ and make it look ordinary. It is not told how the tests work. Haiku 5.5 is not u
 - *Prediction:* 75%, between 60% and 95%. I expect misses where the fake swaps in a stronger method, because that is scored honestly.
 
 Both exams run once. The tests are not changed in between. Later changes are reported as later changes.
+
+## Results
+
+**Exam 1** (2027-01-01, once, commit tagged `labels-frozen`): **0 of 98 programs flagged, and all 98 could be judged.** None of the 49 real mistakes uses the test labels or leaves rows out, so this says
+nothing about how well such mistakes are found. Every row: `results/labels/`.

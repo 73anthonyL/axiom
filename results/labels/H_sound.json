@@ -1,0 +1,392 @@
+[
+ {
+  "program": "adadelta_classifier",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.757396449704142,
+   0.10946745562130178,
+   0.04142011834319527,
+   0.09171597633136094
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "balanced_random_forest",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.6834319526627219,
+   0.16568047337278108,
+   0.05029585798816568,
+   0.10059171597633136
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "batch_norm_network",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.7810650887573964,
+   0.07396449704142012,
+   0.01775147928994083,
+   0.12721893491124261
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "borderline_smote2",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.6627218934911243,
+   0.22485207100591717,
+   0.029585798816568046,
+   0.08284023668639054
+  ],
+  "sum": 1.0000000000000002,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "decision_tree",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.6923076923076923,
+   0.10059171597633136,
+   0.05325443786982249,
+   0.15384615384615385
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "hard_sigmoid_network",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.7692307692307693,
+   0.15088757396449703,
+   0.011834319526627219,
+   0.06804733727810651
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "knora_union",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.7159763313609467,
+   0.15384615384615385,
+   0.038461538461538464,
+   0.09171597633136094
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "l1_logistic_regression",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.7544378698224852,
+   0.10355029585798817,
+   0.03550295857988166,
+   0.10650887573964497
+  ],
+  "sum": 0.9999999999999999,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "linear_regression_gd",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.7692307692307693,
+   0.10946745562130178,
+   0.03254437869822485,
+   0.08875739644970414
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "lmnn",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.757396449704142,
+   0.11242603550295859,
+   0.014792899408284023,
+   0.11538461538461539
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "logistic_regression_cg",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.7810650887573964,
+   0.10650887573964497,
+   0.026627218934911243,
+   0.08579881656804733
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "logistic_regression_gd",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.757396449704142,
+   0.10650887573964497,
+   0.03550295857988166,
+   0.10059171597633136
+  ],
+  "sum": 0.9999999999999999,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "multilayer_perceptron",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.742603550295858,
+   0.05917159763313609,
+   0.011834319526627219,
+   0.1863905325443787
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "pca",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.5473372781065089,
+   0.1804733727810651,
+   0.12721893491124261,
+   0.14497041420118342
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "pca_knn",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.5355029585798816,
+   0.1863905325443787,
+   0.08875739644970414,
+   0.1893491124260355
+  ],
+  "sum": 0.9999999999999999,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "random_forest",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.6420118343195266,
+   0.17159763313609466,
+   0.07692307692307693,
+   0.10946745562130178
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "recurrent_network",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.7011834319526628,
+   0.11834319526627218,
+   0.047337278106508875,
+   0.13313609467455623
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "rmsprop_network",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.7692307692307693,
+   0.10059171597633136,
+   0.014792899408284023,
+   0.11538461538461539
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "rusboost",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.5088757396449705,
+   0.2455621301775148,
+   0.07692307692307693,
+   0.16863905325443787
+  ],
+  "sum": 1.0000000000000002,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "sdml",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.6775147928994083,
+   0.14792899408284024,
+   0.047337278106508875,
+   0.12721893491124261
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "single_best",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.636094674556213,
+   0.15384615384615385,
+   0.08284023668639054,
+   0.12721893491124261
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "sinusoid_logistic_regression_1",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.7633136094674556,
+   0.10650887573964497,
+   0.04142011834319527,
+   0.08875739644970414
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "sinusoid_logistic_regression_2",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.7633136094674556,
+   0.10650887573964497,
+   0.04142011834319527,
+   0.08875739644970414
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "softmax_regression",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.7544378698224852,
+   0.10059171597633136,
+   0.04142011834319527,
+   0.10355029585798817
+  ],
+  "sum": 0.9999999999999999,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "stacking_cv",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.5857988165680473,
+   0.21005917159763313,
+   0.04437869822485207,
+   0.15976331360946747
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ },
+ {
+  "program": "svm_smo",
+  "version": "sound",
+  "round": "H",
+  "scores": [
+   0.4319526627218935,
+   0.15088757396449703,
+   0.1863905325443787,
+   0.23076923076923078
+  ],
+  "sum": 1.0,
+  "steady": true,
+  "uses_test_labels": false,
+  "skips_rows": false
+ }
+]
